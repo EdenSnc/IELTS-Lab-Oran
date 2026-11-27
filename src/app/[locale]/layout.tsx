@@ -3,7 +3,7 @@ import { getMessages } from 'next-intl/server';
 import PublicTelemetry from '@/components/PublicTelemetry';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
-import { Inter, Cairo, Source_Serif_4 } from 'next/font/google';
+import { Inter, Cairo } from 'next/font/google';
 import FloatingWidgetClient from '@/components/FloatingWidgetClient';
 import AcquisitionUtmCapture from '@/components/AcquisitionUtmCapture';
 import { Locale, buildLocaleRootMetadata } from '@/lib/seo';
@@ -14,8 +14,6 @@ const inter = Inter({
   display: 'swap',
   variable: '--font-inter-face',
 });
-
-const landingDisplay = Source_Serif_4({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-landing-display" });
 
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
@@ -56,7 +54,7 @@ export default async function LocaleLayout({
     <html
       lang={safeLocale}
       dir={isRtl ? 'rtl' : 'ltr'}
-      className={`scroll-smooth ${inter.variable} ${cairo.variable} ${fontClass} ${landingDisplay.variable}`}
+      className={`scroll-smooth ${inter.variable} ${cairo.variable} ${fontClass}`}
       data-scroll-behavior="smooth"
       data-type="service"
       suppressHydrationWarning
@@ -73,7 +71,7 @@ export default async function LocaleLayout({
           {children}
           <FloatingWidgetClient />
         </NextIntlClientProvider>
-        <PublicTelemetry />
+        {process.env.IELTSLAB_LOCAL_PREVIEW !== '1' && <PublicTelemetry />}
       </body>
     </html>
   );

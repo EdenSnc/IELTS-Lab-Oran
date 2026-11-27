@@ -23,7 +23,7 @@ export default function LandingNavbar() {
   }, []);
 
   const links = <>
-    <Link href="/#intake" onClick={() => setOpen(false)}>{copy.next}</Link>
+    <Link href="/#class-options" onClick={() => setOpen(false)}>{copy.classNav}</Link>
     <Link href="/mock-test" onClick={() => setOpen(false)}>{t('mockTest')}</Link>
     <Link href="/articles" onClick={() => setOpen(false)}>{t('articles')}</Link>
   </>;
@@ -38,12 +38,12 @@ export default function LandingNavbar() {
   </div>;
 
   return (
-    <header className="home-header" onKeyDown={(event) => {
+    <header className="home-header nav" onKeyDown={(event) => {
       if (event.key === 'Escape' && open) { setOpen(false); trigger.current?.focus(); }
     }}>
-      <nav className="wrap home-nav" aria-label={t('toggleMenu')}>
-        <Link href="/" className="home-logo">
-          <Image src="/ielts-lab-mark.svg" alt="" width={34} height={34} />
+      <nav className="wrap home-nav" aria-label={copy.navigation}>
+        <Link href="/" className="home-logo nav__logo" aria-label="IELTS Lab Oran">
+          <Image src="/ielts-lab-mark.svg" alt="" loading="eager" width={34} height={34} />
           <span dir="ltr">IELTS Lab <strong>Oran</strong></span>
         </Link>
         <div className="home-nav-links">{links}</div>

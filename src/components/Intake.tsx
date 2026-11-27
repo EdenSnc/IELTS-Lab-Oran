@@ -8,7 +8,7 @@ export default async function Intake() {
   const t = landing[locale];
   const bypass = await getTranslations('Bypass');
   return (
-    <section id="intake" className="home-section home-intake">
+    <section id="intake" className="home-section home-intake" tabIndex={-1}>
       <div className="wrap home-intake-grid">
         <div>
           <span id="compare" className="home-alias" /><h2>{t.next}</h2>
@@ -23,6 +23,9 @@ export default async function Intake() {
             <h3>{t.after}</h3>
             <p>{t.afterText}</p>
           </div>
+          <a className="home-link home-private-link" href="#private-lessons">
+            {t.privateFromGroup}<span aria-hidden="true">↑</span>
+          </a>
           <a className="home-link home-whatsapp" href={`https://wa.me/${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '213780343103').replace(/\D/gu, '')}?text=${encodeURIComponent(bypass('waMessage'))}`} target="_blank" rel="noopener noreferrer">{t.whatsapp}<span aria-hidden="true">↗</span></a>
         </div>
         <div className="home-form"><ApplicationForm waitlist /></div>

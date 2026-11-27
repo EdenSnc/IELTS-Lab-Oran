@@ -3,6 +3,7 @@ import Script from 'next/script';
 import type { Metadata } from 'next';
 import LandingNavbar from '@/components/LandingNavbar';
 import Hero from '@/components/Hero';
+import ClassOptions from '@/components/ClassOptions';
 import FAQ from '@/components/FAQ';
 import Intake from '@/components/Intake';
 import MockTestOffer from '@/components/MockTestOffer';
@@ -36,6 +37,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <LandingNavbar />
       <main id="main-content">
         <Hero />
+        <ClassOptions locale={locale} />
         <Intake />
         <section id="instructor" className="home-section home-instructor" data-moment="word-highlight">
           <div className="wrap home-instructor-grid" id="methodology"><span id="testimonials" className="home-alias" />
@@ -48,14 +50,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Image src="/amine.jpg" alt={instructor} width={480} height={480} sizes="(max-width: 760px) 80vw, (max-width: 899px) 42vw, 600px" />
           </div>
         </section>
+        <FAQ />
         <MockTestOffer />
-        <div className="home-reading">
-          <FAQ /><span id="lead-magnet" className="home-alias" />
-          <FeaturedGuides locale={locale} />
-        </div>
+        <FeaturedGuides locale={locale} />
       </main>
       <SiteFooter locale={locale} />
-      <Script src="/landing-moments/moments.js" type="module" strategy="afterInteractive" />
+      <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
     </div>
   );
 }

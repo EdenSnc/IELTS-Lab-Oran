@@ -95,23 +95,20 @@ const FEATURED_GUIDES: GuideCardItem[] = [
   },
 ];
 
-const COPY: Record<Locale, { badge: string; title: string; subtitle: string; readMore: string; viewAll: string }> = {
+const COPY: Record<Locale, { title: string; subtitle: string; readMore: string; viewAll: string }> = {
   en: {
-    badge: 'Oran & Algeria IELTS Knowledge Hub',
     title: 'Practical Guides for IELTS Candidates in Algeria',
     subtitle: 'Verified fees in Algerian Dinars, computer-delivered exam facts, and score tools tailored to Oran and Algerian candidates.',
     readMore: 'Read guide →',
     viewAll: 'Browse all 11 IELTS Algeria guides →',
   },
   fr: {
-    badge: 'Guides pratiques IELTS Algérie & Oran',
     title: 'Ressources vérifiées pour les candidats à Oran et en Algérie',
     subtitle: 'Tarifs officiels en dinars, passage au format ordinateur, calculatrice CLB et préparation structurée.',
     readMore: 'Lire le guide →',
     viewAll: 'Voir les 11 guides IELTS Algérie →',
   },
   ar: {
-    badge: 'دليل مرشحي IELTS في وهران والجزائر',
     title: 'أدلة عملية ومحدثة لاجتياز اختبار IELTS في الجزائر',
     subtitle: 'الرسوم الرسمية بالدينار الجزائري، تفاصيل الاختبار على الكمبيوتر، وحاسبة CLB لكندا.',
     readMore: 'اقرأ الدليل ←',
@@ -126,29 +123,13 @@ export default function FeaturedGuides({ locale }: { locale: Locale }) {
   return (
     <section
       id="guides"
-      className="py-16 md:py-24 px-6 bg-white border-t border-black/5"
+      className="home-section home-guides"
       dir={safeLocale === 'ar' ? 'rtl' : 'ltr'}
     >
-      <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-          <div>
-            <span className="inline-block px-3 py-1 bg-crimson/10 text-[#b81428] font-bold text-xs uppercase tracking-wider rounded-full mb-3">
-              {copy.badge}
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-charcoal tracking-tight">
-              {copy.title}
-            </h2>
-            <p className="mt-2 text-base text-gray-600 max-w-2xl leading-relaxed">
-              {copy.subtitle}
-            </p>
-          </div>
-          <Link
-            href="/articles"
-            className="text-sm font-bold text-[#b81428] hover:underline whitespace-nowrap shrink-0"
-          >
-            {copy.viewAll}
-          </Link>
-        </div>
+      <div className="wrap">
+        <span id="lead-magnet" className="home-alias" />
+        <h2>{copy.title}</h2>
+        <p className="home-lead home-guides-intro">{copy.subtitle}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FEATURED_GUIDES.map((guide) => (
@@ -174,6 +155,7 @@ export default function FeaturedGuides({ locale }: { locale: Locale }) {
             </Link>
           ))}
         </div>
+        <Link href="/articles" className="home-link home-guides-all">{copy.viewAll}</Link>
       </div>
     </section>
   );

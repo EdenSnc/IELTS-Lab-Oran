@@ -1,9 +1,12 @@
 """Local-only browser acceptance checks for the IELTSLab redesign."""
 from datetime import date, timedelta
+import os
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
-ORIGIN = "http://127.0.0.1:3471"
+ORIGIN = os.environ.get("IELTSLAB_PREVIEW_ORIGIN", "http://127.0.0.1:3475")
+HOST = urlparse(ORIGIN).netloc
+assert urlparse(ORIGIN).hostname in ("127.0.0.1", "localhost")
 BROWSER = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 DEMO_SCAN = "53a599da-1e2f-4f44-a83b-f3722d5c96e1"
 
@@ -17,32 +20,42 @@ def inspect_home(browser):
     for locale in ("en", "fr", "ar"):
         for width, height in ((1440, 900), (1024, 768), (820, 1180), (768, 1024), (390, 844), (320, 720)):
             page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
-            page.route("**/*", lambda route: open_only_local("127.0.0.1:3471", route))
+            page.route("**/*", lambda route: open_only_local(HOST, route))
             response = page.goto(f"{ORIGIN}/{locale}", wait_until="domcontentloaded", timeout=90000)
             assert response.status == 200
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), (locale, width, "overflow")
+            family = page.locator("#hero h1").evaluate("(node) => getComputedStyle(node).fontFamily")
+            assert ("Cairo" if locale == "ar" else "Inter") in family, family
             assert page.locator("html").get_attribute("dir") == ("rtl" if locale == "ar" else "ltr")
-            action = page.locator("#hero a[href='#intake']")
+            action = page.locator("#hero a[href='#class-options']")
             height_limit = action.bounding_box()
             assert height_limit["y"] + height_limit["height"] <= height, (locale, width, height_limit)
             assert height_limit["height"] >= 44
             assert page.locator("#facility bdi").inner_text() == "PCGP+XF"
             assert page.locator("#facility bdi").get_attribute("dir") == "ltr"
             assert page.locator("#hero .home-practice-body").get_attribute("dir") == "ltr"
+            if width == 320:
+                for control in page.locator(".home-header button:visible, .home-languages a").all():
+                    box = control.bounding_box()
+                    assert box and box["height"] >= 44 and box["width"] >= 44
+                    assert box["x"] >= -1 and box["x"] + box["width"] <= width + 1
             if width == 390:
                 page.keyboard.press("Tab")
                 expect(page.locator("a[href='#main-content']").first).to_be_focused()
                 page.get_by_role("radio", name="FALSE", exact=True).check()
                 expect(page.get_by_text("Correct. Weekend hours stayed the same.")).to_be_visible()
                 action.click()
-                expect(page).to_have_url(f"{ORIGIN}/{locale}#intake")
+                expect(page).to_have_url(f"{ORIGIN}/{locale}#class-options")
+                expect(page.locator("#class-options")).to_be_focused()
+                assert urlparse(page.locator("#private-lessons a").get_attribute("href")).hostname == "wa.me"
+                assert page.locator("#intake a[href='#private-lessons']").count() == 1
             page.close()
         print(f"{locale}: six widths, first-screen action, no overflow, direction and keyboard check", flush=True)
 
 def inspect_application(browser):
     for status in ("none", "available", "error", "loading"):
         page = browser.new_page(viewport={"width": 390, "height": 844})
-        page.route("**/*", lambda route: open_only_local("127.0.0.1:3471", route))
+        page.route("**/*", lambda route: open_only_local(HOST, route))
         pending_routes = []
         def timetable(route):
             if status == "loading":
@@ -56,6 +69,11 @@ def inspect_application(browser):
         }))
         page.goto(f"{ORIGIN}/r/local-acceptance", wait_until="domcontentloaded", timeout=90000)
         expect(page).to_have_url(f"{ORIGIN}/fr?utm_source=ieltslab&utm_medium=poster&utm_content=fixture&il_scan={DEMO_SCAN}#intake")
+        status_copy = {
+            "loading": "Recherche des créneaux…", "available": "09:00–11:00",
+            "error": "Impossible de charger les créneaux", "none": "Les horaires du prochain groupe sont à venir",
+        }
+        expect(page.locator("#class-options [role=status]")).to_contain_text(status_copy[status])
         page.locator("#intake form button").first.click()
         expect(page.locator("input[name=fullName]")).to_be_visible()
         if status == "loading":
@@ -75,7 +93,7 @@ def inspect_application(browser):
 
 def inspect_application_submission(browser):
     page = browser.new_page(viewport={"width": 390, "height": 844})
-    page.route("**/*", lambda route: open_only_local("127.0.0.1:3471", route))
+    page.route("**/*", lambda route: open_only_local(HOST, route))
     time_block = "44fbdf15-3ed5-4084-9aff-12db3845ce92"
     page.route("**/api/cohort/time-blocks", lambda route: route.fulfill(json={"blocks": [
         {"id": time_block, "days": ["tuesday"], "startMinutes": 540, "endMinutes": 660}
@@ -125,7 +143,7 @@ def inspect_application_submission(browser):
 
 def inspect_sample(browser):
     page = browser.new_page()
-    page.route("**/*", lambda route: open_only_local("127.0.0.1:3471", route))
+    page.route("**/*", lambda route: open_only_local(HOST, route))
     page.goto(f"{ORIGIN}/en")
     page.locator("#hero a[href='/sample?locale=en']").click()
     expect(page.get_by_role("heading", name="Reading", exact=True)).to_be_visible(timeout=90000)
@@ -142,12 +160,14 @@ def inspect_sample(browser):
         confirm.first.click()
     expect(page.get_by_role("heading", name="Your Reading sample results")).to_be_visible(timeout=15000)
     expect(page.locator("main")).to_contain_text("1 / 5")
+    page.get_by_role("link", name="See class options").click()
+    expect(page).to_have_url(f"{ORIGIN}/en#class-options")
     page.close()
     print("Free Reading sample: homepage entry, question selection, finish and score 1 / 5", flush=True)
 
 def inspect_mock_landing(browser):
     page = browser.new_page()
-    page.route("**/*", lambda route: open_only_local("127.0.0.1:3471", route))
+    page.route("**/*", lambda route: open_only_local(HOST, route))
     page.goto(f"{ORIGIN}/en/mock-test", timeout=90000)
     expect(page.get_by_role("heading", name="Free Academic mock preview")).to_be_visible()
     expect(page.get_by_role("status")).to_contain_text("temporarily unavailable")
@@ -180,7 +200,7 @@ def inspect_mock_feedback(browser):
     result = {"state": "COMPLETED", "scores": [{"skill": "READING", "rawScore": 2, "maximumRawScore": 3, "band": None}],
               "writingStatus": "UNAVAILABLE", "isPreview": True}
     page = browser.new_page(viewport={"width": 390, "height": 844})
-    page.route("**/*", lambda route: open_only_local("127.0.0.1:3471", route))
+    page.route("**/*", lambda route: open_only_local(HOST, route))
     page.route(f"**/api/attempts/{preview_id}/results", lambda route: route.fulfill(status=409, json={}))
     page.route(f"**/api/attempts/{preview_id}/execution", lambda route: route.fulfill(json={"leaseToken": "synthetic-fixture"}))
     page.route(f"**/api/attempts/{preview_id}", lambda route: route.fulfill(json={
@@ -239,11 +259,48 @@ def inspect_mock_feedback(browser):
     print("Mock browser fixtures: in-test and results reporting, stored/failed/limited responses, retained essay, partial results and Writing unavailable", flush=True)
     page.close()
 
+def inspect_accessible_paths(browser):
+    for locale in ("en", "fr", "ar"):
+        page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+        page.route("**/*", lambda route: open_only_local(HOST, route))
+        page.goto(f"{ORIGIN}/{locale}#private-lessons", wait_until="domcontentloaded", timeout=90000)
+        expect(page.locator("#private-lessons a")).to_be_visible()
+        assert page.locator("#private-lessons a").get_attribute("href").startswith("https://wa.me/")
+        page.add_style_tag(content="html { font-size: 200% !important; }")
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), (locale, "text resizing")
+        for selector in ("#hero a[href='#class-options']", "#private-lessons a", ".home-menu-button"):
+            box = page.locator(selector).bounding_box()
+            assert box and box["width"] >= 44 and box["height"] >= 44
+            assert box["x"] >= -1 and box["x"] + box["width"] <= 391, (locale, selector, box)
+        page.locator("#private-lessons a").focus()
+        assert page.locator("#private-lessons a").evaluate("(e) => getComputedStyle(e).outlineStyle") != "none"
+        page.close()
+
+    page = browser.new_page(viewport={"width": 390, "height": 844})
+    page.route("**/*", lambda route: open_only_local(HOST, route))
+    page.goto(f"{ORIGIN}/fr#intake", wait_until="domcontentloaded", timeout=90000)
+    link = page.locator('.home-languages a[hreflang="ar"]')
+    expect(link).to_have_attribute("href", "/ar#intake")
+    link.click()
+    expect(page).to_have_url(f"{ORIGIN}/ar#intake")
+    assert page.locator("html").get_attribute("dir") == "rtl"
+    page.close()
+
+    page = browser.new_page(java_script_enabled=False, viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+    page.route("**/*", lambda route: open_only_local(HOST, route))
+    page.goto(f"{ORIGIN}/en", wait_until="domcontentloaded", timeout=90000)
+    page.locator(".home-practice-answer summary").press("Enter")
+    expect(page.get_by_text("Answer: False. Weekend hours stayed the same.")).to_be_visible()
+    expect(page.locator("#hero a[href='/sample?locale=en']")).to_be_visible()
+    page.close()
+    print("Private referral, 200% text resizing, keyboard focus and non-script Reading fallback", flush=True)
+
+
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=BROWSER, headless=True)
         task_failures = []
-        for check in (inspect_home, inspect_application, inspect_application_submission, inspect_sample, inspect_mock_landing, inspect_mock_feedback):
+        for check in (inspect_home, inspect_application, inspect_application_submission, inspect_sample, inspect_mock_landing, inspect_mock_feedback, inspect_accessible_paths):
             try:
                 check(browser)
             except Exception as exc:

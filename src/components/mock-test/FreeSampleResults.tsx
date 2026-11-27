@@ -7,9 +7,9 @@ import { landing } from '@/lib/landing-copy';
 import type { Locale } from '@/lib/seo';
 
 const copy = {
-  en: { title: 'Your Reading sample results', score: 'Correct answers', note: 'This short exercise does not estimate an IELTS band.', answer: 'Answer', home: 'Back to IELTSLab' },
-  fr: { title: 'Vos résultats à l’exercice de Reading', score: 'Bonnes réponses', note: 'Cet exercice court ne prédit pas votre note à l’IELTS.', answer: 'Réponse', home: 'Retour à IELTSLab' },
-  ar: { title: 'نتيجتك في تمرين القراءة', score: 'الإجابات الصحيحة', note: 'لا يقدّر هذا التمرين القصير درجتك في اختبار IELTS.', answer: 'الإجابة', home: 'عُد إلى IELTSLab' },
+  en: { title: 'Your Reading sample results', score: 'Correct answers', note: 'This short exercise does not estimate an IELTS band.', answer: 'Answer' },
+  fr: { title: 'Vos résultats à l’exercice de Reading', score: 'Bonnes réponses', note: 'Cet exercice court ne prédit pas votre note à l’IELTS.', answer: 'Réponse' },
+  ar: { title: 'نتيجتك في تمرين القراءة', score: 'الإجابات الصحيحة', note: 'لا يقدّر هذا التمرين القصير درجتك في اختبار IELTS.', answer: 'الإجابة' },
 };
 
 export default function FreeSampleResults({ locale }: { locale: Locale }) {
@@ -32,7 +32,7 @@ export default function FreeSampleResults({ locale }: { locale: Locale }) {
       </ol>
       <div className="flex flex-wrap gap-4">
         <Link href={`/${locale}/mock-test`} className="inline-flex min-h-11 items-center rounded-lg bg-[#c4162c] px-4 text-white">{landing[locale].mockAction}</Link>
-        <Link href={`/${locale}`} className="inline-flex min-h-11 items-center underline">{t.home}</Link>
+        <Link href={`/${locale}#class-options`} className="inline-flex min-h-11 items-center underline">{landing[locale].action}</Link>
       </div>
     </main>
   );
