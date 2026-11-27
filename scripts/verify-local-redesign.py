@@ -18,13 +18,19 @@ def open_only_local(host, route):
         route.abort()
 
 def inspect_home(browser):
-    sizes = ((1440, 900), (820, 1180), (390, 844), (320, 720))
+    sizes = ((1440, 900), (1024, 900), (820, 1180), (768, 1024), (390, 844), (320, 720))
     for locale in ("en", "fr", "ar"):
         for width, height in sizes:
             page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
             page.route("**/*", lambda route: open_only_local(HOST, route))
             page.goto(f"{ORIGIN}/{locale}", wait_until="domcontentloaded", timeout=90000)
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), (locale, width)
+            assert page.locator(".home-original-nav").evaluate("""nav => [...nav.querySelectorAll('a,button')]
+                .filter(control => control.getClientRects().length)
+                .every(control => {
+                    const box = control.getBoundingClientRect();
+                    return box.left >= 0 && box.right <= innerWidth;
+                })"""), (locale, width, "clipped navigation control")
             assert page.locator("html").get_attribute("dir") == ("rtl" if locale == "ar" else "ltr")
             action = page.locator("#hero a[href='#intake']")
             box = action.bounding_box()
@@ -41,7 +47,7 @@ def inspect_home(browser):
                 nav.click()
                 expect(page.locator("#intake form input[name=fullName]")).to_be_visible()
             page.close()
-        print(f"{locale}: four viewports, red IELTS, highlighter, direct CTA and mock route", flush=True)
+        print(f"{locale}: six viewports, visible navigation, red IELTS, highlighter, direct CTA and mock route", flush=True)
 
 
 def inspect_application(browser):
