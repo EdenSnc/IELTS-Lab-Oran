@@ -233,7 +233,7 @@ def inspect_accessible_paths(browser):
     expect(page.locator("#facility iframe")).to_have_attribute("src", re.compile(r"https://www\.google\.com/maps/embed\?.*CCE%20Millennium%20Oran"))
     directions = page.locator("#facility .venue-map a")
     expect(directions).to_have_count(1)
-    expect(directions).to_have_attribute("href", re.compile(r"google\.com/maps/search/.*CCE%20Millennium%20Oran"))
+    expect(directions).to_have_attribute("href", "https://www.google.com/maps?cid=2753081087660591364")
     bubble = page.get_by_role("button", name="Contact IELTSLab")
     bubble.press("Enter")
     expect(page.get_by_role("link", name="Open Messenger")).to_have_attribute("href", "https://m.me/61591282143384")
