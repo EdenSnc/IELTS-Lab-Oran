@@ -3,7 +3,7 @@ import { getMessages } from 'next-intl/server';
 import PublicTelemetry from '@/components/PublicTelemetry';
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
-import { Inter, Cairo } from 'next/font/google';
+import { Inter, Cairo, Source_Serif_4 } from 'next/font/google';
 import FloatingWidgetClient from '@/components/FloatingWidgetClient';
 import AcquisitionUtmCapture from '@/components/AcquisitionUtmCapture';
 import { Locale, buildLocaleRootMetadata } from '@/lib/seo';
@@ -15,9 +15,12 @@ const inter = Inter({
   variable: '--font-inter-face',
 });
 
+const landingDisplay = Source_Serif_4({ subsets: ["latin"], display: "swap", preload: false, variable: "--font-landing-display" });
+
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
   display: 'swap',
+  preload: false,
   variable: '--font-cairo-face',
 });
 
@@ -53,8 +56,9 @@ export default async function LocaleLayout({
     <html
       lang={safeLocale}
       dir={isRtl ? 'rtl' : 'ltr'}
-      className={`scroll-smooth ${inter.variable} ${cairo.variable} ${fontClass}`}
+      className={`scroll-smooth ${inter.variable} ${cairo.variable} ${fontClass} ${landingDisplay.variable}`}
       data-scroll-behavior="smooth"
+      data-type="service"
       suppressHydrationWarning
     >
       <body suppressHydrationWarning className="bg-surface text-charcoal selection:bg-crimson selection:text-white antialiased">

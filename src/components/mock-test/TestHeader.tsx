@@ -1,5 +1,7 @@
 'use client';
 
+import { computeActiveTimeWarning } from '@/lib/attempts/timer-warnings';
+
 import { useEffect, useRef, useState } from 'react';
 import { useTestStore } from '@/lib/store/useTestStore';
 import { stopListeningAudio } from '@/lib/audio/listening-audio';
@@ -52,10 +54,14 @@ export default function TestHeader({
   onFinish,
   finishLabel = 'Finish test',
   sampleMode = false,
+  extraAction,
+  sectionLimitSeconds,
 }: {
   onFinish?: () => void | Promise<void>;
   finishLabel?: string;
   sampleMode?: boolean;
+  extraAction?: React.ReactNode;
+  sectionLimitSeconds?: number | null;
 }) {
   const timeLeft = useTestStore((state) => state.timeLeft);
   const setTimeLeft = useTestStore((state) => state.setTimeLeft);
@@ -126,12 +132,11 @@ export default function TestHeader({
     return () => document.removeEventListener('pointerdown', close);
   }, [showMenu]);
 
-  const timeWarning =
-    timeLeft <= 300
-      ? dismissedWarning === 5 ? null : 5
-      : timeLeft <= 600
-        ? dismissedWarning === 10 ? null : 10
-        : null;
+  const timeWarning = computeActiveTimeWarning({
+    timeLeftSeconds: timeLeft,
+    initialSectionSeconds: sectionLimitSeconds ?? Number.POSITIVE_INFINITY,
+    dismissedWarning,
+  });
   const minutes = Math.max(0, Math.ceil(timeLeft / 60));
   const remainingLabel = timeLeft > 0 && timeLeft <= 60
     ? '1 min left'
@@ -239,6 +244,7 @@ export default function TestHeader({
           </button>
         </div>
       </header>
+      {extraAction && <div className="flex shrink-0 justify-end border-b border-black/15 bg-white px-2">{extraAction}</div>}
 
       {showFinishModal && (
         <div className="ielts-modal-backdrop">

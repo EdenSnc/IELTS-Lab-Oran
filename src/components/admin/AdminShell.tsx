@@ -33,6 +33,9 @@ export default function AdminShell({ locale, children }: { locale: string; child
               {id === 'operations' ? <><span className="md:hidden">Payments</span><span className="hidden md:inline">{label}</span></> : label}
             </Link>
           ))}
+          <Link href={`/${locale}/admin/preview-feedback`} className="col-span-full flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100">
+            Mock feedback
+          </Link>
         </nav>
         <Link href={`/${locale}/account`} className="mx-3 mb-4 mt-auto hidden min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold text-stone-700 hover:bg-stone-100 md:flex">
           <WorkspaceIcon name="account" className="size-[18px]" /> Account

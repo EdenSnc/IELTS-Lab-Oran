@@ -8,9 +8,11 @@ import { authCopyForLocale, authErrorMessage } from './auth-copy';
 
 export default function OnboardingForm({
   locale,
+  destination,
   initial,
 }: {
   locale: string;
+  destination?: string;
   initial: { name: string; whatsapp: string; wilaya: string; preferredLocale: string };
 }) {
   const router = useRouter();
@@ -51,7 +53,7 @@ export default function OnboardingForm({
         : (payload.error ? authErrorMessage(locale, payload.error) : copy.onboarding.failed));
       return;
     }
-    router.replace(`/${locale}/account`);
+    router.replace(destination ?? `/${locale}/account`);
     router.refresh();
   }
 

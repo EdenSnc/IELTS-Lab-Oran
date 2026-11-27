@@ -303,20 +303,11 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
   }
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="flex min-w-0 flex-col md:min-h-[34rem]">
+    <form ref={formRef} onSubmit={submit} noValidate className="flex min-w-0 flex-col">
       {step === 0 && (
         <div className="flex flex-1 flex-col">
-          <p className="hidden text-xs font-bold uppercase tracking-[0.18em] text-[#b81428] md:block">{text.eyebrow}</p>
           <h3 className="text-2xl font-bold leading-tight tracking-[-0.035em] text-charcoal md:mt-3 md:text-3xl">{text.title}</h3>
           <p className="mt-3 text-sm leading-6 text-gray-700">{text.intro}</p>
-          <div className="mt-7 hidden gap-3 md:grid">
-            {text.reasons.map(([title, description], index) => (
-              <div key={title} className="flex gap-4 rounded-2xl bg-black/[0.025] p-4">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-crimson/[0.1] text-xs font-bold text-[#b81428]">{index + 1}</span>
-                <div><p className="text-sm font-semibold text-charcoal">{title}</p><p className="mt-1 text-xs leading-5 text-gray-600">{description}</p></div>
-              </div>
-            ))}
-          </div>
           <button type="button" onClick={advance} className="mt-4 min-h-12 w-full rounded-full bg-charcoal px-4 py-2 text-base font-bold text-white transition hover:bg-[#c4162c] md:mt-6">{text.begin}</button>
         </div>
       )}
@@ -350,7 +341,7 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
                       ? 'border-[#8e1826] bg-[#f7ecec]' : 'border-stone-200 bg-white hover:border-[#8e1826]'}`}>
                       <input type="radio" name="timeBlockId" value={block.id} checked={selected}
                         onChange={() => { setSelectedBlock(block.id); setMessage(undefined); }} className="size-5 shrink-0 accent-[#8e1826]" />
-                      <span><strong className="block">{slot.days}</strong><bdi className="tabular-nums">{slot.time}</bdi></span>
+                      <span><strong className="block">{slot.days}</strong><bdi dir="ltr" className="tabular-nums">{slot.time}</bdi></span>
                     </label>;
                   })}
                   <p className="text-xs text-stone-600">{timetable.preference}</p>

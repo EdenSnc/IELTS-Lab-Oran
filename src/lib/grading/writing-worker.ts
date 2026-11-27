@@ -1,4 +1,5 @@
 import 'server-only';
+import { ACADEMIC_PREVIEW_CODE } from '@/lib/attempts/academic-preview-core';
 
 import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
@@ -44,6 +45,7 @@ async function loadRunInput(gradingRunId: string) {
       attempt: {
         include: {
           manifest: true,
+          entitlement: { select: { product: { select: { code: true } } } },
           skillScores: true,
           speakingAppointment: true,
           questions: {
@@ -76,6 +78,9 @@ async function loadRunInput(gradingRunId: string) {
   });
   if (!run || run.skill !== 'WRITING' || run.graderKind !== 'AI') {
     throw new WritingGradingTerminalError('WRITING_GRADING_RUN_NOT_FOUND');
+  }
+  if (run.attempt.entitlement?.product.code === ACADEMIC_PREVIEW_CODE) {
+    throw new WritingGradingTerminalError('PREVIEW_WRITING_UNAVAILABLE');
   }
   if (!run.attempt.manifest) throw new WritingGradingTerminalError('ATTEMPT_MANIFEST_MISSING');
   if (!run.rubricVersion || run.rubricVersion.status !== 'PUBLISHED') {

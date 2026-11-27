@@ -15,6 +15,7 @@ import {
   type ObjectiveGroup,
 } from '@/lib/grading/objective-scoring-core';
 import { AuthError } from '@/lib/auth/request-user';
+import { ACADEMIC_PREVIEW_CODE } from './academic-preview-core';
 import { writingRunInputHash } from '@/lib/grading/writing-run-core';
 import { hashFrozenManifestPayload, parseFrozenManifestPayload } from './manifest-core';
 
@@ -39,7 +40,7 @@ export async function submitAndGradeObjectiveAttempt(attemptId: string, userId: 
       where: { id: attemptId, userId },
       include: {
         manifest: true,
-        entitlement: true,
+        entitlement: { include: { product: { select: { code: true } } } },
         blueprint: { select: { variant: true } },
         skillScores: true,
         gradingRuns: {
@@ -78,6 +79,7 @@ export async function submitAndGradeObjectiveAttempt(attemptId: string, userId: 
     }
     if (attempt.state !== AttemptState.ACTIVE) throw new AuthError('ATTEMPT_NOT_ACTIVE', 409);
     const entitlement = attempt.entitlement;
+    const isPreview = entitlement?.product.code === ACADEMIC_PREVIEW_CODE;
     const submissionTime = new Date();
     if (
       !entitlement
@@ -212,7 +214,8 @@ export async function submitAndGradeObjectiveAttempt(attemptId: string, userId: 
       throw new Error('GRADABLE_ATTEMPT_CONTENT_MISSING');
     }
     let writingGradingRunId: string | null = null;
-    if (writingQuestions.length === 2) {
+    // Preview submissions keep their essays without admitting provider calls.
+    if (writingQuestions.length === 2 && !isPreview) {
       if (entitlement.endsAt && entitlement.endsAt <= new Date()) {
         throw new AuthError('ENTITLEMENT_WINDOW_EXPIRED', 409);
       }
@@ -244,7 +247,7 @@ export async function submitAndGradeObjectiveAttempt(attemptId: string, userId: 
       });
       writingGradingRunId = gradingRun.id;
     }
-    const objectiveOnly = manifest.questions.every((question) => (
+    const objectiveOnly = isPreview || manifest.questions.every((question) => (
       question.skill === 'LISTENING' || question.skill === 'READING'
     ));
     const state = objectiveOnly ? AttemptState.COMPLETED : AttemptState.GRADING;

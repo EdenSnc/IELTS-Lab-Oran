@@ -178,6 +178,9 @@ function isExternalEventDuplicate(error: unknown): boolean {
 }
 
 export async function POST(request: Request) {
+  if (process.env.NODE_ENV === 'development' && process.env.IELTSLAB_LOCAL_PREVIEW === '1') {
+    return NextResponse.json({ error: 'LOCAL_PREVIEW_APPLICATION_DISABLED' }, { status: 503 });
+  }
   if (!request.headers.get('content-type')?.toLowerCase().startsWith('application/json')) {
     return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 });
   }

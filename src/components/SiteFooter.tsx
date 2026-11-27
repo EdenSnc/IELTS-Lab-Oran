@@ -28,7 +28,7 @@ const FOOTER_COPY: Record<
       ['IELTS Registration & 40,000 DA Fee', '/articles/how-to-register-algeria'],
       ['Computer IELTS in Algeria (2026)', '/articles/computer-vs-paper-ielts'],
       ['One Skill Retake Algeria (25,000 DA)', '/articles/ielts-one-skill-retake-algeria'],
-      ['First Oran Cohort Details (5,000 DA)', '/articles/first-ielts-preparation-cohort-oran'],
+      ['First Oran cohort archive', '/articles/first-ielts-preparation-cohort-oran'],
       ['All 11 IELTS Algeria Guides →', '/articles'],
     ],
     platformTitle: 'Platform & Legal',
@@ -47,7 +47,7 @@ const FOOTER_COPY: Record<
       ['Inscription IELTS & tarif 40 000 DA', '/articles/how-to-register-algeria'],
       ['IELTS sur ordinateur en Algérie', '/articles/computer-vs-paper-ielts'],
       ['One Skill Retake Algérie (25 000 DA)', '/articles/ielts-one-skill-retake-algeria'],
-      ['Premier groupe à Oran (5 000 DA)', '/articles/first-ielts-preparation-cohort-oran'],
+      ['Archive du premier groupe à Oran', '/articles/first-ielts-preparation-cohort-oran'],
       ['Les 11 guides IELTS Algérie →', '/articles'],
     ],
     platformTitle: 'Plateforme & Mentions',
@@ -66,7 +66,7 @@ const FOOTER_COPY: Record<
       ['التسجيل ورسوم IELTS بالجزائر (40,000 دج)', '/articles/how-to-register-algeria'],
       ['اختبار IELTS على الكمبيوتر بالجزائر', '/articles/computer-vs-paper-ielts'],
       ['إعادة مهارة واحدة One Skill Retake', '/articles/ielts-one-skill-retake-algeria'],
-      ['تفاصيل المجموعة الأولى بوهران (5,000 دج)', '/articles/first-ielts-preparation-cohort-oran'],
+      ['أرشيف المجموعة الأولى بوهران', '/articles/first-ielts-preparation-cohort-oran'],
       ['جميع أدلة IELTS الـ 11 ←', '/articles'],
     ],
     platformTitle: 'المنصة والشروط القانونية',
@@ -102,7 +102,7 @@ export default async function SiteFooter({ locale: localeProp }: { locale?: Loca
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span><bdi>{VENUE_PLUS_CODE}</bdi> · {copy.addressLine}</span>
+                <span><bdi dir="ltr">{VENUE_PLUS_CODE}</bdi> · {copy.addressLine}</span>
               </p>
               <p>
                 <a

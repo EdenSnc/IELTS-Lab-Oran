@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const lifecycleSources = new Map([
-  ['PRODUCT_VIEWED', 'src/components/MockTestOffer.tsx'],
   ['SIGNUP_STARTED', 'src/app/api/auth/password/route.ts'],
   ['ONBOARDING_COMPLETED', 'src/app/api/account/onboarding/route.ts'],
   ['CHECKOUT_CREATED', 'src/lib/payments/payment-service.ts'],
@@ -24,4 +23,11 @@ test('every required funnel lifecycle transition is wired server-side', () => {
 test('OAuth sign-in is not counted as signup started', () => {
   const route = readFileSync('src/app/api/auth/oauth/route.ts', 'utf8');
   assert.match(route, /input\.intent === ['"]sign-up['"]/u);
+});
+
+test('free mock entry points do not emit a paid product view or link to checkout', () => {
+  for (const path of ['src/components/MockTestOffer.tsx', 'src/app/[locale]/mock-test/page.tsx']) {
+    const source = readFileSync(path, 'utf8');
+    assert.doesNotMatch(source, /PRODUCT_VIEWED|payments\/checkout|priceMinor/);
+  }
 });

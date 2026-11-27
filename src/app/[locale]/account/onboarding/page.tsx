@@ -11,8 +11,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AccountOnboardingPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function AccountOnboardingPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ preview?: string }> }) {
   const { locale } = await params;
+  const destination = (await searchParams).preview === '1' ? `/${locale}/mock-test` : `/${locale}/account`;
   const client = await createSupabaseServerClient();
   const { data } = await client.auth.getUser();
   if (!data.user) redirect(`/${locale}/auth/sign-in`);
@@ -25,7 +26,7 @@ export default async function AccountOnboardingPage({ params }: { params: Promis
     } catch {
       // A completed profile must re-accept newly published policy versions here.
     }
-    if (ready) redirect(`/${locale}/account`);
+    if (ready) redirect(destination);
   }
   const metadata = data.user.user_metadata ?? {};
   const copy = authCopyForLocale(locale);
@@ -37,7 +38,7 @@ export default async function AccountOnboardingPage({ params }: { params: Promis
         <p className="mt-9 text-xs font-bold uppercase tracking-[0.18em] text-crimson">{copy.onboarding.eyebrow}</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em]">{copy.onboarding.title}</h1>
         <p className="mt-3 text-sm leading-6 text-black/55">{copy.onboarding.description}</p>
-        <OnboardingForm locale={locale} initial={{
+        <OnboardingForm locale={locale} destination={destination} initial={{
           name: user.name ?? (typeof metadata.full_name === 'string' ? metadata.full_name : ''),
           whatsapp: user.whatsapp ?? (typeof metadata.whatsapp === 'string' ? metadata.whatsapp : ''),
           wilaya: user.wilaya ?? (typeof metadata.wilaya === 'string' ? metadata.wilaya : ''),

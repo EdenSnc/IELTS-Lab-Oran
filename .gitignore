@@ -65,3 +65,7 @@ test-db.ts
 /extracted_dryrun.json
 /map_crop.png
 /IELTS-Lab-Oran-main.zip
+
+# Local redesign evidence and fixture downloads
+/.taste-skill/
+/scripts/__pycache__/

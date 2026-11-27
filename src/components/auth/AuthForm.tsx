@@ -96,7 +96,7 @@ export default function AuthForm({
     let error: { message: string } | null = null;
 
     if (mode === 'sign-in' || mode === 'sign-up') {
-      const emailRedirectTo = `${window.location.origin}/api/auth/callback?next=/${locale}/account`;
+      const emailRedirectTo = `${window.location.origin}/api/auth/callback?next=${encodeURIComponent(continueTo ?? `/${locale}/account`)}`;
       const response = await fetch('/api/auth/password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -136,6 +136,7 @@ export default function AuthForm({
   const needsEmail = mode !== 'update-password';
   const needsPassword = mode !== 'forgot-password';
   const needsConfirmation = mode === 'sign-up' || mode === 'update-password';
+  const previewQuery = continueTo === `/${locale}/mock-test` ? `?next=${encodeURIComponent(continueTo)}` : '';
   const inputClassName = 'h-12 w-full rounded-2xl border border-black/10 bg-black/[0.025] px-4 text-[15px] text-charcoal outline-none transition placeholder:text-black/35 focus:border-crimson/50 focus:bg-white focus:ring-4 focus:ring-crimson/[0.08]';
 
   return (
@@ -278,12 +279,12 @@ export default function AuthForm({
       <div className="mt-7 border-t border-black/[0.07] pt-6 text-center text-sm text-black/55">
         {mode === 'sign-in' && (
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-            <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-up`}>{localized.createAccount}</Link>
+            <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-up${previewQuery}`}>{localized.createAccount}</Link>
             <Link className="hover:text-charcoal" href={`/${locale}/auth/forgot-password`}>{localized.forgotPassword}</Link>
           </div>
         )}
-        {mode === 'sign-up' && <p>{localized.alreadyRegistered} <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-in`}>{localized.signIn}</Link></p>}
-        {mode === 'forgot-password' && <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-in`}>{localized.backToSignIn}</Link>}
+        {mode === 'sign-up' && <p>{localized.alreadyRegistered} <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-in${previewQuery}`}>{localized.signIn}</Link></p>}
+        {mode === 'forgot-password' && <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-in${previewQuery}`}>{localized.backToSignIn}</Link>}
       </div>
     </section>
   );

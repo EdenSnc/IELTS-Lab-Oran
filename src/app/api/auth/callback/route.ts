@@ -53,7 +53,8 @@ export async function GET(request: Request) {
     if (data.user) {
       const user = await syncApplicationUser(data.user, { syncWhatsapp: false });
       if (!user.onboardingCompletedAt) {
-        return NextResponse.redirect(new URL(`/${locale}/account/onboarding`, url.origin));
+        const preview = next === `/${locale}/mock-test` ? '?preview=1' : '';
+        return NextResponse.redirect(new URL(`/${locale}/account/onboarding${preview}`, url.origin));
       }
     }
   }

@@ -1,4 +1,5 @@
 import 'server-only';
+import { ACADEMIC_PREVIEW_CODE } from './academic-preview-core';
 
 import prisma from '@/lib/prisma';
 import { optionsFromJson, rewriteContentAssetUrls } from '@/lib/content/load-delivery-test-core';
@@ -8,6 +9,7 @@ import { hashFrozenManifestPayload, parseFrozenManifestPayload } from './manifes
 
 export type AttemptDelivery = {
   attempt: {
+    isPreview: boolean;
     id: string;
     state: string;
     mode: string;
@@ -31,6 +33,7 @@ export async function loadAttemptDelivery(attemptId: string, userId: string): Pr
   const attempt = await prisma.assessmentAttempt.findFirst({
     where: { id: attemptId, userId },
     include: {
+      entitlement: { select: { product: { select: { code: true } } } },
       blueprint: { select: { name: true, version: true, variant: true } },
       manifest: true,
       questions: {
@@ -178,6 +181,7 @@ export async function loadAttemptDelivery(attemptId: string, userId: string): Pr
 
   return {
     attempt: {
+      isPreview: attempt.entitlement?.product.code === ACADEMIC_PREVIEW_CODE,
       id: attempt.id,
       state: attempt.state,
       mode: attempt.mode,

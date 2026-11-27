@@ -21,6 +21,7 @@ export default function MockTestClient({
   finishLabel,
   resolveListeningAudio,
   sampleMode = false,
+  headerAction,
   locale = 'en',
 }: {
   test: DeliveryTest;
@@ -28,6 +29,7 @@ export default function MockTestClient({
   finishLabel?: string;
   resolveListeningAudio?: (stimulusId: string) => Promise<ListeningAudioResolution>;
   sampleMode?: boolean;
+  headerAction?: React.ReactNode;
   locale?: 'ar' | 'en' | 'fr';
 }) {
   const testPhase = useTestStore((state) => state.testPhase);
@@ -63,7 +65,7 @@ export default function MockTestClient({
     return (
       <>
         <StrictDRM />
-        <TestInstructions test={test} resolveListeningAudio={resolveListeningAudio} />
+        <TestInstructions test={test} sampleMode={sampleMode} resolveListeningAudio={resolveListeningAudio} />
       </>
     );
   }
@@ -90,7 +92,9 @@ export default function MockTestClient({
         className="ielts-test-shell relative flex h-[100dvh] w-screen flex-col overflow-hidden bg-white text-black"
         data-color-scheme={colorScheme}
       >
-      <TestHeader onFinish={onFinish} finishLabel={finishLabel} sampleMode={sampleMode} />
+      <TestHeader extraAction={headerAction} onFinish={onFinish} finishLabel={finishLabel} sampleMode={sampleMode}
+        sectionLimitSeconds={test.sections.find((section) => section.skill.toLowerCase() === activeSection)?.timeLimitSeconds}
+      />
       
       <div className="flex min-h-0 flex-1 overflow-hidden">
         <main className={`flex min-w-0 flex-1 overflow-hidden ${textSizeClass} ${colorClass}`}>

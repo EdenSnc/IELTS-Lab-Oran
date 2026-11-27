@@ -1,21 +1,39 @@
 'use client';
 
 import Link from 'next/link';
+import { useTestStore } from '@/lib/store/useTestStore';
+import { scoreOriginalReadingSample } from '@/lib/content/original-reading-sample';
+import { landing } from '@/lib/landing-copy';
+import type { Locale } from '@/lib/seo';
 
-export default function FreeSampleResults({ locale }: { locale: 'ar' | 'en' | 'fr' }) {
-  const copy = {
-    en: { eyebrow: 'Free sample complete', title: 'Ready for a full IELTS simulation?', body: 'Create your account to purchase one secure full mock-test attempt and keep your verified result.', cta: 'Create your account' },
-    fr: { eyebrow: 'Échantillon terminé', title: 'Prêt pour une simulation IELTS complète ?', body: 'Créez votre compte pour acheter une tentative complète et conserver votre résultat vérifié.', cta: 'Créer votre compte' },
-    ar: { eyebrow: 'اكتملت العينة المجانية', title: 'هل أنت مستعد لمحاكاة IELTS كاملة؟', body: 'أنشئ حسابك لشراء محاولة اختبار كاملة وآمنة والاحتفاظ بنتيجتك الموثقة.', cta: 'إنشاء حساب' },
-  }[locale];
+const copy = {
+  en: { title: 'Your Reading sample results', score: 'Correct answers', note: 'This short exercise does not estimate an IELTS band.', answer: 'Answer', home: 'Back to IELTSLab' },
+  fr: { title: 'Vos résultats à l’exercice de Reading', score: 'Bonnes réponses', note: 'Cet exercice court ne prédit pas votre note à l’IELTS.', answer: 'Réponse', home: 'Retour à IELTSLab' },
+  ar: { title: 'نتيجتك في تمرين القراءة', score: 'الإجابات الصحيحة', note: 'لا يقدّر هذا التمرين القصير درجتك في اختبار IELTS.', answer: 'الإجابة', home: 'عُد إلى IELTSLab' },
+};
+
+export default function FreeSampleResults({ locale }: { locale: Locale }) {
+  const answers = useTestStore((state) => state.answers.reading);
+  const result = scoreOriginalReadingSample(answers);
+  const t = copy[locale];
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f5f5f3] px-5 py-12">
-      <section className="w-full max-w-xl rounded-[2rem] border border-black/[0.07] bg-white p-8 text-center shadow-[0_24px_80px_-46px_rgba(0,0,0,0.45)] sm:p-12">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-crimson">{copy.eyebrow}</p>
-        <h1 className="mt-4 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{copy.title}</h1>
-        <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-black/55">{copy.body}</p>
-        <Link href={`/${locale}/auth/sign-up`} className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-charcoal px-7 py-3 text-sm font-bold text-white transition hover:bg-crimson">{copy.cta}</Link>
-      </section>
+    <main dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale} className="mx-auto min-h-screen max-w-3xl px-5 py-12">
+      <h1 className="text-3xl font-semibold">{t.title}</h1>
+      <p className="mt-4 text-lg">{t.score} <bdi dir="ltr">{result.correct} / {result.total}</bdi></p>
+      <p className="mt-2 text-gray-700">{t.note}</p>
+      <ol className="my-8 space-y-3">
+        {result.items.map((item) => (
+          <li key={item.number} className="rounded-xl border border-black/15 p-4" dir="ltr" lang="en">
+            <p className="font-semibold">{item.number}. {item.statement}</p>
+            <p>{t.answer} <b>{item.answer}</b>{item.selected ? ` · ${item.selected === item.answer ? '✓' : '×'} ${item.selected}` : ''}</p>
+            <p className="mt-2 text-sm text-gray-700">{item.explanation}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="flex flex-wrap gap-4">
+        <Link href={`/${locale}/mock-test`} className="inline-flex min-h-11 items-center rounded-lg bg-[#c4162c] px-4 text-white">{landing[locale].mockAction}</Link>
+        <Link href={`/${locale}`} className="inline-flex min-h-11 items-center underline">{t.home}</Link>
+      </div>
     </main>
   );
 }

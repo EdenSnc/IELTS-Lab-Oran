@@ -21,6 +21,7 @@ rtcConnectSources();
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  ...(process.env.IELTSLAB_LOCAL_PREVIEW === '1' ? { devIndicators: false as const } : {}),
   experimental: {
     globalNotFound: true,
   },

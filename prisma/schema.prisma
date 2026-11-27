@@ -1886,3 +1886,19 @@ model EntitlementConsumption {
   @@index([kind, createdAt])
   @@schema("app_private")
 }
+
+model PreviewFeedback {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  attemptId   String   @db.Uuid
+  reporterId  String   @db.Uuid
+  category    String
+  description String
+  contact     String?
+  section     Skill?
+  question    Int?
+  createdAt   DateTime @default(now())
+
+  @@index([reporterId, createdAt])
+  @@index([createdAt])
+  @@schema("app_private")
+}

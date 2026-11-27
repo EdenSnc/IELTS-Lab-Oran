@@ -6,6 +6,14 @@ import { stopListeningAudio } from '@/lib/audio/listening-audio';
 import { type IELTSSection, type ReviewMap, type TestAnswerMap, useTestStore } from '@/lib/store/useTestStore';
 import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
 import MockTestClient from './MockTestClient';
+import PreviewFeedback from './PreviewFeedback';
+import type { Locale } from '@/lib/seo';
+
+const writingCopy = {
+  en: { action: 'Writing feedback', unavailable: 'Writing feedback is unavailable. Your response is saved.' },
+  fr: { action: 'Correction du Writing', unavailable: 'La correction du Writing est indisponible. Votre réponse est enregistrée.' },
+  ar: { action: 'تقييم الكتابة', unavailable: 'تقييم الكتابة غير متاح حاليًا. تم حفظ إجابتك.' },
+};
 
 type DeliveryResponse = {
   responseId: string;
@@ -17,7 +25,7 @@ type DeliveryResponse = {
 };
 
 type AttemptPayload = {
-  attempt: { id: string; expiresAt: string | null };
+  attempt: { id: string; expiresAt: string | null; isPreview?: boolean };
   test: DeliveryTest;
   responses: DeliveryResponse[];
 };
@@ -26,7 +34,8 @@ type ScorePayload = {
   state: string;
   scores: Array<{ skill: string; rawScore: number | null; maximumRawScore: number | null; band: number | null }>;
   overallBand?: number | null;
-  writingStatus?: 'NOT_INCLUDED' | 'PENDING' | 'FAILED' | 'COMPLETE' | null;
+  isPreview?: boolean;
+  writingStatus?: 'NOT_INCLUDED' | 'PENDING' | 'FAILED' | 'COMPLETE' | 'UNAVAILABLE' | null;
   speakingStatus?: 'NOT_INCLUDED' | 'PENDING' | 'BOOKED' | 'COMPLETE' | null;
 };
 
@@ -51,10 +60,11 @@ function boundedSectionSeconds(sectionLimitSeconds: number | null | undefined, e
   return Math.min(sectionSeconds, globalSeconds);
 }
 
-export default function CommercialAttemptClient({ attemptId }: { attemptId: string }) {
+export default function CommercialAttemptClient({ attemptId, locale = 'en' }: { attemptId: string; locale?: Locale }) {
   const answers = useTestStore((state) => state.answers);
   const reviews = useTestStore((state) => state.markedForReview);
   const activeSection = useTestStore((state) => state.activeSection);
+  const currentQuestion = useTestStore((state) => state.currentQuestionId);
   const [payload, setPayload] = useState<AttemptPayload>();
   const [result, setResult] = useState<ScorePayload>();
   const [error, setError] = useState<string>();
@@ -307,10 +317,12 @@ export default function CommercialAttemptClient({ attemptId }: { attemptId: stri
   }, [currentSectionIndex, finish, hasNextSection, orderedSections, payload, saveKey]);
 
   if (result) {
+    const previewResult = result.isPreview || payload?.attempt.isPreview;
     const pendingWriting = result.writingStatus === 'PENDING';
     return (
       <main className="mx-auto min-h-screen max-w-3xl px-6 py-16">
         <h1 className="text-3xl font-semibold">Attempt complete</h1>
+        {previewResult && <PreviewFeedback attemptId={attemptId} locale={locale} />}
         <div className="mt-8 grid gap-4">
           {result.scores.map((score) => (
             <div key={score.skill} className="rounded-2xl border border-black/10 p-5">
@@ -319,10 +331,12 @@ export default function CommercialAttemptClient({ attemptId }: { attemptId: stri
               {score.band !== null && <p className="mt-1">Estimated band: {score.band.toFixed(1)}</p>}
             </div>
           ))}
-          {result.writingStatus && result.writingStatus !== 'NOT_INCLUDED' && !result.scores.some((score) => score.skill === 'WRITING') && (
+          {(previewResult || (result.writingStatus && result.writingStatus !== 'NOT_INCLUDED')) && !result.scores.some((score) => score.skill === 'WRITING') && (
             <div className="rounded-2xl border border-black/10 p-5">
               <h2 className="font-semibold">Writing</h2>
-              <p>{pendingWriting ? 'Pending' : 'Assessment unavailable'}</p>
+              {result.writingStatus === 'UNAVAILABLE' || previewResult ? (
+                <details><summary className="flex min-h-11 cursor-pointer items-center underline">{writingCopy[locale].action}</summary><p>{writingCopy[locale].unavailable}</p></details>
+              ) : <p>{pendingWriting ? 'Pending' : 'Assessment unavailable'}</p>}
             </div>
           )}
           {result.speakingStatus && result.speakingStatus !== 'NOT_INCLUDED' && !result.scores.some((score) => score.skill === 'SPEAKING') && (
@@ -352,6 +366,10 @@ export default function CommercialAttemptClient({ attemptId }: { attemptId: stri
         onFinish={handleSectionOrAttemptFinish}
         finishLabel={hasNextSection ? 'Finish section' : 'Finish test'}
         resolveListeningAudio={resolveListeningAudio}
+        headerAction={payload.attempt.isPreview && <PreviewFeedback attemptId={attemptId} locale={locale}
+          section={activeSection?.toUpperCase()}
+          question={payload.responses.some((response) => response.skill.toLowerCase() === activeSection && response.questionNumber === currentQuestion) ? currentQuestion : undefined}
+        />}
       />
     </>
   );

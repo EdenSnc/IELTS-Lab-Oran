@@ -17,8 +17,10 @@ const SECTION_VIDEOS: Record<IELTSSection, string> = {
 export default function TestInstructions({
   test,
   resolveListeningAudio,
+  sampleMode = false,
 }: {
   test: DeliveryTest;
+  sampleMode?: boolean;
   resolveListeningAudio?: (stimulusId: string) => Promise<ListeningAudioResolution>;
 }) {
   const startSection = useTestStore((state) => state.startSection);
@@ -211,7 +213,7 @@ export default function TestInstructions({
               </div>
             );
           })}
-          <div className="test-instructions-card overflow-hidden rounded-[5px] border border-[#707070] bg-white">
+          {!sampleMode && <div className="test-instructions-card overflow-hidden rounded-[5px] border border-[#707070] bg-white">
             <div className="test-instructions-card-header px-9 py-8">
               <h2 className="mb-2 text-[22px] font-bold text-[#333]">Speaking</h2>
               <h4 className="mb-2 font-bold text-[#c10037]">Live examiner appointment required</h4>
@@ -220,7 +222,7 @@ export default function TestInstructions({
                 Speaking appointments
               </Link>
             </div>
-          </div>
+          </div>}
         </div>
 
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#707070] pt-5">
