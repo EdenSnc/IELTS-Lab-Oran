@@ -1,6 +1,7 @@
 """Local-only browser acceptance checks for the IELTSLab redesign."""
 from datetime import date, timedelta
 import os
+import re
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
@@ -89,8 +90,7 @@ def inspect_application(browser):
 def inspect_sample(browser):
     page = browser.new_page()
     page.route("**/*", lambda route: open_only_local(HOST, route))
-    page.goto(f"{ORIGIN}/en/mock-test")
-    page.locator("main a[href='/sample?locale=en']").click()
+    page.goto(f"{ORIGIN}/sample?locale=en")
     expect(page.get_by_role("heading", name="Reading", exact=True)).to_be_visible(timeout=90000)
     assert page.get_by_text("Speaking appointments").count() == 0
     page.get_by_role("button", name="Test information.", exact=False).click()
@@ -108,14 +108,16 @@ def inspect_sample(browser):
     page.get_by_role("link", name="Apply for IELTS classes").click()
     expect(page).to_have_url(f"{ORIGIN}/en#intake", timeout=45000)
     page.close()
-    print("Free Reading sample: homepage entry, question selection, finish and score 1 / 5", flush=True)
+    print("Standalone Reading sample: question selection, finish and score 1 / 5", flush=True)
 
 def inspect_mock_landing(browser):
     page = browser.new_page()
     page.route("**/*", lambda route: open_only_local(HOST, route))
-    page.goto(f"{ORIGIN}/en/mock-test", timeout=90000)
-    expect(page.get_by_role("heading", name="Free Academic mock preview")).to_be_visible()
+    page.goto(f"{ORIGIN}/sim/test-1", timeout=90000)
+    expect(page).to_have_url(f"{ORIGIN}/en/mock-test")
+    expect(page.get_by_role("heading", name="Full IELTS Academic mock")).to_be_visible()
     expect(page.get_by_role("status")).to_contain_text("temporarily unavailable")
+    expect(page.locator(".home-page a[href^='/sample']")).to_have_count(0)
     assert "3,900" not in page.locator("main").inner_text()
     assert "checkout" not in page.locator("main").inner_text().lower()
     page.close()
@@ -221,15 +223,12 @@ def inspect_accessible_paths(browser):
 
     page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     page.route("**/*", lambda route: open_only_local(HOST, route))
-    page.route("https://www.openstreetmap.org/export/embed.html?*", lambda route: route.fulfill(status=200, body="Map fixture"))
     page.goto(f"{ORIGIN}/en#facility", wait_until="domcontentloaded", timeout=90000)
     page.locator('#mobile-nav-menu a[href="/fr#facility"]').wait_for(state="attached", timeout=45000)
-    toggle = page.get_by_role("button", name="Load interactive map")
-    expect(page.locator("#facility iframe")).to_have_count(0)
-    toggle.click()
-    expect(page.locator("#facility iframe")).to_have_attribute("src", __import__('re').compile("openstreetmap.org/export/embed"))
-    page.get_by_role("button", name="Hide interactive map").click()
-    expect(page.locator("#facility iframe")).to_have_count(0)
+    expect(page.locator("#facility iframe")).to_have_attribute("src", re.compile(r"https://www\.google\.com/maps/embed\?.*35\.7274375,-0\.5638125"))
+    directions = page.locator("#facility .venue-map a")
+    expect(directions).to_have_count(1)
+    expect(directions).to_have_attribute("href", re.compile(r"google\.com/maps/search/.*PCGP%2BXF"))
     bubble = page.get_by_role("button", name="Contact IELTSLab")
     bubble.press("Enter")
     expect(page.get_by_role("link", name="Open Messenger")).to_have_attribute("href", "https://m.me/61591282143384")

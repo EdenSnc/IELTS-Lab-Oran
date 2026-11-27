@@ -52,17 +52,13 @@ export default async function MockPreview({ params }: Props) {
         {blueprint ? (
           identity?.data.user ? <StartAcademicPreview locale={locale} /> : (
             <div className="home-hero-actions">
-              <Link className="home-button" href={`/${locale}/auth/sign-in?next=/${locale}/mock-test`}>{t.signin}</Link>
-              <Link className="home-link" href={`/${locale}/auth/sign-up?next=/${locale}/mock-test`}>{t.signup}</Link>
+              <Link className="home-button" href={`/${locale}/auth/sign-up?next=/${locale}/mock-test`}>{t.signup}</Link>
+              <Link className="home-link" href={`/${locale}/auth/sign-in?next=/${locale}/mock-test`}>{t.signin}</Link>
             </div>
           )
         ) : <p role="status">{t.unavailable}</p>}
-        <div className="home-detail">
-          <p>{t.sampleLead}</p>
-          <Link className="home-link" href={`/sample?locale=${locale}`}>{t.sample}</Link>
-        </div>
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} hideReadingSample />
     </div>
   );
 }

@@ -21,6 +21,18 @@ const PART_ORDER: Record<string, number> = {
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
+export const FULL_MOCK_SIMULATOR_ALIAS = 'test-1';
+const publicDemoVersion = { status: 'PUBLISHED' as const, test: { isPublicDemo: true } };
+const newestVersionFirst = [{ createdAt: 'desc' as const }, { id: 'desc' as const }];
+
+export async function getFullMockSimulatorSource() {
+  return prisma.testVersion.findFirst({
+    where: publicDemoVersion,
+    orderBy: newestVersionFirst,
+    select: { id: true, testId: true },
+  });
+}
+
 export function optionsFromJson(value: unknown): DeliveryOption[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((candidate) => {
@@ -53,19 +65,19 @@ export function rewriteContentAssetUrls(
 }
 
 export async function loadDeliveryTest(testId: string): Promise<DeliveryTest | null> {
-  if (testId !== 'test-1' && !UUID_PATTERN.test(testId)) return null;
+  if (testId !== FULL_MOCK_SIMULATOR_ALIAS && !UUID_PATTERN.test(testId)) return null;
   const productionStatus = process.env.NODE_ENV === 'production'
-    ? { status: 'PUBLISHED' as const, test: { isPublicDemo: true } }
+    ? publicDemoVersion
     : {};
-  const where = testId === 'test-1'
-    ? { status: 'PUBLISHED' as const, test: { isPublicDemo: true } }
+  const where = testId === FULL_MOCK_SIMULATOR_ALIAS
+    ? publicDemoVersion
     : { id: testId, ...productionStatus };
 
   const version = await prisma.testVersion.findFirst({
     where,
-    orderBy: testId === 'test-1' ? { createdAt: 'desc' } : undefined,
+    orderBy: testId === FULL_MOCK_SIMULATOR_ALIAS ? newestVersionFirst : undefined,
     include: {
-      test: { select: { title: true, variant: true } },
+      test: { select: { title: true, variant: true, isPublicDemo: true } },
       sections: {
         orderBy: { displayOrder: 'asc' },
         include: {
@@ -90,6 +102,10 @@ export async function loadDeliveryTest(testId: string): Promise<DeliveryTest | n
   });
 
   if (!version) return null;
+  if (testId !== FULL_MOCK_SIMULATOR_ALIAS && version.test.isPublicDemo) {
+    const simulatorSource = await getFullMockSimulatorSource();
+    if (simulatorSource?.testId === version.testId) return null;
+  }
 
   const assets = await prisma.contentAsset.findMany({
     select: { id: true, storageKey: true },

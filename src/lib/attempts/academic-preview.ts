@@ -4,16 +4,20 @@ import { AttemptMode } from '@prisma/client';
 import prisma from '@/lib/prisma';
 import { assertAccountReady } from '@/lib/auth/account-readiness';
 import { AuthError } from '@/lib/auth/request-user';
+import { getFullMockSimulatorSource } from '@/lib/content/load-delivery-test';
 import { createAuthenticatedAttempt } from './attempt-service';
 import { ACADEMIC_PREVIEW_BLUEPRINT_CODE, ACADEMIC_PREVIEW_CODE } from './academic-preview-core';
 
 export async function getAcademicPreviewBlueprint() {
+  const source = await getFullMockSimulatorSource();
+  if (!source) return null;
   return prisma.testBlueprint.findFirst({
     where: {
       code: ACADEMIC_PREVIEW_BLUEPRINT_CODE,
       version: 1,
       variant: 'ACADEMIC',
       status: 'PUBLISHED',
+      fixedTestVersionId: source.id,
       fixedTestVersion: { status: 'PUBLISHED', test: { variant: 'ACADEMIC' } },
     },
     select: { id: true },

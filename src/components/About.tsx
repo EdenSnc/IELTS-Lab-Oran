@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import Image from 'next/image';
+import instructorPortrait from '../../public/amine.jpg';
 import { Link } from '@/i18n/routing';
 import { Locale, SITE_URL, localizedUrl } from '@/lib/seo';
 
@@ -58,7 +59,7 @@ export default async function About() {
             <div className="relative w-full max-w-md aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border border-white/10 group">
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent z-10" />
               <Image
-                src="/amine.jpg"
+                src={instructorPortrait}
                 alt={t('imageAlt')}
                 fill
                 className="object-cover object-center transition-transform duration-700 group-hover:scale-105"

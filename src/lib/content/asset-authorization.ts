@@ -1,6 +1,7 @@
 import 'server-only';
 
 import prisma from '@/lib/prisma';
+import { getFullMockSimulatorSource } from './load-delivery-test';
 
 export async function isAssetLinkedToAttemptContent(
   assetId: string,
@@ -23,7 +24,12 @@ export async function isAssetLinkedToAttemptContent(
 }
 
 export async function isAssetLinkedToPublicDemo(assetId: string) {
-  const publicVersion = { status: 'PUBLISHED' as const, test: { isPublicDemo: true } };
+  const source = await getFullMockSimulatorSource();
+  const publicVersion = {
+    status: 'PUBLISHED' as const,
+    test: { isPublicDemo: true },
+    ...(source && { testId: { not: source.testId } }),
+  };
   return prisma.contentAsset.findFirst({
     where: {
       id: assetId,

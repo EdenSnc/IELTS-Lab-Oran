@@ -351,3 +351,50 @@ html:has(#class-options) { scroll-behavior: auto; }
 @media (max-width: 359px) { .hero-mock-action { padding-inline: .65rem; font-size: .9rem; } }
 
 .home-page .home-mock-page { padding-block-start: clamp(110px, 9vw, 140px); }
+
+/* The original centered introduction and standalone charcoal mock offer. */
+.classic-home .classic-hero {
+  min-height: 0;
+  padding-block: clamp(118px, 15svh, 156px) clamp(1.75rem, 4vw, 3.5rem);
+  display: block;
+}
+.classic-hero-copy { display: grid; justify-items: center; text-align: center; gap: .95rem; }
+.classic-home .classic-hero h1 { max-width: 18ch; font-size: clamp(2.45rem, 5.4vw, 5.35rem); }
+.classic-home:dir(rtl) .classic-hero h1 { font-size: clamp(2.4rem, 5vw, 4.7rem); }
+.classic-home .classic-hero .home-lead { max-width: 50ch; margin: 0; }
+.classic-home .classic-hero .home-hero-location { margin: 0; }
+.classic-home .classic-hero[data-enter] .classic-hero-copy { animation: home-enter 420ms ease-out both; }
+.classic-mock { scroll-margin-top: 105px; }
+.classic-home .classic-mock .classic-mock-card {
+  max-width: 1024px;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1.5rem, 3.7vw, 3rem);
+}
+.classic-mock-card h2 { font-size: clamp(1.55rem, 3.1vw, 2.65rem); }
+.classic-mock-card p { margin-block-start: .65rem; }
+.classic-home .direct-intake { background: transparent; padding-block: clamp(2.5rem, 6vw, 5.2rem); }
+.classic-home .direct-intake-grid {
+  border-radius: 24px;
+  background: #222123;
+  padding: clamp(1.3rem, 4vw, 3.1rem);
+}
+.classic-home .home-questions { margin-inline: auto; gap: .95rem; }
+.classic-home .home-faq h2 { text-align: center; text-transform: uppercase; margin-block-end: clamp(1.6rem, 4vw, 2.6rem); font-size: clamp(1.72rem, 3.2vw, 2.65rem); }
+.classic-home .home-questions details { background: #f7f5f1; border: 1px solid var(--home-rule); border-radius: 1.6rem; padding-inline: clamp(.9rem, 2.2vw, 1.5rem); }
+.classic-home .home-questions summary { min-height: 58px; padding-block: .8rem; }
+.classic-home .home-questions summary svg { color: var(--home-red); }
+.classic-home .home-questions p { padding-block-end: .35rem; }
+.venue-route { margin-block-start: .65rem; }
+@media (max-width: 760px) {
+  .classic-home .classic-hero { padding-block: 104px 25px; }
+  .classic-hero-copy { gap: .82rem; }
+  .classic-home .classic-hero h1 { max-width: 14ch; }
+  .classic-home .classic-mock .classic-mock-card { grid-template-columns: minmax(0,1fr); }
+  .classic-mock-card .hero-mock-action { justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .classic-home .classic-hero[data-enter] .classic-hero-copy { animation: none; }
+}

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import instructorPortrait from '../../../../public/amine.jpg';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import { Link } from '@/i18n/routing';
@@ -343,7 +344,7 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
             <div className="md:col-span-5">
               <div className="relative aspect-[3/4] w-full max-w-xs mx-auto overflow-hidden rounded-2xl border border-white/15">
                 <Image
-                  src="/amine.jpg"
+                  src={instructorPortrait}
                   alt={c.instructorTitle}
                   fill
                   sizes="(max-width: 768px) 80vw, 320px"

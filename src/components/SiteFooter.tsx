@@ -79,7 +79,7 @@ const FOOTER_COPY: Record<
   },
 };
 
-export default async function SiteFooter({ locale: localeProp, inlineMap = false }: { locale?: Locale; inlineMap?: boolean } = {}) {
+export default async function SiteFooter({ locale: localeProp, inlineMap = false, hideReadingSample = false }: { locale?: Locale; inlineMap?: boolean; hideReadingSample?: boolean } = {}) {
   const resolvedLocale = localeProp ?? (await getLocale());
   const safeLocale: Locale = resolvedLocale === 'fr' || resolvedLocale === 'ar' ? resolvedLocale : 'en';
   const t = await getTranslations({ locale: safeLocale, namespace: 'Facility' });
@@ -174,11 +174,11 @@ export default async function SiteFooter({ locale: localeProp, inlineMap = false
                   {copy.mockTest}
                 </Link>
               </li>
-              <li>
+              {!hideReadingSample && <li>
                 <a href={`/sample?locale=${safeLocale}`} className="transition-colors hover:text-[#b81428]">
                   {copy.freeSample}
                 </a>
-              </li>
+              </li>}
               <li>
                 <Link href="/about" className="transition-colors hover:text-[#b81428]">
                   {copy.about}
