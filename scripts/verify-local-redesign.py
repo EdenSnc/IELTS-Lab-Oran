@@ -40,7 +40,7 @@ def inspect_home(browser):
             assert page.locator("#hero mark").count() == 1
             assert page.locator("#mock-test a").get_attribute("href") == f"/{locale}/mock-test"
             assert page.locator("#hero input[type=radio]").count() == 0
-            assert page.locator("#facility bdi").inner_text() == "PCGP+XF"
+            assert page.locator("#facility .venue-map bdi").inner_text() == "PCGP+XF"
             if width == 390:
                 nav = page.locator(".home-original-nav a[href='/"+locale+"#intake']:visible").first
                 assert nav.bounding_box()["height"] >= 44
@@ -120,14 +120,13 @@ def inspect_mock_landing(browser):
     page = browser.new_page()
     page.route("**/*", lambda route: open_only_local(HOST, route))
     page.goto(f"{ORIGIN}/sim/test-1", timeout=90000)
-    expect(page).to_have_url(f"{ORIGIN}/en/mock-test")
-    expect(page.get_by_role("heading", name="Full IELTS Academic mock")).to_be_visible()
-    expect(page.get_by_role("status")).to_contain_text("temporarily unavailable")
-    expect(page.locator(".home-page a[href^='/sample']")).to_have_count(0)
+    expect(page).to_have_url(f"{ORIGIN}/en/auth/sign-up?next=%2Fen%2Fmock-test")
+    expect(page.get_by_role("heading", name="Create your account")).to_be_visible()
+    expect(page.get_by_role("link", name="Sign in", exact=True)).to_have_attribute("href", "/en/auth/sign-in?next=%2Fen%2Fmock-test")
     assert "3,900" not in page.locator("main").inner_text()
     assert "checkout" not in page.locator("main").inner_text().lower()
     page.close()
-    print("Mock landing: free description and truthful unavailable state without local approved content", flush=True)
+    print("Mock entry: direct account creation and the correct return path on sign-in", flush=True)
 
 def inspect_mock_feedback(browser):
     preview_id = "e75131ab-c502-4be4-9301-960908cf491b"
@@ -231,10 +230,10 @@ def inspect_accessible_paths(browser):
     page.route("**/*", lambda route: open_only_local(HOST, route))
     page.goto(f"{ORIGIN}/en#facility", wait_until="domcontentloaded", timeout=90000)
     page.locator('#mobile-nav-menu a[href="/fr#facility"]').wait_for(state="attached", timeout=45000)
-    expect(page.locator("#facility iframe")).to_have_attribute("src", re.compile(r"https://www\.google\.com/maps/embed\?.*35\.7274375,-0\.5638125"))
+    expect(page.locator("#facility iframe")).to_have_attribute("src", re.compile(r"https://www\.google\.com/maps/embed\?.*CCE%20Millennium%20Oran"))
     directions = page.locator("#facility .venue-map a")
     expect(directions).to_have_count(1)
-    expect(directions).to_have_attribute("href", re.compile(r"google\.com/maps/search/.*PCGP%2BXF"))
+    expect(directions).to_have_attribute("href", re.compile(r"google\.com/maps/search/.*CCE%20Millennium%20Oran"))
     bubble = page.get_by_role("button", name="Contact IELTSLab")
     bubble.press("Enter")
     expect(page.get_by_role("link", name="Open Messenger")).to_have_attribute("href", "https://m.me/61591282143384")

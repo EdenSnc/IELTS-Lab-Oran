@@ -8,6 +8,7 @@ import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
 import type { EnabledAuthProviders } from '@/lib/supabase/auth-providers';
 import { normalizeE164Phone } from '@/lib/phone';
 import { authCopyForLocale, authErrorMessage } from './auth-copy';
+import { landing, landingLocale } from '@/lib/landing-copy';
 
 export type AuthMode = 'sign-in' | 'sign-up' | 'forgot-password' | 'update-password';
 
@@ -136,7 +137,9 @@ export default function AuthForm({
   const needsEmail = mode !== 'update-password';
   const needsPassword = mode !== 'forgot-password';
   const needsConfirmation = mode === 'sign-up' || mode === 'update-password';
-  const previewQuery = continueTo === `/${locale}/mock-test` ? `?next=${encodeURIComponent(continueTo)}` : '';
+  const forMock = continueTo === `/${locale}/mock-test`;
+  const previewQuery = forMock ? `?next=${encodeURIComponent(continueTo)}` : '';
+  const mockCopy = landing[landingLocale(locale)];
   const inputClassName = 'h-12 w-full rounded-2xl border border-black/10 bg-black/[0.025] px-4 text-[15px] text-charcoal outline-none transition placeholder:text-black/35 focus:border-crimson/50 focus:bg-white focus:ring-4 focus:ring-crimson/[0.08]';
 
   return (
@@ -152,9 +155,9 @@ export default function AuthForm({
       </Link>
 
       <div className="mt-9">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-crimson">{copy.eyebrow}</p>
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-crimson">{forMock ? mockCopy.mockTitle : copy.eyebrow}</p>
         <h1 className="mt-3 text-[2rem] font-semibold tracking-[-0.035em] text-charcoal sm:text-[2.25rem]">{copy.title}</h1>
-        <p className="mt-3 max-w-sm text-[15px] leading-6 text-black/55">{copy.description}</p>
+        <p className="mt-3 max-w-sm text-[15px] leading-6 text-black/55">{forMock ? mockCopy.mockLead : copy.description}</p>
       </div>
 
       <form onSubmit={submit} className="mt-8 grid gap-4">

@@ -21,7 +21,7 @@ const FOOTER_COPY: Record<
   }
 > = {
   en: {
-    addressLine: 'Bir El Djir, Oran 31130, Algeria',
+    addressLine: 'Millennium Oran, Algeria',
     phoneLabel: 'Call +213 780 34 31 03',
     whatsappLabel: 'WhatsApp +213 780 34 31 03',
     guides: [
@@ -40,7 +40,7 @@ const FOOTER_COPY: Record<
     terms: 'Terms & Refund Policy',
   },
   fr: {
-    addressLine: 'Bir El Djir, Oran 31130, Algérie',
+    addressLine: 'Millennium Oran, Algérie',
     phoneLabel: 'Appeler +213 780 34 31 03',
     whatsappLabel: 'WhatsApp +213 780 34 31 03',
     guides: [
@@ -59,7 +59,7 @@ const FOOTER_COPY: Record<
     terms: 'Conditions & Remboursement',
   },
   ar: {
-    addressLine: 'بئر الجير، وهران 31130، الجزائر',
+    addressLine: 'ميلينيوم وهران، الجزائر',
     phoneLabel: 'اتصال هاتفي: +213 780 34 31 03',
     whatsappLabel: 'واتساب: +213 780 34 31 03',
     guides: [

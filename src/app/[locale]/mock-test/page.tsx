@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import StartAcademicPreview from '@/components/StartAcademicPreview';
@@ -28,10 +28,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function MockPreview({ params }: Props) {
   const locale = landingLocale((await params).locale);
   const t = landing[locale];
+  const { data: { user } } = await (await createSupabaseServerClient()).auth.getUser();
+  if (!user) redirect(`/${locale}/auth/sign-up?next=${encodeURIComponent(`/${locale}/mock-test`)}`);
+
   const blueprint = process.env.ATTEMPTS_ENABLED === 'false'
     ? null
     : await getAcademicPreviewBlueprint().catch(() => null);
-  const identity = blueprint ? await (await createSupabaseServerClient()).auth.getUser() : null;
   const breadcrumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -49,14 +51,7 @@ export default async function MockPreview({ params }: Props) {
         <h1>{t.mockTitle}</h1>
         <p className="home-lead">{t.mockLead}</p>
         <p>{t.mockDetail}</p>
-        {blueprint ? (
-          identity?.data.user ? <StartAcademicPreview locale={locale} /> : (
-            <div className="home-hero-actions">
-              <Link className="home-button" href={`/${locale}/auth/sign-up?next=/${locale}/mock-test`}>{t.signup}</Link>
-              <Link className="home-link" href={`/${locale}/auth/sign-in?next=/${locale}/mock-test`}>{t.signin}</Link>
-            </div>
-          )
-        ) : <p role="status">{t.unavailable}</p>}
+        {blueprint ? <StartAcademicPreview locale={locale} /> : <p role="status">{t.unavailable}</p>}
       </main>
       <SiteFooter locale={locale} hideReadingSample />
     </div>

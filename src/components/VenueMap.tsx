@@ -2,9 +2,9 @@ import { VENUE_MAP_EMBED_URL, VENUE_MAP_URL, VENUE_PLUS_CODE } from '@/lib/locat
 import type { Locale } from '@/lib/seo';
 
 const copy = {
-  en: { directions: 'Get directions in Google Maps', title: 'Google Maps directions to IELTSLab in Bir El Djir' },
-  fr: { directions: 'Itinéraire dans Google Maps', title: 'Itinéraire Google Maps vers IELTSLab à Bir El Djir' },
-  ar: { directions: 'افتح الاتجاهات في خرائط Google', title: 'اتجاهات خرائط Google إلى IELTSLab في بئر الجير' },
+  en: { directions: 'Open in Google Maps', title: 'CCE School in Millennium Oran on Google Maps' },
+  fr: { directions: 'Ouvrir dans Google Maps', title: 'CCE School à Millennium Oran sur Google Maps' },
+  ar: { directions: 'افتح خرائط Google', title: 'موقع CCE School في ميلينيوم وهران على خرائط Google' },
 };
 
 export default function VenueMap({ locale }: { locale: Locale }) {

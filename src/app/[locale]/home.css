@@ -202,6 +202,7 @@
 
 html:has(#class-options) { scroll-behavior: auto; }
 .home-faq, .home-guides { min-height: 0; }
+.home-page .home-faq button:focus-visible { border-radius: 1.75rem; outline-width: 2px; outline-offset: -4px; }
 .home-questions { display: grid; gap: .65rem; max-width: 52rem; }
 .home-questions details { border-block-end: 1px solid var(--home-rule); }
 .home-questions summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; min-height: 48px; padding-block: .65rem; padding-inline: .15rem; font-weight: 650; }
@@ -293,37 +294,44 @@ html:has(#class-options) { scroll-behavior: auto; }
 .venue-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; }
 .venue-controls button { color: var(--home-red); cursor: pointer; }
 .venue-controls bdi { white-space: nowrap; }
-.venue-map-frame { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--home-rule); border-radius: 18px; }
+.venue-wrap { max-width: 1024px; text-align: center; }
+.venue-wrap .venue-place { margin: .8rem 0 1.75rem; color: var(--home-muted); }
+.venue-map-frame { aspect-ratio: 21 / 9; overflow: hidden; border: 1px solid var(--home-rule); border-radius: 22px; }
 .venue-map-frame :is(img, iframe) { display: block; width: 100%; height: 100%; border: 0; }
 .venue-map-frame img { object-fit: contain; }
 .venue-class-illustration figcaption { min-height: 46px; display: flex; align-items: center; color: var(--home-muted); font-size: .85rem; }
 .venue-class-illustration img { width: 100%; height: auto; border-radius: 18px; }
 .home-page .home-instructor { min-height: auto; }
-.instructor-evidence { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.home-page .instructor-evidence :is(.instructor-portrait, .instructor-report) {
+.instructor-evidence { display: grid; place-items: center; }
+.home-page .instructor-evidence .instructor-portrait {
   display: block;
-  width: 100%;
+  width: min(100%, 260px);
   height: auto;
   aspect-ratio: auto;
   object-fit: contain;
   object-position: top center;
   border-radius: 15px;
+  justify-self: center;
 }
+.instructor-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; max-width: 26rem; margin-block-start: 1.65rem; }
+.instructor-scores > div { display: flex; flex-direction: column-reverse; gap: .35rem; padding: .95rem; border: 1px solid var(--home-rule); border-radius: 15px; }
+.instructor-scores dt { font-size: .875rem; color: var(--home-muted); }
+.instructor-scores dd { margin: 0; font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 760; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .home-contact { position: fixed; z-index: 35; inset-inline-end: 16px; inset-block-end: max(16px, env(safe-area-inset-bottom)); }
 .home-contact-trigger {
   display: grid;
   place-items: center;
-  min-height: 48px;
-  min-width: 48px;
-  border: 1px solid #555153;
+  min-height: 54px;
+  min-width: 54px;
+  border: 1px solid #ffffff70;
   border-radius: 50%;
-  background: #222123;
+  background: #0675eb;
   color: #fff;
-  box-shadow: 0 8px 25px #22212338;
+  box-shadow: 0 7px 20px #00427738;
   cursor: pointer;
   transition: transform .16s ease, background-color .16s;
 }
-.home-contact-trigger:hover { background: #3b3638; transform: translateY(-2px); }
+.home-contact-trigger:hover { background: #035dcc; transform: translateY(-2px); }
 .home-contact-trigger:active { transform: scale(.96); }
 .home-contact-links { position: absolute; inset-inline-end: 0; inset-block-end: calc(100% + 10px); padding: .55rem .8rem; min-width: min(200px, 80vw); background: #fff; border: 1px solid var(--home-rule); border-radius: 16px; box-shadow: 0 8px 28px #22212322; }
 .home-contact-links:not([hidden]) { display: grid; animation: direct-feedback 200ms ease-out both; }
@@ -335,8 +343,9 @@ html:has(#class-options) { scroll-behavior: auto; }
   .home-page .home-hero { padding-block: 103px 36px; }
   .home-page .home-hero-grid { gap: 24px; }
   .direct-intake-grid, .venue-grid { grid-template-columns: minmax(0, 1fr); }
-  .home-original-nav { top: 12px !important; }
   .home-contact { inset-inline-end: 12px; }
+  .venue-map-frame { aspect-ratio: 4 / 3; }
+  .home-page .instructor-evidence .instructor-portrait { width: min(100%, 208px); }
 }
 @media (max-width: 420px) {
   .direct-fields { grid-template-columns: minmax(0, 1fr); }
@@ -361,8 +370,17 @@ html:has(#class-options) { scroll-behavior: auto; }
 .classic-hero-copy { display: grid; justify-items: center; text-align: center; gap: .95rem; }
 .classic-home .classic-hero h1 { max-width: 18ch; font-size: clamp(2.45rem, 5.4vw, 5.35rem); }
 .classic-home:dir(rtl) .classic-hero h1 { font-size: clamp(2.4rem, 5vw, 4.7rem); }
-.classic-home .classic-hero .home-lead { max-width: 50ch; margin: 0; }
-.classic-home .classic-hero .home-hero-location { margin: 0; }
+.classic-home .classic-hero .home-lead { max-width: 50ch; margin: 0; text-wrap: balance; }
+.hero-location-link { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; color: var(--home-muted); font-size: .875rem; font-weight: 620; }
+.hero-location-link:hover { text-decoration: underline; text-underline-offset: .24em; }
+.home-marker { border-radius: 2px; padding-inline: .14em; background: #ffe47a; color: #251b0b; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.hero-marker { --marker-ink: #ffe47a; color: inherit; white-space: nowrap; background-color: transparent; background-image: linear-gradient(var(--marker-ink), var(--marker-ink)); background-repeat: no-repeat; background-size: 100% 62%; background-position: left 93%; }
+.classic-home:dir(rtl) .hero-marker { background-position-x: right; }
+.intake-marker-line { margin-block-start: .75rem; font-size: .875rem; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-marker { animation: marker-sweep .45s .25s ease-out both; }
+  @keyframes marker-sweep { from { background-size: 0 62%; } to { background-size: 100% 62%; } }
+}
 .classic-home .classic-hero[data-enter] .classic-hero-copy { animation: home-enter 420ms ease-out both; }
 .classic-mock { scroll-margin-top: 105px; }
 .classic-home .classic-mock .classic-mock-card {
@@ -381,12 +399,6 @@ html:has(#class-options) { scroll-behavior: auto; }
   background: #222123;
   padding: clamp(1.3rem, 4vw, 3.1rem);
 }
-.classic-home .home-questions { margin-inline: auto; gap: .95rem; }
-.classic-home .home-faq h2 { text-align: center; text-transform: uppercase; margin-block-end: clamp(1.6rem, 4vw, 2.6rem); font-size: clamp(1.72rem, 3.2vw, 2.65rem); }
-.classic-home .home-questions details { background: #f7f5f1; border: 1px solid var(--home-rule); border-radius: 1.6rem; padding-inline: clamp(.9rem, 2.2vw, 1.5rem); }
-.classic-home .home-questions summary { min-height: 58px; padding-block: .8rem; }
-.classic-home .home-questions summary svg { color: var(--home-red); }
-.classic-home .home-questions p { padding-block-end: .35rem; }
 .venue-route { margin-block-start: .65rem; }
 @media (max-width: 760px) {
   .classic-home .classic-hero { padding-block: 104px 25px; }

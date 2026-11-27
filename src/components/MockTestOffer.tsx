@@ -11,7 +11,7 @@ export default async function MockTestOffer() {
       <div className="wrap hero-mock-card classic-mock-card">
         <div>
           <h2 id="classic-mock-title">{t.mockTitle}</h2>
-          <p>{t.mockLead}</p>
+          <p>{t.mockCoverage}{' '}<mark className="home-marker">{t.mockFree}</mark>{' '}{t.mockAccount}</p>
         </div>
         <Link className="hero-mock-action" href="/mock-test">{t.mockAction}<span aria-hidden="true" className="home-arrow">↗</span></Link>
       </div>

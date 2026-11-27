@@ -22,9 +22,8 @@ export default function HomeContactBubble({ locale, whatsappUrl }: { locale: Loc
     }}>
       <button className="home-contact-trigger" ref={trigger} type="button" aria-label={t.title}
         aria-expanded={open} aria-controls="home-contact-links" onClick={() => setOpen(!open)}>
-        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3-.5L4 21l1.3-3.8A8.5 8.5 0 1 1 20.5 11.5Z" />
-          <path d="M8 13.5 11.1 10l2 2 2.9-3" />
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" fillRule="evenodd" d="M12 2C6.48 2 2 6.15 2 11.27c0 2.94 1.48 5.56 3.79 7.26V22l3.36-1.85c.9.25 1.86.38 2.85.38 5.52 0 10-4.15 10-9.26C22 6.15 17.52 2 12 2Zm.99 11.45-2.55-2.72-4.98 2.72 5.48-5.82 2.62 2.72 4.91-2.72-5.48 5.82Z" />
         </svg>
       </button>
       <div className="home-contact-links" id="home-contact-links" hidden={!open}>
