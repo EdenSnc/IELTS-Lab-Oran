@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import LandingNavbar from '@/components/LandingNavbar';
+import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import StartAcademicPreview from '@/components/StartAcademicPreview';
 import { landing, landingLocale } from '@/lib/landing-copy';
@@ -43,7 +43,7 @@ export default async function MockPreview({ params }: Props) {
 
   return (
     <div className="home-page">
-      <LandingNavbar />
+      <Navbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, '\\u003c') }} />
       <main id="main-content" className="home-mock-page">
         <h1>{t.mockTitle}</h1>

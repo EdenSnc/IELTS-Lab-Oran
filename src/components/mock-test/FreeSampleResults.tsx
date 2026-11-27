@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTestStore } from '@/lib/store/useTestStore';
 import { scoreOriginalReadingSample } from '@/lib/content/original-reading-sample';
 import { landing } from '@/lib/landing-copy';
+import { shortIntake } from '@/lib/short-intake-copy';
 import type { Locale } from '@/lib/seo';
 
 const copy = {
@@ -32,7 +33,7 @@ export default function FreeSampleResults({ locale }: { locale: Locale }) {
       </ol>
       <div className="flex flex-wrap gap-4">
         <Link href={`/${locale}/mock-test`} className="inline-flex min-h-11 items-center rounded-lg bg-[#c4162c] px-4 text-white">{landing[locale].mockAction}</Link>
-        <Link href={`/${locale}#class-options`} className="inline-flex min-h-11 items-center underline">{landing[locale].action}</Link>
+        <Link href={`/${locale}#intake`} className="inline-flex min-h-11 items-center underline">{shortIntake[locale].title}</Link>
       </div>
     </main>
   );

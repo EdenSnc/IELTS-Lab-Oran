@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { applicationSchema, isIeltsBand, oranToday } from './application';
+import { isIeltsBand, oranToday, storedApplicationSchema } from './application';
 import { latestAvailabilityEnd } from './availability';
 
 export function normalizeLeadPhone(value: string): string | null {
@@ -34,9 +34,18 @@ export const directLeadSchema = z.object({
   formName: z.string().trim().min(1).max(200).default('Direct Submission'),
   submissionId: z.uuid().optional(),
   source: z.enum(['lead_magnet_pdf', 'workshop', 'cohort_waitlist', 'unknown']).default('unknown'),
-  application: applicationSchema.optional(),
-}).strict().superRefine(({ application }, context) => {
+  application: storedApplicationSchema.optional(),
+}).strict().superRefine(({ application, fullName, submissionId }, context) => {
   if (!application) return;
+  if (application.schemaVersion === 5) {
+    if (application.examDate && application.examDate < oranToday()) {
+      context.addIssue({ code: 'custom', path: ['application', 'examDate'], message: 'Choose today or a future date.' });
+    }
+    if (!fullName) context.addIssue({ code: 'custom', path: ['fullName'], message: 'Name is required.' });
+    if (!submissionId) context.addIssue({ code: 'custom', path: ['submissionId'], message: 'Submission ID is required.' });
+    if (application.scheduledBlock) context.addIssue({ code: 'custom', path: ['application', 'scheduledBlock'], message: 'Class times are confirmed by the server.' });
+    return;
+  }
   const examField = application.bookedExam ? 'bookedExamDate' : 'targetExamDate';
   const examDate = application[examField];
   if (examDate && examDate < oranToday()) context.addIssue({ code: 'custom', path: ['application', examField], message: 'Choose today or a future date.' });

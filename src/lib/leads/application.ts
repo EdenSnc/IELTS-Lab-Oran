@@ -83,7 +83,23 @@ export const applicationSchema = z.object({
   recentScore: application.takenIelts ? application.recentScore : null,
 }));
 
-export type ApplicationData = z.infer<typeof applicationSchema>;
+export const shortApplicationSchema = z.object({
+  schemaVersion: z.literal(5),
+  format: z.enum(['group', 'private']),
+  timeBlockId: z.uuid().nullish(),
+  scheduledBlock: cohortBlockSnapshotSchema.nullish(),
+  skillFocus: z.enum(['writing', 'speaking', 'listening', 'reading', 'all']).nullish(),
+  examDate: isoDate.nullish(),
+  locale: z.enum(['en', 'fr', 'ar']),
+  attribution: z.object({ utmContent: nullableShortText }).strict(),
+}).strict().superRefine((application, context) => {
+  if (application.format === 'private' && (application.timeBlockId || application.scheduledBlock)) {
+    context.addIssue({ code: 'custom', path: ['timeBlockId'], message: 'Private sessions are confirmed separately.' });
+  }
+});
+
+export const storedApplicationSchema = z.discriminatedUnion('schemaVersion', [shortApplicationSchema, applicationSchema]);
+export type ApplicationData = z.infer<typeof storedApplicationSchema>;
 
 export function boundedTallyAnswer(value: unknown): string | string[] | null {
   if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {

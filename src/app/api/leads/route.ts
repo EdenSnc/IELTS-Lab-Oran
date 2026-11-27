@@ -147,16 +147,18 @@ function directLead(data: z.output<typeof directLeadSchema>): LeadInput {
     email: data.email?.toLowerCase() ?? null,
     fullName: data.fullName ?? null,
     formName: data.formName,
-    source: data.source,
+    source: data.application?.schemaVersion === 5
+      ? data.application.format === 'private' ? LeadSource.unknown : LeadSource.cohort_waitlist
+      : data.source,
     utmSource: data.utmSource ?? null,
     utmMedium: data.utmMedium ?? null,
     utmCampaign: data.utmCampaign ?? null,
     utmContent: data.utmContent ?? null,
     externalEventId: data.submissionId && data.application ? `website-application:${data.submissionId}` : null,
     scanId: data.utmSource === 'ieltslab' ? data.scanId : null,
-    schedule: data.application ? {
-      id: data.application.schemaVersion === 4 ? data.application.timeBlockId ?? null : null,
-      legacy: data.application.schemaVersion !== 4,
+    schedule: data.application && (data.application.schemaVersion !== 5 || (data.application.format === 'group' && data.application.timeBlockId)) ? {
+      id: data.application.schemaVersion >= 4 ? data.application.timeBlockId ?? null : null,
+      legacy: data.application.schemaVersion < 4,
     } : undefined,
     application: data.application ? {
       ...data.application,
@@ -280,8 +282,10 @@ export async function POST(request: Request) {
         if (Boolean(block) !== Boolean(lead.schedule.id)) {
           throw new Error(lead.schedule.legacy ? 'APPLICATION_FORM_UPDATED' : 'COHORT_TIMETABLE_CHANGED');
         }
-        application = { ...(application as ApplicationData), schemaVersion: 4, availability: undefined,
-          timeBlockId: lead.schedule.id, scheduledBlock: block };
+        const current = application as ApplicationData;
+        application = current.schemaVersion === 5
+          ? { ...current, timeBlockId: lead.schedule.id, scheduledBlock: block }
+          : { ...current, schemaVersion: 4, availability: undefined, timeBlockId: lead.schedule.id, scheduledBlock: block };
       }
 
       if (application) {

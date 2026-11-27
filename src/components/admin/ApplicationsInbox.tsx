@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useRef, useState, type FormEvent } from 'react';
 import AvailabilityPicker from '@/components/AvailabilityPicker';
 import ConfirmAction, { type Confirmation } from './ConfirmAction';
-import { founderDetailsSchema, type FounderDetails } from '@/lib/admin/application-record';
+import { founderDetailsSchema, privateLessonStages, type FounderDetails } from '@/lib/admin/application-record';
 import { availabilityCopy, formatAvailabilityHour, weekdays, type AvailabilityWindow } from '@/lib/leads/availability';
 
 export type InboxItem = {
@@ -12,6 +12,7 @@ export type InboxItem = {
   received: string;
   archived: boolean;
   poster?: string;
+  privateLesson?: boolean;
   details: FounderDetails;
   override: FounderDetails | null;
   notes?: string;
@@ -23,11 +24,12 @@ const fieldClass = 'min-h-11 w-full min-w-0 rounded-xl border border-gray-200 bg
 const buttonClass = 'inline-flex min-h-11 items-center justify-center rounded-full border border-gray-200 bg-white px-4 text-sm font-semibold disabled:opacity-50';
 const primaryClass = 'inline-flex min-h-11 items-center justify-center rounded-full bg-charcoal px-4 text-sm font-semibold text-white disabled:opacity-50';
 
-function ApplicationEditor({ details, pending, onSave, onCancel }: {
+function ApplicationEditor({ details, pending, onSave, onCancel, privateLesson = false }: {
   details: FounderDetails;
   pending: boolean;
   onSave: (details: FounderDetails) => void;
   onCancel: () => void;
+  privateLesson?: boolean;
 }) {
   const [windows, setWindows] = useState<AvailabilityWindow[]>(details.availability?.mode === 'windows' ? details.availability.windows : []);
   const [flexible, setFlexible] = useState(details.availability?.mode === 'flexible');
@@ -39,13 +41,14 @@ function ApplicationEditor({ details, pending, onSave, onCancel }: {
     if (draft && !flexible) { setError('Add the time window or clear it before saving.'); return; }
     const f = new FormData(event.currentTarget);
     const parsed = founderDetailsSchema.safeParse({
+      privateLesson: privateLesson ? { stage: f.get('lessonStage'), confirmedTime: f.get('confirmedTime') || null } : details.privateLesson,
       name: f.get('name'),
       phone: f.get('phone'),
       email: String(f.get('email') ?? '').trim() || null,
       notes: f.get('notes'),
       availability: flexible ? { mode: 'flexible' } : windows.length ? { mode: 'windows', windows } : null,
     });
-    if (!parsed.success) { setError(parsed.error.issues[0]?.path[0] === 'phone' ? 'Check the WhatsApp number.' : 'Check the applicant details.'); return; }
+    if (!parsed.success) { setError(parsed.error.issues[0]?.path[0] === 'phone' ? 'Check the WhatsApp number.' : parsed.error.issues[0]?.path[0] === 'privateLesson' ? 'Enter a valid confirmed time before marking the lesson booked.' : 'Check the applicant details.'); return; }
     setError('');
     onSave(parsed.data);
   }
@@ -67,6 +70,18 @@ function ApplicationEditor({ details, pending, onSave, onCancel }: {
           {!flexible && <AvailabilityPicker locale="en" windows={windows} onChange={setWindows} onDraft={setDraft} />}
         </div>
       </details>
+      {privateLesson && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="grid gap-1 text-sm font-semibold">Private lesson stage
+            <select name="lessonStage" defaultValue={details.privateLesson?.stage ?? 'Received'} className={fieldClass}>
+              {privateLessonStages.map(stage => <option key={stage}>{stage}</option>)}
+            </select>
+          </label>
+          <label className="grid gap-1 text-sm font-semibold">Confirmed time (Oran)
+            <input name="confirmedTime" type="datetime-local" defaultValue={details.privateLesson?.confirmedTime ?? ''} className={fieldClass} />
+          </label>
+        </div>
+      )}
       <label className="grid gap-1 text-sm font-semibold">Private notes<textarea name="notes" defaultValue={details.notes} rows={2} maxLength={1500} className={`${fieldClass} py-2`} /></label>
       {error && <p role="alert" className="text-sm font-medium text-crimson">{error}</p>}
       <div className="flex flex-wrap gap-2">
@@ -155,7 +170,7 @@ export default function ApplicationsInbox({ rows, archived, expandedId }: { rows
                 {row.archived ? 'Restore application' : 'Delete application'}
               </button>
             </div>
-            {!archived && editing === row.id && <ApplicationEditor key={row.id} details={row.details} pending={pending}
+            {!archived && editing === row.id && <ApplicationEditor key={row.id} details={row.details} pending={pending} privateLesson={row.privateLesson}
               onCancel={() => setEditing(undefined)} onSave={(details) => void save({ action: 'edit', id: row.id, details }, { action: 'edit', id: row.id, details: row.override })} />}
           </div>
         </details>

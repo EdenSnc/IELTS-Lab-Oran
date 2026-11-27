@@ -157,3 +157,21 @@ test('an explicit new campaign replaces old attribution rather than inheriting a
   assert.equal(resolveVisitUtms(new URLSearchParams('utm_source=instagram'), { ...poster, il_scan: scan }).il_scan, undefined);
   assert.equal(resolveVisitUtms(new URLSearchParams(`utm_source=ieltslab&utm_content=code123456789&il_scan=${scan}`), {}).il_scan, scan);
 });
+
+
+test('two-field private requests retain attribution without group schedule or questionnaire', () => {
+  const submissionId = '53a599da-1e2f-4f44-a83b-f3722d5c96e1';
+  const request = {
+    phone: '0555000000', fullName: 'Local fixture', submissionId, scanId: submissionId,
+    utmSource: 'ieltslab', utmContent: 'poster-fixture',
+    application: { schemaVersion: 5, locale: 'fr', format: 'private', attribution: { utmContent: 'poster-fixture' } },
+  };
+  const destination = directLeadSchema.parse(request);
+  assert.equal(destination.phone, '+213555000000');
+  assert.equal(destination.application?.schemaVersion, 5);
+  assert.equal(destination.scanId, submissionId);
+  assert.equal(directLeadSchema.safeParse({ ...request, fullName: null }).success, false);
+  assert.equal(directLeadSchema.safeParse({ ...request, submissionId: undefined }).success, false);
+  assert.equal(directLeadSchema.safeParse({ ...request, application: { ...request.application, timeBlockId: submissionId } }).success, false);
+  assert.equal(directLeadSchema.safeParse({ ...request, application: { ...request.application, format: 'group' } }).success, true);
+});

@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import Script from 'next/script';
 import type { Metadata } from 'next';
-import LandingNavbar from '@/components/LandingNavbar';
+import Navbar from '@/components/Navbar';
+import VenueMap from '@/components/VenueMap';
+import HomeContactBubble from '@/components/HomeContactBubble';
 import Hero from '@/components/Hero';
-import ClassOptions from '@/components/ClassOptions';
 import FAQ from '@/components/FAQ';
 import Intake from '@/components/Intake';
-import MockTestOffer from '@/components/MockTestOffer';
 import FeaturedGuides from '@/components/FeaturedGuides';
 import LocalSchema from '@/components/LocalSchema';
 import SiteFooter from '@/components/SiteFooter';
@@ -27,18 +27,39 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
+const classroomLabel = {
+  en: 'Illustrative study space', fr: 'Espace d’étude · photo illustrative', ar: 'مساحة للدراسة · صورة توضيحية',
+};
+const resultLabel = {
+  en: 'Amine’s IELTS report', fr: 'Résultats IELTS d’Amine', ar: 'نتيجة أمين في اختبار IELTS',
+};
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = landingLocale((await params).locale);
   const t = landing[locale];
   const instructor = locale === 'ar' ? 'أمين سنوسي' : 'Amine Senouci';
+  const whatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '213780343103').replace(/\D/gu, '');
   return (
     <div className="home-page">
       <LocalSchema locale={locale} />
-      <LandingNavbar />
+      <Navbar landing />
       <main id="main-content">
         <Hero />
-        <ClassOptions locale={locale} />
         <Intake />
+        <section id="facility" className="home-section venue-section">
+          <div className="wrap">
+            <h2>{t.directions}</h2>
+            <p className="home-lead venue-place">{t.place}</p>
+            <div className="venue-grid">
+              <VenueMap locale={locale} />
+              <figure className="venue-class-illustration">
+                <figcaption>{classroomLabel[locale]}</figcaption>
+                <Image src="/classroom-illustration.jpg"
+                  alt="" width={1100} height={733} sizes="(max-width: 760px) 92vw, 520px" />
+              </figure>
+            </div>
+          </div>
+        </section>
         <section id="instructor" className="home-section home-instructor" data-moment="word-highlight">
           <div className="wrap home-instructor-grid" id="methodology"><span id="testimonials" className="home-alias" />
             <div>
@@ -47,14 +68,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <p className="home-fine">{t.role}</p>
               <p className="home-lead mo-wh__text">{t.proof}</p>
             </div>
-            <Image src="/amine.jpg" alt={instructor} width={480} height={480} sizes="(max-width: 760px) 80vw, (max-width: 899px) 42vw, 600px" />
+            <div className="instructor-evidence">
+              <Image className="instructor-portrait" src="/amine.jpg" alt={instructor} width={576} height={1024} sizes="(max-width: 760px) 42vw, 260px" />
+              <Image className="instructor-report" src="/ielts-band-score-background.jpg" alt={resultLabel[locale]} width={1200} height={1600} sizes="(max-width: 760px) 42vw, 300px" />
+            </div>
           </div>
         </section>
         <FAQ />
-        <MockTestOffer />
         <FeaturedGuides locale={locale} />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} inlineMap />
+      <HomeContactBubble locale={locale} whatsappUrl={`https://wa.me/${whatsapp}`} />
       <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
     </div>
   );

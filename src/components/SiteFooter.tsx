@@ -79,7 +79,7 @@ const FOOTER_COPY: Record<
   },
 };
 
-export default async function SiteFooter({ locale: localeProp }: { locale?: Locale } = {}) {
+export default async function SiteFooter({ locale: localeProp, inlineMap = false }: { locale?: Locale; inlineMap?: boolean } = {}) {
   const resolvedLocale = localeProp ?? (await getLocale());
   const safeLocale: Locale = resolvedLocale === 'fr' || resolvedLocale === 'ar' ? resolvedLocale : 'en';
   const t = await getTranslations({ locale: safeLocale, namespace: 'Facility' });
@@ -106,8 +106,8 @@ export default async function SiteFooter({ locale: localeProp }: { locale?: Loca
               </p>
               <p>
                 <a
-                  href={VENUE_MAP_URL}
-                  target="_blank"
+                  href={inlineMap ? "#facility" : VENUE_MAP_URL}
+                  target={inlineMap ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b81428] underline decoration-crimson/30 underline-offset-4 hover:decoration-crimson"
                 >
