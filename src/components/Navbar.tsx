@@ -89,15 +89,17 @@ export default function Navbar({ landing = false }: { landing?: boolean } = {}) 
 
   return (
     <div ref={shell} className="fixed inset-x-0 top-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-5xl min-[960px]:top-6">
-      <nav aria-label={home.navigation} className="home-original-nav flex min-h-[50px] items-center justify-between gap-2 rounded-full border border-gray-200/80 bg-white/95 px-2 py-0.5 shadow-soft backdrop-blur-lg min-[960px]:gap-4 min-[960px]:px-4">
+      <nav aria-label={home.navigation} className="home-original-nav flex items-center justify-between gap-2 rounded-full border border-gray-200/80 bg-white/95 px-2 py-1.5 shadow-soft backdrop-blur-lg min-[960px]:gap-4 min-[960px]:px-4">
         {/* Logo */}
-        <Link href="/" onClick={() => setMobileOpen(false)} className="flex shrink-0 items-center gap-1.5 ps-1.5 group min-[960px]:gap-2">
-          <Image src="/ielts-lab-mark.svg" alt={t('logoAlt')} width={32} height={32} loading="eager" className="h-8 w-8 object-contain" />
-          <span className="hidden whitespace-nowrap text-xs font-bold tracking-tight text-charcoal transition-colors group-hover:text-crimson min-[375px]:block sm:text-sm">{t('title')}</span>
-        </Link>
+        <div className="flex h-9 shrink-0 items-center">
+          <Link href="/" onClick={() => setMobileOpen(false)} className="group flex h-11 items-center gap-1.5 ps-1.5 min-[960px]:gap-2">
+            <Image src="/ielts-lab-mark.svg" alt={t('logoAlt')} width={32} height={32} loading="eager" className="h-8 w-8 object-contain" />
+            <span className="hidden whitespace-nowrap text-xs font-bold tracking-tight text-charcoal transition-colors group-hover:text-crimson min-[375px]:block sm:text-sm">{t('title')}</span>
+          </Link>
+        </div>
 
         {/* Center Links - Desktop only */}
-        <div className="hidden items-center gap-4 whitespace-nowrap text-xs font-bold uppercase tracking-wide text-gray-700 min-[960px]:flex xl:gap-6 [&>a]:inline-flex [&>a]:items-center">
+        <div className="hidden h-9 items-center gap-4 whitespace-nowrap text-xs font-bold uppercase tracking-wide text-gray-700 min-[960px]:flex xl:gap-6 [&>a]:inline-flex [&>a]:h-11 [&>a]:items-center">
           <Link href={landing ? "/#instructor" : "/#methodology"} className="hover:text-charcoal transition-colors">{landing ? home.instructor : t('methodology')}</Link>
           <Link href="/articles" className="hover:text-charcoal transition-colors">{t('articles')}</Link>
           <Link href="/mock-test" className="hover:text-charcoal transition-colors">{t('mockTest')}</Link>
@@ -105,29 +107,39 @@ export default function Navbar({ landing = false }: { landing?: boolean } = {}) 
           <Link href={landing ? "/#facility" : "/#faq"} className="hover:text-charcoal transition-colors">{landing ? home.location : t('faq')}</Link>
         </div>
 
-        {/* Right Side */}
-        <div className="flex shrink-0 items-center gap-1 pe-0.5 sm:gap-2">
+        {/* The 36px row holds compact surfaces inside 44px hit areas. */}
+        <div className="flex h-9 shrink-0 items-center gap-1 pe-0.5 sm:gap-2">
           {/* Language switcher - sm and up */}
-          <div className="hidden min-[640px]:flex items-center bg-gray-100 rounded-full p-0.5 border border-gray-200 [&>a]:inline-flex [&>a]:items-center">
-            <Link href={`${pathname}${hash}`} locale="en" className={`text-[10px] font-bold px-3 py-1.5 rounded-full ${locale === 'en' ? 'bg-charcoal text-white shadow-sm pointer-events-none' : 'text-gray-700 hover:text-charcoal transition-all'}`}>EN</Link>
-            <Link href={`${pathname}${hash}`} locale="fr" className={`text-[10px] font-bold px-3 py-1.5 rounded-full ${locale === 'fr' ? 'bg-charcoal text-white shadow-sm pointer-events-none' : 'text-gray-700 hover:text-charcoal transition-all'}`}>FR</Link>
-            <Link href={`${pathname}${hash}`} locale="ar" className={`text-[10px] font-bold px-3 py-1.5 rounded-full ${locale === 'ar' ? 'bg-charcoal text-white shadow-sm pointer-events-none' : 'text-gray-700 hover:text-charcoal transition-all'}`}>AR</Link>
+          <div className="hidden h-[34px] items-center rounded-full border border-gray-200 bg-gray-100 p-0.5 min-[640px]:flex">
+            {(['en', 'fr', 'ar'] as const).map((language) => (
+              <Link key={language} href={`${pathname}${hash}`} locale={language}
+                aria-current={locale === language ? 'page' : undefined}
+                className={`inline-flex h-11 items-center rounded-full text-[10px] font-bold ${locale === language ? 'pointer-events-none' : 'text-gray-700 hover:text-charcoal'}`}>
+                <span className={`inline-flex h-7 items-center rounded-full px-3 ${locale === language ? 'bg-charcoal text-white shadow-sm' : ''}`}>
+                  {language.toUpperCase()}
+                </span>
+              </Link>
+            ))}
           </div>
-          <Link href="/#intake" onClick={() => setMobileOpen(false)} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-charcoal px-3 text-[11px] font-bold text-white transition-colors hover:bg-[#c4162c] min-[960px]:px-5 min-[960px]:text-xs">
-            {t('applyNow')}
+          <Link href="/#intake" onClick={() => setMobileOpen(false)} className="group inline-flex h-11 items-center rounded-full">
+            <span className="inline-flex h-[34px] items-center whitespace-nowrap rounded-full bg-charcoal px-3 text-[11px] font-bold text-white transition-colors group-hover:bg-[#c4162c] min-[960px]:px-5 min-[960px]:text-xs">
+              {t('applyNow')}
+            </span>
           </Link>
           <Link
             href="/account"
             onClick={() => setMobileOpen(false)}
             rel="nofollow"
-            className="relative grid size-11 shrink-0 place-items-center rounded-full border border-gray-200 bg-gray-50 text-charcoal transition-colors hover:border-gray-300 hover:bg-white"
+            className="group grid size-11 shrink-0 place-items-center rounded-full text-charcoal"
             aria-label={`${t('account')}${signedIn ? t('signedInSuffix') : ''}`}
             title={signedIn ? t('signedInTitle') : t('account')}
           >
-            <svg aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0" />
-            </svg>
-            {signedIn && <span aria-hidden="true" className="absolute end-0.5 top-0.5 h-2 w-2 rounded-full border-2 border-white bg-emerald-500" />}
+            <span aria-hidden="true" className="relative grid size-9 place-items-center rounded-full border border-gray-200 bg-gray-50 transition-colors group-hover:border-gray-300 group-hover:bg-white">
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M15.75 6.75a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0" />
+              </svg>
+              {signedIn && <span className="absolute end-0.5 top-0.5 h-2 w-2 rounded-full border-2 border-white bg-emerald-500" />}
+            </span>
           </Link>
           {/* Hamburger - mobile only */}
           <button
@@ -137,17 +149,13 @@ export default function Navbar({ landing = false }: { landing?: boolean } = {}) 
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={t('toggleMenu')}
-            className="flex size-11 shrink-0 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-charcoal transition-colors hover:bg-gray-100 min-[960px]:hidden"
+            className="group grid size-11 shrink-0 place-items-center rounded-full text-charcoal min-[960px]:hidden"
           >
-            {mobileOpen ? (
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            <span aria-hidden="true" className="grid size-9 place-items-center rounded-full border border-gray-200 bg-gray-50 transition-colors group-hover:bg-gray-100">
+              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={mobileOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'} />
               </svg>
-            ) : (
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            )}
+            </span>
           </button>
         </div>
       </nav>
