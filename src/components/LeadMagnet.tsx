@@ -14,7 +14,7 @@ export default async function LeadMagnet() {
           <p>{t('description')}</p>
         </div>
         <div className="prep-resources-actions">
-          <a className="home-link" href={OFFICIAL_PRACTICE} target="_blank" rel="noopener noreferrer">
+          <a className="hero-mock-action" href={OFFICIAL_PRACTICE} target="_blank" rel="noopener noreferrer">
             {t('cta')}<span aria-hidden="true" className="home-arrow">↗</span>
           </a>
           <Link className="home-link" href="/articles/how-to-register-algeria">{t('second')}</Link>

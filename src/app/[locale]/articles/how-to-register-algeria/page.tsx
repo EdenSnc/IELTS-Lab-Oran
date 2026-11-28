@@ -137,6 +137,10 @@ export default async function ArticlePage() {
         a: 'Yes. Use a local bank that supports interbank transfers, such as BNA, BEA, CPA, BADR, BDL or CNEP-Banque. Transfer to the British Council’s HSBC Algeria account using the bank details in your official booking instructions. Payment is normally due within 72 hours.',
       },
       {
+        q: 'I paid by bank transfer. How do I know my IELTS booking is confirmed?',
+        a: 'Check your inbox and Test Taker Portal for the British Council’s booking confirmation. If you are still waiting, check that your bank processed the transfer and follow up with the British Council using your receipt and booking reference. Call if the deadline is close or before making a second payment.',
+      },
+      {
         q: 'Can I register with a national ID card instead of a passport?',
         a: 'The British Council booking page lists a valid passport or national ID card. Follow the requirements for your test type and bring the same original document you used to register.',
       },
@@ -155,6 +159,10 @@ export default async function ArticlePage() {
         a: 'Oui. Vous pouvez utiliser une banque locale qui permet les virements interbancaires, par exemple la BNA, la BEA, le CPA, la BADR, la BDL ou la CNEP-Banque. Le bénéficiaire est le British Council chez HSBC Algérie. Utilisez le RIB des instructions de réservation et payez normalement sous 72 heures.',
       },
       {
+        q: 'J’ai payé par virement. Comment savoir si ma réservation IELTS est confirmée ?',
+        a: 'Vérifiez vos e-mails et le portail candidat pour retrouver la confirmation du British Council. Si vous l’attendez toujours, vérifiez que votre banque a exécuté le virement et relancez le British Council avec le récépissé et votre référence de réservation. Appelez si l’échéance approche ou avant de payer une seconde fois.',
+      },
+      {
         q: 'Passeport ou carte d’identité pour l’inscription IELTS ?',
         a: 'La page de réservation du British Council indique un passeport ou une carte d’identité nationale en cours de validité. Vérifiez les exigences propres à votre test et apportez l’original de la pièce utilisée pour vous inscrire.',
       },
@@ -171,6 +179,10 @@ export default async function ArticlePage() {
       {
         q: 'هل يمكن دفع رسوم IELTS من حسابي في بنك جزائري؟',
         a: 'نعم. تقدر تحوّل من بنك محلي يتيح التحويل بين البنوك، مثل BNA أو BEA أو CPA أو BADR أو BDL أو CNEP-Banque. المستفيد هو المجلس الثقافي البريطاني لدى HSBC الجزائر. استعمل رقم الحساب الموجود في تعليمات الحجز وادفع عادةً خلال 72 ساعة.',
+      },
+      {
+        q: 'دفعت بالتحويل البنكي. كيف نعرف إذا تأكّد حجز IELTS؟',
+        a: 'راجع بريدك وبوابة المترشح للبحث عن تأكيد الحجز من المجلس الثقافي البريطاني. إذا ما زلت تستنّى، تأكّد من بنكك أن التحويل تمّ وتواصل مع المجلس بالإيصال ومرجع الحجز. اتصل إذا قرّبت المهلة أو قبل ما تدفع من جديد.',
       },
       {
         q: 'هل يجب التسجيل بجواز السفر أم يكفي بطاقة التعريف الوطنية؟',

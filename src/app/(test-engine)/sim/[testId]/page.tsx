@@ -13,7 +13,7 @@ export default async function MockTestEnginePage({
   const { testId } = await params;
   if (testId === FULL_MOCK_SIMULATOR_ALIAS) {
     const { locale } = await searchParams;
-    redirect(`/${landingLocale(typeof locale === 'string' ? locale : 'en')}/mock-test`);
+    redirect(`/${landingLocale(typeof locale === 'string' ? locale : 'en')}/mock-test/start`);
   }
   const test = await loadDeliveryTest(testId);
   if (!test) notFound();

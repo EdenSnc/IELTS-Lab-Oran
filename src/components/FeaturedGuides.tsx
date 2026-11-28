@@ -127,7 +127,6 @@ export default function FeaturedGuides({ locale }: { locale: Locale }) {
       dir={safeLocale === 'ar' ? 'rtl' : 'ltr'}
     >
       <div className="wrap">
-        <span id="lead-magnet" className="home-alias" />
         <h2>{copy.title}</h2>
         <p className="home-lead home-guides-intro">{copy.subtitle}</p>
 

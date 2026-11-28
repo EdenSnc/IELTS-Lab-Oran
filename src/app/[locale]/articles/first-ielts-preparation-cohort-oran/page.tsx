@@ -68,7 +68,7 @@ export default async function FirstCohortArticle() {
             {isFull ? t.closedCta : t.apply}
           </Link>
           <div className="mt-9 border-t border-gray-200 pt-5">
-            <Link href="/mock-test" className="inline-flex min-h-11 items-center gap-2 font-bold text-crimson underline underline-offset-4">
+            <Link href="/mock-test/start" rel="nofollow" prefetch={false} className="inline-flex min-h-11 items-center gap-2 font-bold text-crimson underline underline-offset-4">
               {t.freeMock}
             </Link>
             <p className="text-sm text-gray-700">{t.mockAccount}</p>

@@ -312,18 +312,18 @@ export const HOMEPAGE_SEO_TITLES: Record<Locale, string> = {
 };
 
 export const HOMEPAGE_SEO_DESCRIPTIONS: Record<Locale, string> = {
-  en: 'In-person computer-based IELTS preparation in Millennium, Oran. Practise all 4 skills in an 8-seat PC lab with individual Writing & Speaking feedback.',
-  fr: 'Préparation IELTS sur ordinateur en petit groupe (8 places) à Millennium, Oran. Entraînez-vous aux 4 épreuves sur PC avec correction individuelle.',
-  ar: 'تحضير حضوري لاختبار الايلتس IELTS على الكمبيوتر في ميلينيوم، وهران. تدرّب على المهارات الأربع في قاعة من 8 مقاعد مع تصحيح وملاحظات فردية.',
+  en: 'Prepare for IELTS on computer in Millennium, Oran. In-person groups of eight and one-to-one lessons, with feedback on Writing and Speaking.',
+  fr: 'Préparez l’IELTS sur ordinateur à Millennium, Oran. Cours en groupes de huit ou en individuel, avec retours en Writing et en Speaking.',
+  ar: 'تحضير حضوري لاختبار IELTS على الكمبيوتر في ميلينيوم، وهران. دروس في مجموعات من ثمانية أو دروس فردية، مع ملاحظات على الكتابة والمحادثة.',
 };
 
 export type StandalonePageSlug = 'mock-test' | 'about' | 'privacy' | 'terms';
 
 export const STANDALONE_PAGE_SEO_TITLES: Record<StandalonePageSlug, Record<Locale, string>> = {
   'mock-test': {
-    en: 'Online IELTS Academic Mock Test Algeria | IELTS Lab Oran',
-    fr: 'Test Blanc IELTS Academic en Ligne Algérie | IELTS Lab',
-    ar: 'اختبار IELTS Academic تجريبي بالجزائر | IELTS Lab Oran',
+    en: 'Free IELTS Academic Mock Test in Algeria | IELTS Lab Oran',
+    fr: 'Test blanc IELTS Academic gratuit en Algérie | IELTS Lab',
+    ar: 'اختبار IELTS Academic تجريبي مجاني في الجزائر | IELTS Lab',
   },
   about: {
     en: 'About IELTS Lab Oran & Amine Senouci (Band 8.0) | Oran',

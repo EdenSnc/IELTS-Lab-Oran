@@ -229,9 +229,9 @@ export function getHowToRegisterContent(locale: ArticleLocale) {
         '<strong>Timers:</strong> A persistent on-screen clock flashes red when you are low on time.',
         '<strong>Screen workflow:</strong> Practise reading beside questions, highlighting, scrolling, and checking answers before test day.',
       ],
-      ctaTitle: 'Prepare Before You Pay',
-      ctaDesc: '40,000 DA is a significant investment. Do not book your test date until you are consistently hitting your target band scores in realistic, timed, computer-based practice sessions.',
-      ctaBtn: 'Book a Seat',
+      ctaTitle: 'Looking for IELTS preparation in Oran?',
+      ctaDesc: 'IELTS Lab Oran offers small-group and one-to-one lessons in Millennium, with individual Writing and Speaking feedback.',
+      ctaBtn: 'See IELTS classes in Oran',
     },
     fr: {
       title: 'IELTS en Algérie — Où payer et comment s’inscrire',
@@ -253,9 +253,9 @@ export function getHowToRegisterContent(locale: ArticleLocale) {
         '<strong>Minuterie :</strong> Une horloge persistante clignote en rouge quand le temps est limité.',
         '<strong>Travail à l\'écran :</strong> Entraînez-vous à lire à côté des questions, surligner, faire défiler et vérifier vos réponses.',
       ],
-      ctaTitle: 'Préparez-vous Avant de Payer',
-      ctaDesc: '40 000 DA est un investissement important. Ne réservez pas votre date avant d\'atteindre régulièrement vos scores cibles lors de sessions réalistes sur ordinateur.',
-      ctaBtn: 'Réserver une Place',
+      ctaTitle: 'Vous préparez l’IELTS à Oran ?',
+      ctaDesc: 'IELTS Lab Oran propose des cours à Millennium en petit groupe ou en individuel, avec des retours en Writing et en Speaking.',
+      ctaBtn: 'Voir les cours IELTS à Oran',
     },
     ar: {
       title: 'كيفية التسجيل في اختبار الايلتس التابع للمجلس الثقافي البريطاني في الجزائر',
@@ -277,9 +277,9 @@ export function getHowToRegisterContent(locale: ArticleLocale) {
         '<strong>المؤقتات:</strong> ساعة على الشاشة تومض بالأحمر عند اقتراب انتهاء الوقت.',
         '<strong>العمل على الشاشة:</strong> تدرّب على القراءة بجانب الأسئلة والتظليل والتمرير ومراجعة الإجابات.',
       ],
-      ctaTitle: 'استعد قبل أن تدفع',
-      ctaDesc: '40,000 دج استثمار كبير. لا تحجز تاريخ اختبارك حتى تحقق درجاتك المستهدفة باستمرار في جلسات تجريبية واقعية على الكمبيوتر.',
-      ctaBtn: 'احجز مقعداً',
+      ctaTitle: 'راك تحضّر لـ IELTS في وهران؟',
+      ctaDesc: 'IELTS Lab Oran يقدّم دروس في ميلينيوم، في مجموعة صغيرة أو بشكل فردي، مع ملاحظات على الكتابة والمحادثة.',
+      ctaBtn: 'شوف دروس IELTS في وهران',
     },
   };
   return content[locale] || content.en;

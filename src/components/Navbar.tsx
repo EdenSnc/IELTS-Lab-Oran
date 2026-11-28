@@ -89,7 +89,7 @@ export default function Navbar({ landing = false }: { landing?: boolean } = {}) 
 
   return (
     <div ref={shell} className="fixed inset-x-0 top-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-5xl min-[960px]:top-6">
-      <nav aria-label={home.navigation} className="home-original-nav flex min-h-14 items-center justify-between gap-2 rounded-full border border-gray-200/80 bg-white/95 px-2 py-1.5 shadow-soft backdrop-blur-lg min-[960px]:gap-4 min-[960px]:px-4">
+      <nav aria-label={home.navigation} className="home-original-nav flex min-h-[50px] items-center justify-between gap-2 rounded-full border border-gray-200/80 bg-white/95 px-2 py-0.5 shadow-soft backdrop-blur-lg min-[960px]:gap-4 min-[960px]:px-4">
         {/* Logo */}
         <Link href="/" onClick={() => setMobileOpen(false)} className="flex shrink-0 items-center gap-1.5 ps-1.5 group min-[960px]:gap-2">
           <Image src="/ielts-lab-mark.svg" alt={t('logoAlt')} width={32} height={32} loading="eager" className="h-8 w-8 object-contain" />

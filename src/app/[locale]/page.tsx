@@ -19,13 +19,9 @@ import './home.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = landingLocale((await params).locale);
-  const t = landing[locale];
   const base = buildLocaleRootMetadata(locale);
   return {
     ...base,
-    description: t.lead,
-    openGraph: { ...base.openGraph, description: t.lead },
-    twitter: { ...base.twitter, description: t.lead },
     other: { 'page-type': 'service', 'site-kind': 'other' },
   };
 }

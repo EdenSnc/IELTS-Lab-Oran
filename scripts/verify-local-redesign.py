@@ -38,7 +38,7 @@ def inspect_home(browser):
             assert page.locator("#hero .hero-ielts").inner_text() == "IELTS"
             assert page.locator("#hero .hero-ielts").evaluate("(e)=>getComputedStyle(e).color") == "rgb(196, 22, 44)"
             assert page.locator("#hero mark").count() == 1
-            assert page.locator("#mock-test a").get_attribute("href") == f"/{locale}/mock-test"
+            assert page.locator("#mock-test a").get_attribute("href") == f"/{locale}/mock-test/start"
             assert page.locator("#hero input[type=radio]").count() == 0
             assert page.locator("#facility .venue-place bdi").inner_text() == "CCE School"
             if width == 390:
@@ -147,6 +147,11 @@ def inspect_sample(browser):
 def inspect_mock_landing(browser):
     page = browser.new_page()
     page.route("**/*", lambda route: open_only_local(HOST, route))
+    response = page.goto(f"{ORIGIN}/en/mock-test", wait_until="domcontentloaded", timeout=90000)
+    assert response and response.status == 200
+    assert "noindex" not in response.headers.get("x-robots-tag", "").lower()
+    expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", "https://www.ieltslab.org/en/mock-test")
+    expect(page.locator('main a[href="/en/mock-test/start"]')).to_be_visible()
     page.goto(f"{ORIGIN}/sim/test-1", timeout=90000)
     expect(page).to_have_url(f"{ORIGIN}/en/auth/sign-up?next=%2Fen%2Fmock-test")
     expect(page.get_by_role("heading", name="Create your account")).to_be_visible()

@@ -213,7 +213,6 @@ html:has(#class-options) { scroll-behavior: auto; }
 .home-guides-all { margin-block-start: 1rem; }
 
 /* Landing page with the original floating navigation and a direct application. */
-.home-page .home-original-nav { min-height: 58px; }
 .home-page .home-original-nav :is(a, button), .home-page #mobile-nav-menu a { min-height: 44px; }
 .home-page .home-original-nav button, .home-page .home-original-nav a[href$="/account"] { min-width: 44px; }
 .home-page main [id] { scroll-margin-top: 105px; }
@@ -386,11 +385,13 @@ html:has(#class-options) { scroll-behavior: auto; }
 .intake-cohort-price span { color: #eee9e4; font-size: .87rem; }
 .intake-cohort-details { display: grid; gap: .5rem; list-style: disc; padding-inline-start: 1.1rem; margin-block: .65rem 1rem; color: #f4efea; font-size: .94rem; }
 .intake-cohort-details li::marker { color: #fde047; }
-.prep-resources-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; max-width: 1024px; padding: clamp(1.35rem, 4vw, 3rem); border: 1px solid var(--home-rule); border-radius: 24px; background: #f8f6f2; }
+.prep-resources-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; max-width: 1024px; padding: clamp(1.65rem, 4.5vw, 3.4rem); border: 1px solid #3f3639; border-radius: clamp(24px, 4vw, 42px); background: radial-gradient(ellipse at 100% 0, #3c222a 0, #222123 58%); color: #fff; box-shadow: 0 16px 38px #221a1b1a; }
 .prep-resources-card h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
-.prep-resources-card .home-lead { margin-block: .65rem .35rem; }
-.prep-resources-card p:last-child { color: var(--home-muted); max-width: 57ch; }
-.prep-resources-actions { display: grid; justify-items: start; }
+.prep-resources-card .home-lead { margin-block: .65rem .35rem; color: #f3edef; }
+.prep-resources-card p:last-child { color: #ddd4d7; max-width: 57ch; }
+.prep-resources-actions { display: grid; justify-items: start; gap: .3rem; }
+.prep-resources-actions .home-link { color: #fff; }
+.home-page .prep-resources-actions a:focus-visible { outline-color: #fde047; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-marker { animation: marker-sweep .45s .25s ease-out both; }
   @keyframes marker-sweep { from { background-size: 0 84%; } to { background-size: 100% 84%; } }
