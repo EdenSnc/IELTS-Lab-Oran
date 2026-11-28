@@ -312,9 +312,9 @@ export const HOMEPAGE_SEO_TITLES: Record<Locale, string> = {
 };
 
 export const HOMEPAGE_SEO_DESCRIPTIONS: Record<Locale, string> = {
-  en: 'In-person computer-based IELTS preparation in Bir El Djir, Oran. Practise all 4 skills in an 8-seat PC lab with individual Writing & Speaking feedback.',
-  fr: 'Préparation IELTS sur ordinateur en petit groupe (8 places) à Bir El Djir, Oran. Entraînez-vous aux 4 épreuves sur PC avec correction individuelle.',
-  ar: 'تحضير حضوري لاختبار الايلتس IELTS على الكمبيوتر في بئر الجير، وهران (31130). تدرّب على المهارات الأربع في قاعة من 8 مقاعد مع تصحيح وملاحظات فردية.',
+  en: 'In-person computer-based IELTS preparation in Millennium, Oran. Practise all 4 skills in an 8-seat PC lab with individual Writing & Speaking feedback.',
+  fr: 'Préparation IELTS sur ordinateur en petit groupe (8 places) à Millennium, Oran. Entraînez-vous aux 4 épreuves sur PC avec correction individuelle.',
+  ar: 'تحضير حضوري لاختبار الايلتس IELTS على الكمبيوتر في ميلينيوم، وهران. تدرّب على المهارات الأربع في قاعة من 8 مقاعد مع تصحيح وملاحظات فردية.',
 };
 
 export type StandalonePageSlug = 'mock-test' | 'about' | 'privacy' | 'terms';
@@ -344,14 +344,14 @@ export const STANDALONE_PAGE_SEO_TITLES: Record<StandalonePageSlug, Record<Local
 
 export const STANDALONE_PAGE_SEO_DESCRIPTIONS: Record<StandalonePageSlug, Record<Locale, string>> = {
   'mock-test': {
-    en: 'Take a timed computer-based IELTS Academic mock test in Algeria (3,900 DZD via Chargily Pay / CIB / Edahabia) or try our free 5-question Reading sample.',
-    fr: 'Passez un test blanc IELTS Academic chronométré sur ordinateur en Algérie (3 900 DZD via Chargily Pay CIB/Edahabia) ou testez l’échantillon Reading gratuit.',
-    ar: 'اجتز اختبار IELTS Academic تجريبياً محدداً بالوقت على الكمبيوتر في الجزائر (3,900 دج عبر Chargily Pay والذهبية/CIB) أو جرّب عينة القراءة المجانية.',
+    en: 'Practise timed Listening, Reading and Writing in the free IELTS Academic mock from IELTS Lab Oran. Create a free account to access the complete test.',
+    fr: 'Entraînez-vous en Listening, Reading et Writing avec le test blanc IELTS Academic gratuit sur ordinateur. Créez un compte pour ouvrir le test complet.',
+    ar: 'تدرّب على الاستماع والقراءة والكتابة بوقت محدّد في اختبار IELTS Academic التجريبي المجاني من IELTS Lab Oran. أنشئ حسابًا مجانيًا لفتح الاختبار الكامل.',
   },
   about: {
-    en: 'Meet Amine Senouci (Official IELTS Band 8.0, Listening 9.0, TEFL) and discover IELTS Lab Oran in Bir El Djir (31130): 8-seat coaching & simulation.',
-    fr: 'Découvrez IELTS Lab Oran à Bir El Djir (31130) et son fondateur Amine Senouci (Band 8.0 officiel, Listening 9.0, certifié TEFL) : prépa et simulateur.',
-    ar: 'تعرّف على مركز IELTS Lab Oran في بئر الجير، وهران (31130) ومؤسسه المدرب المعتمد أمين سنوسي (Band 8.0 رسمية، و9.0 في الاستماع): تدريب ومحاكاة رقمية.',
+    en: 'Meet Amine Senouci (Official IELTS Band 8.0, Listening 9.0, TEFL) and discover IELTS Lab Oran in Millennium, Oran: 8-seat coaching & simulation.',
+    fr: 'Découvrez IELTS Lab Oran à Millennium, Oran et son fondateur Amine Senouci (Band 8.0 officiel, Listening 9.0, certifié TEFL) : prépa et simulateur.',
+    ar: 'تعرّف على مركز IELTS Lab Oran في ميلينيوم، وهران ومؤسسه المدرب المعتمد أمين سنوسي (Band 8.0 رسمية، و9.0 في الاستماع): تدريب ومحاكاة رقمية.',
   },
   privacy: {
     en: 'How IELTS Lab Oran collects, protects, and retains cohort application data, Chargily payment records, and 30-day mock test results under Algeria Law 18-07.',
@@ -359,7 +359,7 @@ export const STANDALONE_PAGE_SEO_DESCRIPTIONS: Record<StandalonePageSlug, Record
     ar: 'كيف يعالج مركز IELTS Lab Oran بيانات طلبات التسجيل، مدفوعات Chargily، ونتائج الاختبار التجريبي المحفوظة لمدة 30 يوماً وفق القانون الجزائري 18-07.',
   },
   terms: {
-    en: 'Terms of service, cohort application rules, online IELTS Academic mock test access (30 days), and refund policy for IELTS Lab Oran in Bir El Djir, Oran.',
+    en: 'Terms of service, cohort application rules, online IELTS Academic mock test access (30 days), and refund policy for IELTS Lab Oran in Millennium, Oran.',
     fr: 'Conditions d’utilisation, règles de candidature aux cohortes d’Oran, accès au test blanc IELTS en ligne (30 jours) et politique de remboursement.',
     ar: 'شروط الاستخدام، قواعد التقديم لدورات وهران الحضورية، شروط صلاحية الاختبار التجريبي عبر الإنترنت (30 يوماً)، وسياسة الاسترجاع في IELTS Lab Oran.',
   },

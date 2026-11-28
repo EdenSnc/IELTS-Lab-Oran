@@ -6,9 +6,31 @@ import { readActiveUtms } from '@/lib/acquisition/utm-client';
 import { ieltsBands, oranToday } from '@/lib/leads/application';
 import { formatCohortBlock, type CohortBlock } from '@/lib/leads/cohort-time-blocks';
 import { directLeadSchema, invalidLeadFields, normalizeLeadPhone } from '@/lib/leads/direct-intake';
+import { shortIntake } from '@/lib/short-intake-copy';
 
 type Locale = 'en' | 'fr' | 'ar';
 type YesNo = '' | 'yes' | 'no';
+
+const privateCommitment = {
+  en: 'I agree to be contacted on WhatsApp to confirm the lesson time and price.',
+  fr: 'J’accepte d’être contacté sur WhatsApp pour confirmer l’horaire et le tarif du cours.',
+  ar: 'أوافق على التواصل معي عبر واتساب لتأكيد موعد الدرس وسعره.',
+};
+const timetablePending = {
+  en: 'You can apply now. We’ll confirm the timetable before enrolment.',
+  fr: 'Vous pouvez candidater dès maintenant. Nous confirmerons les horaires avant l’inscription.',
+  ar: 'يمكنك التقديم الآن. سنؤكد جدول الدروس قبل التسجيل.',
+};
+const localApplicationStatus = {
+  en: 'This local preview cannot send applications. Your answers are still here.',
+  fr: 'Cet aperçu local ne transmet pas les candidatures. Vos réponses sont toujours affichées.',
+  ar: 'المعاينة المحلية لا ترسل الطلبات. إجاباتك ما زالت هنا.',
+};
+const privateIntro = {
+  en: 'Tell us your IELTS goal. We’ll contact you to arrange a one-to-one lesson.',
+  fr: 'Indiquez votre objectif IELTS. Nous vous contacterons pour organiser un cours particulier.',
+  ar: 'قل لنا واش هو هدفك في IELTS. نتواصل معك باش نتّفقوا على موعد الدرس الفردي.',
+};
 
 const copy = {
   en: {
@@ -106,12 +128,15 @@ const fieldFeedback = {
 export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
   const locale = useLocale() as Locale;
   const text = copy[locale] ?? copy.en;
+  const classCopy = shortIntake[locale] ?? shortIntake.en;
   const feedback = fieldFeedback[locale] ?? fieldFeedback.en;
   const timetable = timetableCopy[locale] ?? timetableCopy.en;
   const formRef = useRef<HTMLFormElement>(null);
   const submitting = useRef(false);
   const lastSubmission = useRef<{ body: string; id: string }>(undefined);
   const [step, setStep] = useState(0);
+  const [format, setFormat] = useState<'group' | 'private'>('group');
+  const isGroup = format === 'group';
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState<string>();
   const [verificationBlocked, setVerificationBlocked] = useState(false);
@@ -159,7 +184,7 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
       setMessage(text.requiredModules);
       return false;
     }
-    if ((currentStep === 1 || currentStep === 5) && (!blocks || (blocks.length && !selectedBlock))) {
+    if (isGroup && (currentStep === 1 || currentStep === 5) && (!blocks || (blocks.length && !selectedBlock))) {
       setMessage(blocks ? timetable.choose : scheduleError ? timetable.failed : timetable.loading);
       return false;
     }
@@ -169,8 +194,17 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
 
   function advance() {
     if (!validateStep(step)) return;
-    if (step === 0) void loadTimetable();
-    setStep(Math.min(5, step + 1));
+    if (step === 0 && isGroup) void loadTimetable();
+    goToStep(Math.min(5, step + 1));
+  }
+
+  function goToStep(next: number) {
+    setStep(next);
+    requestAnimationFrame(() => {
+      const title = formRef.current?.querySelector<HTMLElement>(`[data-step="${next}"] legend, [data-start-title]`);
+      title?.focus({ preventScroll: true });
+      formRef.current?.scrollIntoView({ block: 'start' });
+    });
   }
 
   function referrerHost() {
@@ -226,13 +260,14 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
           scanId: utms.il_scan,
           application: {
             schemaVersion: 4,
+            format,
             discoverySource: form.get('discoverySource'),
             bookedExam: bookedExam === 'yes',
             bookedExamDate: bookedExam === 'yes' ? form.get('bookedExamDate') : null,
             targetExamDate: bookedExam === 'no' ? form.get('targetExamDate') : null,
             purpose: form.get('purpose'),
             universityAdmission: purpose === 'higher_education' ? form.get('universityAdmission') === 'yes' : null,
-            timeBlockId: selectedBlock || null,
+            timeBlockId: isGroup ? selectedBlock || null : null,
             targetCountry: form.get('targetCountry'), targetBand: form.get('targetBand'),
             takenIelts: takenIelts === 'yes', recentScore: takenIelts === 'yes' ? form.get('recentScore') : null,
             challengingModules, englishLevel: form.get('englishLevel'), urgencyAndObstacles: form.get('urgencyAndObstacles'),
@@ -272,7 +307,8 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
         } else if (payload.error === 'APPLICATION_FORM_UPDATED') {
           setRefreshNeeded(true);
           setMessage(timetable.updated);
-        } else showFieldError(payload.fields ?? []);
+        } else if (payload.error === 'LOCAL_PREVIEW_APPLICATION_DISABLED') setMessage(localApplicationStatus[locale]);
+        else showFieldError(payload.fields ?? []);
         return;
       }
 
@@ -280,7 +316,6 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
       const handoff = `https://wa.me/${number}?text=${encodeURIComponent(text.handoff.replace('{name}', fullName))}`;
       setComplete(true);
       setWhatsappUrl(handoff);
-      window.setTimeout(() => window.location.assign(handoff), 1_800);
     } catch {
       setMessage(text.error);
     } finally {
@@ -296,24 +331,35 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
         <div className="grid h-12 w-12 place-items-center rounded-full bg-emerald-50 text-xl text-emerald-700">✓</div>
         <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#b81428]">{text.eyebrow}</p>
         <h3 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-charcoal">{text.successTitle}</h3>
-        <p className="mt-4 text-sm leading-6 text-gray-700">{text.success}</p>
-        {whatsappUrl && <a href={whatsappUrl} className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-charcoal px-5 text-sm font-semibold text-white transition hover:bg-[#c4162c]">{text.whatsapp}</a>}
+        <p className="mt-4 text-sm leading-6 text-gray-700">{isGroup ? classCopy.success : classCopy.successPrivate}</p>
+        {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex h-12 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-semibold text-charcoal hover:bg-gray-50">{text.whatsapp}</a>}
       </div>
     );
   }
 
   return (
-    <form ref={formRef} onSubmit={submit} noValidate className="flex min-w-0 flex-col">
+    <form ref={formRef} onSubmit={submit} noValidate className="flex min-w-0 scroll-mt-24 flex-col">
       {step === 0 && (
         <div className="flex flex-1 flex-col">
-          <h3 className="text-2xl font-bold leading-tight tracking-[-0.035em] text-charcoal md:mt-3 md:text-3xl">{text.title}</h3>
-          <p className="mt-3 text-sm leading-6 text-gray-700">{text.intro}</p>
-          <button type="button" onClick={advance} className="mt-4 min-h-12 w-full rounded-full bg-charcoal px-4 py-2 text-base font-bold text-white transition hover:bg-[#c4162c] md:mt-6">{text.begin}</button>
+          <h3 data-start-title tabIndex={-1} className="text-2xl font-bold leading-tight tracking-[-0.035em] text-charcoal md:text-3xl">{text.title}</h3>
+          <p className="mt-3 text-sm leading-6 text-gray-700">{isGroup ? text.intro : privateIntro[locale]}</p>
+          <fieldset className="mt-5">
+            <legend className="mb-2 text-sm font-semibold">{classCopy.format}</legend>
+            <div className="flex flex-wrap gap-2">
+              {(['group', 'private'] as const).map((option) => (
+                <label key={option} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-3 text-sm font-semibold ${format === option ? 'border-crimson bg-red-50 text-charcoal' : 'border-gray-300 text-charcoal'}`}>
+                  <input type="radio" name="classFormat" value={option} checked={format === option} className="accent-crimson" onChange={() => setFormat(option)} />
+                  {classCopy[option]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <button type="button" onClick={advance} className="mt-5 min-h-12 w-full rounded-xl bg-crimson px-4 py-2 text-base font-bold text-white transition hover:bg-[#a81023]">{text.begin}</button>
         </div>
       )}
       <div className={step === 0 ? 'hidden' : 'contents'}>
           <div>
-            <div className="flex items-center justify-between gap-4 text-xs font-bold uppercase tracking-[0.14em] text-gray-600"><span>{text.step.replace('{current}', String(step)).replace('{total}', '5')}</span><span className="text-[#b81428]">{text.sections[step - 1]}</span></div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-600">{text.step.replace('{current}', String(step)).replace('{total}', '5')}</p>
             <div className="mt-3 h-1 overflow-hidden rounded-full bg-black/[0.08]"><div className="h-full rounded-full bg-[#c4162c] transition-[width]" style={{ width: `${step * 20}%` }} /></div>
           </div>
 
@@ -325,13 +371,13 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
           </div>}
 
           <fieldset data-step="1" className={step === 1 ? 'mt-8 grid gap-5' : 'hidden'}>
-            <legend className="text-2xl font-semibold tracking-tight">{text.sections[0]}</legend>
-            <section className="grid gap-2">
+            <legend tabIndex={-1} className="text-2xl font-semibold tracking-tight">{text.sections[0]}</legend>
+            {isGroup && <section className="grid gap-2">
               <h3 className="text-sm font-semibold">{timetable.title}</h3>
               {scheduleError ? <div className="text-sm text-red-800" role="alert">
                 {timetable.failed} <button type="button" className="min-h-11 px-2 font-semibold underline" onClick={() => void loadTimetable()}>{timetable.retry}</button>
               </div> : !blocks ? <p role="status" className="text-sm text-gray-700">{timetable.loading}</p>
-                : !blocks.length ? <p className="text-sm text-gray-700">{timetable.waiting}</p>
+                : !blocks.length ? <p className="text-sm text-gray-700">{waitlist ? timetable.waiting : timetablePending[locale]}</p>
                 : <div role="radiogroup" aria-label={timetable.title} className="grid gap-2">
                   <p className="text-sm text-gray-700">{timetable.choose}</p>
                   {blocks.map((block) => {
@@ -346,24 +392,24 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
                   })}
                   <p className="text-xs text-stone-600">{timetable.preference}</p>
                 </div>}
-            </section>
+            </section>}
             <label className={labelClass}>{text.fullName}<input className={fieldClass} name="fullName" autoComplete="name" minLength={2} maxLength={120} required /></label>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className={labelClass}>{text.phone}<input className={fieldClass} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+213 555 00 00 00" minLength={8} maxLength={32} required /></label>
+              <label className={labelClass}>{text.phone}<input className={fieldClass} name="phone" dir="ltr" type="tel" inputMode="tel" autoComplete="tel" placeholder="0555 00 00 00" minLength={8} maxLength={32} required /></label>
               <label className={labelClass}>{text.email}<input className={fieldClass} name="email" type="email" autoComplete="email" maxLength={320} required /></label>
             </div>
             <label className={labelClass}>{text.discovery}<select className={fieldClass} name="discoverySource" defaultValue="" required><option value="" disabled>—</option>{text.discoveryOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
           </fieldset>
 
           <fieldset data-step="2" className={step === 2 ? 'mt-8 grid gap-5' : 'hidden'}>
-            <legend className="text-2xl font-semibold tracking-tight">{text.sections[1]}</legend>
+            <legend tabIndex={-1} className="text-2xl font-semibold tracking-tight">{text.sections[1]}</legend>
             <div className="grid gap-2"><span className="text-sm font-semibold text-black/70">{text.booked}</span><div className="grid grid-cols-2 gap-3">{([['yes', text.yes], ['no', text.no]] as const).map(([value, label]) => <label key={value} className={`cursor-pointer rounded-2xl border p-4 text-sm font-semibold transition ${bookedExam === value ? 'border-crimson bg-crimson/[0.055] text-[#b81428]' : 'border-black/10 hover:border-black/20'}`}><input className="sr-only" type="radio" name="bookedExam" value={value} checked={bookedExam === value} onChange={() => setBookedExam(value)} required />{label}</label>)}</div></div>
             {bookedExam === 'yes' && <label className={labelClass}>{text.bookedDate}<input className={fieldClass} name="bookedExamDate" type="date" min={oranToday()} required /></label>}
             {bookedExam === 'no' && <label className={labelClass}>{text.targetDate}<input className={fieldClass} name="targetExamDate" type="date" min={oranToday()} required /></label>}
           </fieldset>
 
           <fieldset data-step="3" className={step === 3 ? 'mt-8 grid gap-5' : 'hidden'}>
-            <legend className="text-2xl font-semibold tracking-tight">{text.sections[2]}</legend>
+            <legend tabIndex={-1} className="text-2xl font-semibold tracking-tight">{text.sections[2]}</legend>
             <label className={labelClass}>{text.purpose}<select className={fieldClass} name="purpose" value={purpose} onChange={(event) => setPurpose(event.target.value)} required><option value="" disabled>—</option>{text.purposeOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
             {purpose === 'higher_education' && (
               <label className={labelClass}>{text.admission}<select className={fieldClass} name="universityAdmission" defaultValue="" required><option value="" disabled>—</option><option value="yes">{text.yes}</option><option value="no">{text.no}</option></select></label>
@@ -372,7 +418,7 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
           </fieldset>
 
           <fieldset data-step="4" className={step === 4 ? 'mt-8 grid gap-5' : 'hidden'}>
-            <legend className="text-2xl font-semibold tracking-tight">{text.sections[3]}</legend>
+            <legend tabIndex={-1} className="text-2xl font-semibold tracking-tight">{text.sections[3]}</legend>
             <label className={labelClass}>{text.taken}<select className={fieldClass} name="takenIelts" value={takenIelts} onChange={(event) => setTakenIelts(event.target.value as YesNo)} required><option value="" disabled>—</option><option value="yes">{text.yes}</option><option value="no">{text.no}</option></select></label>
             {takenIelts === 'yes' && <label className={labelClass}>{text.recentScore}
               <select className={fieldClass} name="recentScore" defaultValue="" required dir="ltr">
@@ -386,14 +432,14 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
           </fieldset>
 
           <fieldset data-step="5" className={step === 5 ? 'mt-8 grid gap-5' : 'hidden'}>
-            <legend className="text-2xl font-semibold tracking-tight">{text.sections[4]}</legend>
-            <label className="flex cursor-pointer gap-4 rounded-2xl border border-black/10 bg-black/[0.025] p-5 text-sm font-medium leading-6 text-gray-800"><input className="mt-1 h-5 w-5 shrink-0 accent-crimson" type="checkbox" name="commitmentAccepted" value="yes" required /><span>{waitlist ? feedback.waitlist : text.commitment}</span></label>
+            <legend tabIndex={-1} className="text-2xl font-semibold tracking-tight">{text.sections[4]}</legend>
+            <label className="flex cursor-pointer gap-4 rounded-2xl border border-black/10 bg-black/[0.025] p-5 text-sm font-medium leading-6 text-gray-800"><input key={format} className="mt-1 h-5 w-5 shrink-0 accent-crimson" type="checkbox" name="commitmentAccepted" value="yes" required /><span>{!isGroup ? privateCommitment[locale] : waitlist ? feedback.waitlist : text.commitment}</span></label>
             <p className="text-xs leading-5 text-gray-600">{text.privacy}</p>
           </fieldset>
 
           <div className="mt-auto grid grid-cols-2 gap-3 pt-7">
-            <button type="button" disabled={pending} onClick={() => { setMessage(undefined); setStep((current) => Math.max(0, current - 1)); }} className="h-12 rounded-full border border-black/10 px-5 text-sm font-semibold text-charcoal transition hover:border-black/20 hover:bg-black/[0.025] disabled:opacity-50">{text.back}</button>
-            {step < 5 ? <button type="button" onClick={advance} className="h-12 rounded-full bg-charcoal px-5 text-sm font-semibold text-white transition hover:bg-crimson">{text.next}</button> : <button disabled={pending || !blocks || refreshNeeded} className="h-12 rounded-full bg-charcoal px-5 text-sm font-semibold text-white transition hover:bg-crimson disabled:cursor-wait disabled:opacity-55">{pending ? text.pending : text.submit}</button>}
+            <button type="button" disabled={pending} onClick={() => { setMessage(undefined); goToStep(Math.max(0, step - 1)); }} className="min-h-12 rounded-xl border border-black/10 px-3 text-sm font-semibold text-charcoal transition hover:border-black/20 hover:bg-black/[0.025] disabled:opacity-50">{text.back}</button>
+            {step < 5 ? <button type="button" onClick={advance} className="min-h-12 rounded-xl bg-charcoal px-3 text-sm font-semibold text-white transition hover:bg-crimson">{text.next}</button> : <button disabled={pending || (isGroup && !blocks) || refreshNeeded} className="min-h-12 rounded-xl bg-crimson px-3 text-sm font-semibold text-white transition hover:bg-[#a81023] disabled:opacity-55">{pending ? text.pending : text.submit}</button>}
           </div>
       </div>
     </form>

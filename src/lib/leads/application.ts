@@ -14,6 +14,7 @@ export function oranToday() {
 
 export const applicationSchema = z.object({
   schemaVersion: z.union([z.literal(2), z.literal(3), z.literal(4)]),
+  format: z.enum(['group', 'private']).optional(),
   discoverySource: z.enum(['google_search', 'google_maps', 'poster', 'social_media', 'workshop', 'friend', 'other']),
   bookedExam: z.boolean(),
   bookedExamDate: isoDate.nullish(),
@@ -43,6 +44,9 @@ export const applicationSchema = z.object({
     referrerHost: z.string().trim().max(253).nullish(),
   }).strict(),
 }).strict().superRefine((application, context) => {
+  if (application.format === 'private' && (application.schemaVersion !== 4 || application.timeBlockId || application.scheduledBlock)) {
+    context.addIssue({ code: 'custom', path: ['timeBlockId'], message: 'Private sessions are confirmed separately.' });
+  }
   if (application.purpose === 'higher_education' && application.universityAdmission == null) {
     context.addIssue({
       code: 'custom', path: ['universityAdmission'], message: 'An admission answer is required for study applicants.',

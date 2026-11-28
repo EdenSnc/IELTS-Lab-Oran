@@ -43,15 +43,15 @@ const COPY: Record<
   en: {
     metaTitle: 'About IELTS Lab Oran & Amine Senouci (Band 8.0) | Oran',
     metaDesc:
-      'Meet Amine Senouci (Official IELTS Band 8.0, Listening 9.0, TEFL) and discover IELTS Lab Oran in Bir El Djir (31130): 8-seat coaching & simulation.',
+      'Meet Amine Senouci (Official IELTS Band 8.0, Listening 9.0, TEFL) and discover IELTS Lab Oran in Millennium, Oran: 8-seat coaching & simulation.',
     breadcrumb: 'About & Instructor',
-    eyebrow: 'Entity & Instructor Profile · Bir El Djir, Oran',
+    eyebrow: 'Entity & Instructor Profile · Millennium, Oran',
     h1: 'About IELTS Lab Oran & Founder Amine Senouci',
     summary:
-      'IELTS Lab Oran (https://www.ieltslab.org) is an independent IELTS preparation centre in Bir El Djir, Oran (31130), Algeria, pairing small-group 8-seat coaching with a proprietary computer-delivered IELTS Academic simulation platform.',
+      'IELTS Lab Oran (https://www.ieltslab.org) is an independent IELTS preparation centre in Millennium, Oran, Algeria, pairing small-group 8-seat coaching with a proprietary computer-delivered IELTS Academic simulation platform.',
     entityNoteTitle: 'Official Identity & Independence Notice',
     entityNoteBody:
-      'IELTS Lab Oran operates exclusively at https://www.ieltslab.org in Bir El Djir, Oran, Algeria, and is completely unaffiliated with global IELTS SaaS websites on other domain extensions, as well as unaffiliated with the British Council, IDP, or Cambridge University Press & Assessment.',
+      'IELTS Lab Oran operates exclusively at https://www.ieltslab.org in Millennium, Oran, Algeria, and is completely unaffiliated with global IELTS SaaS websites on other domain extensions, as well as unaffiliated with the British Council, IDP, or Cambridge University Press & Assessment.',
     instructorTitle: 'Amine Senouci (Mr. Senouci)',
     instructorSubtitle: 'Founder & Lead IELTS Instructor',
     instructorBio: [
@@ -83,8 +83,8 @@ const COPY: Record<
     ],
     locationTitle: 'Location & Contact Details (Oran, Algeria)',
     locationFacts: [
-      ['Area & Postal Code', 'Bir El Djir, Oran 31130, Algeria'],
-      ['Catchment Served', 'Oran (Bir El Djir, USTO, Akid Lotfi, Canastel, Es-Senia) & Western Algeria + Online nationwide'],
+      ['Area & Postal Code', 'Millennium, Oran, Algeria'],
+      ['Catchment Served', 'Oran (Millennium, USTO, Akid Lotfi, Canastel, Es-Senia) & Western Algeria + Online nationwide'],
       ['Phone & WhatsApp', '+213 780 34 31 03'],
       ['Email', 'ieltslab.oran@gmail.com'],
     ],
@@ -97,15 +97,15 @@ const COPY: Record<
   fr: {
     metaTitle: 'À propos d’IELTS Lab Oran & Amine Senouci (Band 8.0)',
     metaDesc:
-      'Découvrez IELTS Lab Oran à Bir El Djir (31130) et son fondateur Amine Senouci (Band 8.0 officiel, Listening 9.0, certifié TEFL) : prépa et simulateur.',
+      'Découvrez IELTS Lab Oran à Millennium, Oran et son fondateur Amine Senouci (Band 8.0 officiel, Listening 9.0, certifié TEFL) : prépa et simulateur.',
     breadcrumb: 'À propos & Formateur',
-    eyebrow: 'Profil de l’organisme & du formateur · Bir El Djir, Oran',
+    eyebrow: 'Profil de l’organisme & du formateur · Millennium, Oran',
     h1: 'À propos d’IELTS Lab Oran et d’Amine Senouci',
     summary:
-      'IELTS Lab Oran (https://www.ieltslab.org) est un centre indépendant de préparation à l’IELTS situé à Bir El Djir, Oran (31130), Algérie, alliant des cours en petit groupe de 8 places et une plateforme en ligne de simulation IELTS Academic sur ordinateur.',
+      'IELTS Lab Oran (https://www.ieltslab.org) est un centre indépendant de préparation à l’IELTS situé à Millennium, Oran, Algérie, alliant des cours en petit groupe de 8 places et une plateforme en ligne de simulation IELTS Academic sur ordinateur.',
     entityNoteTitle: 'Identité officielle et indépendance',
     entityNoteBody:
-      'IELTS Lab Oran opère exclusivement sur https://www.ieltslab.org à Bir El Djir (Oran, Algérie) et n’a aucun lien avec les plateformes internationales utilisant d’autres extensions de domaine, ni avec le British Council, IDP ou Cambridge University Press & Assessment.',
+      'IELTS Lab Oran opère exclusivement sur https://www.ieltslab.org à Millennium, Oran et n’a aucun lien avec les plateformes internationales utilisant d’autres extensions de domaine, ni avec le British Council, IDP ou Cambridge University Press & Assessment.',
     instructorTitle: 'Amine Senouci (Mr. Senouci)',
     instructorSubtitle: 'Fondateur & Formateur IELTS Principal',
     instructorBio: [
@@ -137,8 +137,8 @@ const COPY: Record<
     ],
     locationTitle: 'Localisation & Coordonnées (Oran, Algérie)',
     locationFacts: [
-      ['Quartier & Code postal', 'Bir El Djir, Oran 31130, Algérie'],
-      ['Zone couverte', 'Oran (Bir El Djir, USTO, Akid Lotfi, Canastel, Es-Senia), Ouest algérien & en ligne partout en Algérie'],
+      ['Quartier & Code postal', 'Millennium, Oran, Algérie'],
+      ['Zone couverte', 'Oran (Millennium, USTO, Akid Lotfi, Canastel, Es-Senia), Ouest algérien & en ligne partout en Algérie'],
       ['Téléphone & WhatsApp', '+213 780 34 31 03'],
       ['Adresse e-mail', 'ieltslab.oran@gmail.com'],
     ],
@@ -151,15 +151,15 @@ const COPY: Record<
   ar: {
     metaTitle: 'من نحن والمدرب أمين سنوسي (Band 8.0) | IELTS Lab Oran',
     metaDesc:
-      'تعرّف على مركز IELTS Lab Oran في بئر الجير، وهران (31130) ومؤسسه المدرب المعتمد أمين سنوسي (Band 8.0 رسمية، و9.0 في الاستماع): تدريب ومحاكاة رقمية.',
+      'تعرّف على مركز IELTS Lab Oran في ميلينيوم، وهران ومؤسسه المدرب المعتمد أمين سنوسي (Band 8.0 رسمية، و9.0 في الاستماع): تدريب ومحاكاة رقمية.',
     breadcrumb: 'من نحن والمدرب',
-    eyebrow: 'بطاقة المركز والمدرب · بئر الجير، وهران',
+    eyebrow: 'بطاقة المركز والمدرب · ميلينيوم، وهران',
     h1: 'عن IELTS Lab Oran والمؤسس أمين سنوسي',
     summary:
-      'مركز IELTS Lab Oran (https://www.ieltslab.org) هو جهة تحضير مستقلة لاختبار الايلتس في بئر الجير، وهران (31130)، الجزائر، يجمع بين التدريب الحضوري المصغّر (8 مقاعد فقط) ومنصة محاكاة رقمية لاختبار IELTS Academic على الكمبيوتر.',
+      'مركز IELTS Lab Oran (https://www.ieltslab.org) هو جهة تحضير مستقلة لاختبار الايلتس في ميلينيوم، وهران، الجزائر، يجمع بين التدريب الحضوري المصغّر (8 مقاعد فقط) ومنصة محاكاة رقمية لاختبار IELTS Academic على الكمبيوتر.',
     entityNoteTitle: 'تنويه الهوية الرسمية والاستقلالية',
     entityNoteBody:
-      'يعمل مركز IELTS Lab Oran حصرياً عبر النطاق الرسمي https://www.ieltslab.org في بئر الجير بوهران، الجزائر، وهو غير تابع لأي مواقع دولية تحمل أسماء مشابهة على نطاقات أخرى، كما أنه جهة مستقلة غير تابعة للمجلس الثقافي البريطاني أو IDP أو جامعة كامبريدج.',
+      'يعمل مركز IELTS Lab Oran حصرياً عبر النطاق الرسمي https://www.ieltslab.org في ميلينيوم، وهران، الجزائر، وهو غير تابع لأي مواقع دولية تحمل أسماء مشابهة على نطاقات أخرى، كما أنه جهة مستقلة غير تابعة للمجلس الثقافي البريطاني أو IDP أو جامعة كامبريدج.',
     instructorTitle: 'أمين سنوسي (Mr. Senouci)',
     instructorSubtitle: 'المؤسس والمدرب الرئيسي لاختبار IELTS',
     instructorBio: [
@@ -191,8 +191,8 @@ const COPY: Record<
     ],
     locationTitle: 'الموقع وبيانات الاتصال (وهران، الجزائر)',
     locationFacts: [
-      ['البلدية والرمز البريدي', 'بئر الجير، وهران 31130، الجزائر'],
-      ['النطاق الجغرافي', 'وهران (بئر الجير، إيسطو، عقيد لطفي، كانستال، السانية) والغرب الجزائري، وعبر الإنترنت لكافة الولايات'],
+      ['البلدية والرمز البريدي', 'ميلينيوم، وهران، الجزائر'],
+      ['النطاق الجغرافي', 'وهران (ميلينيوم، إيسطو، عقيد لطفي، كانستال، السانية) والغرب الجزائري، وعبر الإنترنت لكافة الولايات'],
       ['الهاتف وواتساب', '+213 780 34 31 03'],
       ['البريد الإلكتروني', 'ieltslab.oran@gmail.com'],
     ],
@@ -259,9 +259,9 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
         founder: { '@id': instructorId },
         address: {
           '@type': 'PostalAddress',
-          addressLocality: 'Bir El Djir',
+          addressLocality: 'Oran',
           addressRegion: 'Oran',
-          postalCode: '31130',
+
           addressCountry: 'DZ',
         },
         email: 'ieltslab.oran@gmail.com',

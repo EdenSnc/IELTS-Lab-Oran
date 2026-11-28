@@ -2,7 +2,6 @@ import Navbar from '@/components/Navbar';
 import { Link } from '@/i18n/routing';
 import { getLocale } from 'next-intl/server';
 import { getHowToRegisterContent, ArticleLocale } from '@/lib/articleContent';
-import ArticleMobileCta from '@/components/ArticleMobileCta';
 import ArticleTrust, { ArticleBreadcrumb } from '@/components/ArticleTrust';
 import { articleDescription, articleSeoTitle, buildArticleMetadata } from '@/lib/seo';
 import { OSR_PATH, osrCopy } from '@/lib/one-skill-retake';
@@ -15,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: A
     title: articleSeoTitle(locale, 'how-to-register-algeria'),
     description: articleDescription(locale, 'how-to-register-algeria'),
     publishedTime: '2026-07-29',
-    modifiedTime: '2026-11-18',
+    modifiedTime: '2026-11-28',
   });
 }
 
@@ -30,24 +29,48 @@ export default async function ArticlePage() {
   }[locale];
   const whereToPay = {
     en: {
-      title: 'Where to pay for IELTS in Algeria',
-      body: 'Book through British Council Algeria, then follow your booking confirmation. The listed routes include online payment by bank card, digital banking or bank transfer, and cash deposit. The British Council lists HSBC for cash deposits and a 1% cash stamp duty. Confirm the branch and deadline before travelling.',
+      title: 'How to pay for IELTS by bank transfer in Algeria',
+      body: 'You can transfer the IELTS exam fee in dinars from any Algerian bank account that supports local interbank transfers. Examples include BNA, BEA, CPA, BADR, BDL and CNEP-Banque. You can use your bank’s branch, website or app if transfers are enabled.',
+      details: 'At the end of registration, keep your booking reference and check the official payment instructions. Your payment information is also in the British Council Test Taker Portal. For a transfer, the beneficiary is the British Council’s account at HSBC Algeria. Use the beneficiary name and bank details (RIB) from your booking. You do not need an HSBC account.',
+      deadline: 'Pay within 72 hours (three days) of completing registration. The British Council may set a shorter deadline if you book during test week.',
+      receipt: 'Email the payment receipt with the candidate’s full name, booking reference and payer’s name if someone else paid.',
+      cash: 'For a cash deposit, the British Council lists HSBC Bab Ezzouar in Algiers. Call before travelling to confirm the branch and ID requirements, or ask about paying at the British Council office in Hydra. Cash payments carry a 1% stamp duty. Check the booking instructions for your test type.',
+      confirm: 'Call British Council Algeria to confirm the beneficiary, bank details and deadline before sending the transfer.',
+      portal: 'British Council Test Taker Portal',
+      directory: 'British Council Algeria contacts',
+      purl: 'https://www.britishcouncil.dz/en/exam/ielts/test-taker-portal',
+      curl: 'https://www.britishcouncil.dz/fr/nous-contacter',
       official: 'British Council payment instructions',
-      centre: 'Taking the test in Oran? The IELTS directory lists Imtiyaz El Djazair, 76 Bis Avenue Sidi Chahmi, Hai Ibn Sina. Verify the venue in your booking confirmation.',
       centreLink: 'Official IELTS test centre listing for Oran',
     },
     fr: {
-      title: 'Où payer l’IELTS en Algérie ?',
-      body: 'Réservez auprès du British Council Algérie, puis suivez les instructions de votre confirmation. Les options indiquées sont la carte bancaire en ligne, la banque numérique, le virement ou le dépôt en espèces. Le British Council indique HSBC pour les dépôts en espèces et un droit de timbre de 1 %. Vérifiez l’agence et le délai avant de vous déplacer.',
+      title: 'Comment payer l’IELTS par virement bancaire en Algérie ?',
+      body: 'Faites un virement en dinars depuis n’importe quelle banque algérienne qui permet les virements interbancaires, comme la BNA (Banque Nationale d’Algérie), le CPA, la BEA, la BADR, la BDL ou la CNEP-Banque. Passez au guichet ou utilisez le service de virement de votre banque en ligne.',
+      details: 'À la fin de l’inscription, gardez votre référence et consultez les instructions de paiement. Elles sont aussi accessibles dans le portail candidat. Vous virez les fonds au compte du British Council chez HSBC Algérie avec le RIB officiel de votre réservation. Votre compte bancaire habituel suffit.',
+      deadline: 'Réglez les frais dans les 72 heures (3 jours) qui suivent la fin de l’inscription. Le délai peut être plus court si vous réservez pendant la semaine de l’examen.',
+      receipt: 'Envoyez le récépissé de paiement par e-mail avec le nom complet du candidat, la référence de réservation et le nom du payeur s’il est différent.',
+      cash: 'Pour le dépôt en espèces, le British Council indique l’agence HSBC de Bab Ezzouar, à Alger. Appelez avant de vous déplacer pour confirmer l’agence et la pièce d’identité demandée, ou vérifier si le bureau de Hydra accepte le règlement sur place. Le paiement en espèces entraîne un droit de timbre de 1 %. Vérifiez les modalités pour votre type de test.',
+      confirm: 'Avant le virement, appelez le British Council Algérie pour confirmer le bénéficiaire, le RIB et la date limite.',
+      portal: 'Portail candidat du British Council',
+      directory: 'Coordonnées du British Council Algérie',
+      purl: 'https://www.britishcouncil.dz/fr/examen/ielts/portail-candidats',
+      curl: 'https://www.britishcouncil.dz/fr/nous-contacter',
       official: 'Modes de paiement sur le site du British Council',
-      centre: 'À Oran, l’annuaire officiel IELTS indique le centre Imtiyaz El Djazair, 76 bis avenue Sidi Chahmi, Hai Ibn Sina. Vérifiez le lieu du test dans votre confirmation.',
       centreLink: 'Fiche officielle du centre de test IELTS à Oran',
     },
     ar: {
-      title: 'أين تدفع رسوم اختبار IELTS في الجزائر؟',
-      body: 'احجز لدى المجلس الثقافي البريطاني في الجزائر، ثم اتبع تعليمات رسالة تأكيد الحجز. تشمل الخيارات المعلنة الدفع بالبطاقة البنكية عبر الإنترنت، أو الصيرفة الرقمية، أو التحويل البنكي، أو الإيداع نقدًا. يذكر المجلس بنك HSBC للإيداع النقدي ورسم طابع قدره 1٪. تحقق من الوكالة والمهلة قبل التنقل.',
+      title: 'كيف تدفع رسوم IELTS بالتحويل البنكي في الجزائر؟',
+      body: 'تقدر تحوّل رسوم الاختبار بالدينار من أي حساب في بنك جزائري يتيح التحويلات بين البنوك، مثل BNA أو BEA أو CPA أو BADR أو BDL أو CNEP-Banque. تقدر تدير التحويل من الوكالة أو من موقع البنك أو تطبيقه إذا كانت الخدمة مفعّلة.',
+      details: 'في آخر خطوات التسجيل، احتفظ بمرجع الحجز وراجع تعليمات الدفع الرسمية. تقدر تلقى معلومات الدفع كذلك في بوابة المترشح. التحويل يكون لحساب المجلس الثقافي البريطاني في HSBC الجزائر. استعمل اسم المستفيد ورقم الحساب البنكي (RIB) الموجودين في تعليمات الحجز. ما تحتاجش تفتح حساب في HSBC.',
+      deadline: 'ادفع خلال 72 ساعة (3 أيام) بعد ما تكمّل التسجيل. ممكن يطلبوا الدفع قبل هذه المهلة إذا حجزت في أسبوع الاختبار.',
+      receipt: 'أرسل إيصال الدفع بالبريد الإلكتروني مع اسم المترشح الكامل، مرجع الحجز، واسم الدافع إذا كان شخصًا آخر.',
+      cash: 'للإيداع نقدًا، يذكر المجلس وكالة HSBC في باب الزوار بالجزائر العاصمة. اتصل قبل ما تتنقّل لتأكيد الوكالة ووثيقة الهوية المطلوبة، أو اسأل عن الدفع في مقر المجلس بحيدرة. الدفع النقدي عليه رسم طابع 1٪. تأكد من التعليمات لنوع اختبارك.',
+      confirm: 'قبل التحويل، اتصل بالمجلس الثقافي البريطاني في الجزائر لتأكيد اسم المستفيد ورقم الحساب وآخر أجل للدفع.',
+      portal: 'بوابة المترشح لدى المجلس الثقافي البريطاني',
+      directory: 'أرقام الاتصال بالمجلس الثقافي البريطاني',
+      purl: 'https://www.britishcouncil.dz/exam/ielts/test-taker-portal',
+      curl: 'https://www.britishcouncil.dz/about/contact',
       official: 'تعليمات الدفع لدى المجلس الثقافي البريطاني',
-      centre: 'في وهران يذكر دليل IELTS الرسمي مركز امتياز الجزائر، 76 مكرر شارع سيدي الشحمي، حي ابن سينا. تحقق من مكان الاختبار في تأكيد الحجز.',
       centreLink: 'صفحة مركز اختبار IELTS الرسمي في وهران',
     },
   }[locale];
@@ -72,9 +95,9 @@ export default async function ArticlePage() {
       rows: [
         ['Academic & General Training fee', '40,000 DA'],
         ['One Skill Retake fee', '25,000 DA (within 60 days)'],
-        ['Payment window after booking', 'Within 72 hours (1% HSBC cash stamp duty)'],
+        ['Payment window after booking', 'Within 72 hours (may be shorter during test week)'],
         ['Test centres', 'Algiers & Oran (Imtiyaz El Djazair, Hai Ibn Sina)'],
-        ['Required ID on test day', 'Valid passport used at registration'],
+        ['Required ID on test day', 'Same valid original ID used to register'],
       ],
     },
     fr: {
@@ -82,9 +105,9 @@ export default async function ArticlePage() {
       rows: [
         ['Tarif Academic & General Training', '40 000 DA'],
         ['Tarif One Skill Retake', '25 000 DA (sous 60 jours)'],
-        ['Délai de paiement après réservation', 'Sous 72 heures (timbre fiscal 1 % en espèces HSBC)'],
+        ['Délai de paiement après réservation', 'Sous 72 heures (parfois moins pendant la semaine du test)'],
         ['Centres de passage', 'Alger et Oran (Imtiyaz El Djazair, Hai Ibn Sina)'],
-        ['Pièce d’identité le jour J', 'Passeport valide utilisé lors de l’inscription'],
+        ['Pièce d’identité le jour J', 'Pièce d’identité originale utilisée lors de l’inscription'],
       ],
     },
     ar: {
@@ -92,7 +115,7 @@ export default async function ArticlePage() {
       rows: [
         ['رسوم Academic و General Training', '40,000 دج'],
         ['رسوم إعادة مهارة واحدة (One Skill Retake)', '25,000 دج (خلال 60 يوماً)'],
-        ['مهلة الدفع بعد الحجز الإلكتروني', 'خلال 72 ساعة (مع رسم طابع 1% للدفع نقداً في HSBC)'],
+        ['مهلة الدفع بعد الحجز الإلكتروني', 'خلال 72 ساعة (قد تقصر المهلة في أسبوع الاختبار)'],
         ['مدن ومراكز الاختبار', 'الجزائر العاصمة ووهران (مركز امتياز الجزائر، حي ابن سينا)'],
         ['وثيقة الهوية المطلوبة يوم الاختبار', 'نفس جواز السفر الساري المفعول المسجل به'],
       ],
@@ -110,12 +133,12 @@ export default async function ArticlePage() {
         a: 'Oran candidates sit the computer-delivered exam at British Council — Imtiyaz El Djazair (76 Bis Avenue Sidi Chahmi, Hai Ibn Sina), subject to the exact venue on your booking confirmation.',
       },
       {
-        q: 'Can I pay with Baridimob, CIB, Edahabia, or cash in Algeria?',
-        a: 'On the official British Council Algeria booking portal, listed payment routes are online bank card, digital banking / bank transfer, and HSBC cash deposit (+1% cash stamp duty) within 72 hours—always check your booking confirmation email to see whether local CIB/Edahabia cards or bank transfers apply to your sitting, as direct Baridimob P2P transfers are not listed on the British Council portal. Separately, IELTS Lab Oran accepts CIB and Edahabia via Chargily Pay for online mock tests and Baridimob or cash for Oran cohorts.',
+        q: 'Can I pay the IELTS fee from my own Algerian bank?',
+        a: 'Yes. Use a local bank that supports interbank transfers, such as BNA, BEA, CPA, BADR, BDL or CNEP-Banque. Transfer to the British Council’s HSBC Algeria account using the bank details in your official booking instructions. Payment is normally due within 72 hours.',
       },
       {
         q: 'Can I register with a national ID card instead of a passport?',
-        a: 'You should register with a valid passport (at least 6 months validity recommended) and bring that exact same original passport on exam day.',
+        a: 'The British Council booking page lists a valid passport or national ID card. Follow the requirements for your test type and bring the same original document you used to register.',
       },
     ],
     fr: [
@@ -128,12 +151,12 @@ export default async function ArticlePage() {
         a: 'À Oran, les sessions sur ordinateur se déroulent au centre partenaire Imtiyaz El Djazair (76 bis avenue Sidi Chahmi, Hai Ibn Sina). Vérifiez toujours l’adresse exacte sur votre convocation.',
       },
       {
-        q: 'Comment payer : CIB, Edahabia, Baridimob, virement ou espèces HSBC ?',
-        a: 'Sur le portail officiel du British Council Algérie, les options annoncées sont la carte bancaire en ligne, la banque numérique / le virement et le dépôt d’espèces chez HSBC (+ 1 % de droit de timbre) sous 72 h — vérifiez l’e-mail de confirmation pour les cartes locales (CIB/Edahabia), car le transfert direct Baridimob n’y figure pas. En revanche, IELTS Lab Oran accepte CIB/Edahabia via Chargily Pay pour ses tests blancs et Baridimob ou espèces pour les cohortes d’Oran.',
+        q: 'Puis-je payer l’IELTS par virement depuis ma banque algérienne ?',
+        a: 'Oui. Vous pouvez utiliser une banque locale qui permet les virements interbancaires, par exemple la BNA, la BEA, le CPA, la BADR, la BDL ou la CNEP-Banque. Le bénéficiaire est le British Council chez HSBC Algérie. Utilisez le RIB des instructions de réservation et payez normalement sous 72 heures.',
       },
       {
         q: 'Passeport ou carte d’identité pour l’inscription IELTS ?',
-        a: 'Utilisez un passeport en cours de validité lors de l’inscription et présentez exactement le même passeport original le jour du test.',
+        a: 'La page de réservation du British Council indique un passeport ou une carte d’identité nationale en cours de validité. Vérifiez les exigences propres à votre test et apportez l’original de la pièce utilisée pour vous inscrire.',
       },
     ],
     ar: [
@@ -146,12 +169,12 @@ export default async function ArticlePage() {
         a: 'يُجرى الاختبار على الكمبيوتر في وهران بمركز امتياز الجزائر (76 مكرر شارع سيدي الشحمي، حي ابن سينا)، مع ضرورة التأكد من العنوان النهائي في رسالة تأكيد الحجز.',
       },
       {
-        q: 'هل يُقبل الدفع بالبطاقة الذهبية أو CIB أو Baridimob أو نقداً في HSBC؟',
-        a: 'تشمل الطرق المعلنة لدى المجلس الثقافي البريطاني في الجزائر الدفع بالبطاقة البنكية عبر الإنترنت، أو الصيرفة الرقمية / التحويل البنكي، أو الإيداع النقدي لدى HSBC (+1% رسم طابع) خلال 72 ساعة؛ راجع رسالة تأكيد الحجز للتحقق من البطاقات المقبولة لأن التحويل المباشر عبر Baridimob غير مدرج في بوابة المجلس البريطاني. بينما يقبل مركز IELTS Lab Oran البطاقة الذهبية وCIB عبر Chargily Pay للاختبار التجريبي وBaridimob أو الدفع النقدي لدورات وهران.',
+        q: 'هل يمكن دفع رسوم IELTS من حسابي في بنك جزائري؟',
+        a: 'نعم. تقدر تحوّل من بنك محلي يتيح التحويل بين البنوك، مثل BNA أو BEA أو CPA أو BADR أو BDL أو CNEP-Banque. المستفيد هو المجلس الثقافي البريطاني لدى HSBC الجزائر. استعمل رقم الحساب الموجود في تعليمات الحجز وادفع عادةً خلال 72 ساعة.',
       },
       {
         q: 'هل يجب التسجيل بجواز السفر أم يكفي بطاقة التعريف الوطنية؟',
-        a: 'يجب التسجيل بجواز سفر ساري المفعول وإحضار نفس جواز السفر الأصلي يوم الامتحان دون أي اختلاف في البيانات.',
+        a: 'تذكر صفحة الحجز الرسمية جواز سفر أو بطاقة تعريف وطنية سارية المفعول. تحقّق من شروط نوع اختبارك وأحضر الوثيقة الأصلية نفسها التي استعملتها في التسجيل.',
       },
     ],
   }[locale];
@@ -168,6 +191,30 @@ export default async function ArticlePage() {
               <p className="text-gray-600 m-0" dangerouslySetInnerHTML={{ __html: c.summaryText }} />
           </div>
 
+          <section aria-labelledby="pay-ielts" className="mb-10 rounded-2xl border border-gray-200 bg-white p-6">
+            <h2 id="pay-ielts" className="scroll-mt-24 text-2xl font-extrabold text-charcoal">{whereToPay.title}</h2>
+            <p className="mt-3 leading-relaxed text-gray-700">{whereToPay.body}</p>
+            <ol className="mt-4 list-decimal space-y-3 ps-5 leading-relaxed text-gray-700">
+              <li>
+                {whereToPay.details}
+                <a href={whereToPay.purl} className="flex min-h-11 w-fit items-center font-semibold text-crimson underline underline-offset-4">{whereToPay.portal}</a>
+              </li>
+              <li>
+                {whereToPay.confirm}{' '}
+                <a href="tel:+213561738932" className="inline-block font-semibold text-crimson underline underline-offset-4"><bdi dir="ltr">0561 73 89 32</bdi></a>
+              </li>
+              <li><strong>{whereToPay.deadline}</strong></li>
+              <li>
+                {whereToPay.receipt}{' '}
+                <a href="mailto:Algeria.Information@britishcouncil.org" className="break-all font-semibold text-crimson underline underline-offset-4">
+                  <bdi dir="ltr">Algeria.Information@britishcouncil.org</bdi>
+                </a>
+              </li>
+            </ol>
+            <p className="mt-5 leading-relaxed text-gray-700">{whereToPay.cash}</p>
+            <a href={officialPaymentUrl} className="inline-flex min-h-11 items-center font-semibold text-crimson underline underline-offset-4">{whereToPay.official}</a>
+          </section>
+
           <section aria-labelledby="key-facts-heading" className="mb-10 rounded-2xl border border-gray-200 bg-[#faf9f6] p-6">
             <h2 id="key-facts-heading" className="text-xl font-extrabold text-charcoal mb-4">{keyFacts.heading}</h2>
             <dl className="divide-y divide-gray-200 text-sm">
@@ -178,14 +225,6 @@ export default async function ArticlePage() {
                 </div>
               ))}
             </dl>
-          </section>
-
-          <section aria-labelledby="pay-ielts" className="mb-10 rounded-2xl border border-gray-200 bg-white p-6">
-            <h2 id="pay-ielts" className="text-2xl font-extrabold text-charcoal">{whereToPay.title}</h2>
-            <p className="mt-3 leading-relaxed text-gray-700">{whereToPay.body}</p>
-            <a href={officialPaymentUrl} className="mt-2 inline-block font-semibold text-crimson underline">{whereToPay.official}</a>
-            <p className="mt-4 leading-relaxed text-gray-700">{whereToPay.centre}</p>
-            <a href="https://ielts.org/test-centres/british-council-imtiyaz-el-djazair" className="mt-2 inline-block font-semibold text-crimson underline">{whereToPay.centreLink}</a>
           </section>
 
           <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
@@ -278,12 +317,15 @@ export default async function ArticlePage() {
               title={c.title}
               description={articleDescription(locale, 'how-to-register-algeria')}
               publishedAt="2026-07-29"
-              reviewedAt="2026-11-18"
+              reviewedAt="2026-11-28"
               sources={[
                 {
                   label: whereToPay.official,
                   href: officialPaymentUrl,
                 },
+                { label: whereToPay.directory, href: whereToPay.curl },
+                { label: whereToPay.portal, href: whereToPay.purl },
+                { label: locale === 'ar' ? 'بنك الجزائر — قائمة البنوك التجارية' : 'Banque d’Algérie — banques commerciales', href: 'https://www.bank-of-algeria.dz/banques-commerciales-2/' },
                 {
                   label: whereToPay.centreLink,
                   href: 'https://ielts.org/test-centres/british-council-imtiyaz-el-djazair',
@@ -302,7 +344,6 @@ export default async function ArticlePage() {
         </article>
       </main>
       
-      <ArticleMobileCta />
     </>
   );
 }

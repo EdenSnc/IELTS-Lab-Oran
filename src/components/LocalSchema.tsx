@@ -18,7 +18,7 @@ export default function LocalSchema({ locale = 'en' }: { locale?: Locale }) {
         logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo_rounded.png`, width: 512, height: 512 },
         description: t.lead,
         founder: instructor,
-        address: { '@type': 'PostalAddress', addressLocality: 'Bir El Djir', addressRegion: 'Oran', postalCode: '31130', addressCountry: 'DZ' },
+        address: { '@type': 'PostalAddress', addressLocality: 'Oran', addressRegion: 'Oran', addressCountry: 'DZ' },
         hasMap: VENUE_MAP_URL,
         areaServed: { '@type': 'City', name: 'Oran' },
         email: 'ieltslab.oran@gmail.com',

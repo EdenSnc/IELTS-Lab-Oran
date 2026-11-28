@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 
@@ -83,7 +83,7 @@ export default function UnderConstructionWrapper({ children }: { children: React
 
             {/* Bottom detail line */}
             <p className="text-white/25 text-xs tracking-widest uppercase font-medium">
-              Bir El Djir, Oran â€¢ Digital IELTS Lab
+              Millennium, Oran â€¢ Digital IELTS Lab
             </p>
 
           </div>

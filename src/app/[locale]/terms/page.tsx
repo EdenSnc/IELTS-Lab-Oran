@@ -25,12 +25,12 @@ const COPY: Record<
   en: {
     metaTitle: 'Terms of Service & Refund Policy | IELTS Lab Oran',
     metaDesc:
-      'Terms of service, cohort application rules, online IELTS Academic mock test access (30 days), and refund policy for IELTS Lab Oran in Bir El Djir, Oran.',
+      'Terms of service, cohort application rules, online IELTS Academic mock test access (30 days), and refund policy for IELTS Lab Oran in Millennium, Oran.',
     breadcrumb: 'Terms & Refund Policy',
     updated: 'Last updated: 18 November 2026',
     h1: 'Terms of Service & Refund Policy',
     intro:
-      'These Terms govern your use of https://www.ieltslab.org, applications for in-person preparation cohorts in Bir El Djir, Oran, and purchases of the online IELTS Academic Mock Test.',
+      'These Terms govern your use of https://www.ieltslab.org, applications for in-person preparation cohorts in Millennium, Oran, and purchases of the online IELTS Academic Mock Test.',
     sections: [
       {
         title: '1. Independent Provider Status & No Outcome Guarantee',
@@ -40,16 +40,16 @@ const COPY: Record<
         ],
       },
       {
-        title: '2. In-Person Cohort Applications & Enrolment (Bir El Djir, Oran)',
+        title: '2. In-Person Cohort Applications & Enrolment (Millennium, Oran)',
         paragraphs: [
           'Submitting the online application with your availability is free of charge and does not automatically reserve one of the 8 cohort seats.',
-          'Enrolment is finalized only after (a) level/fit review (intermediate B1/B2+ minimum), (b) mutual confirmation of the cohort timetable, and (c) tuition payment (5,000 DA introductory classroom fee for Cohort 1; 29,500 DA standard rate from subsequent cohorts).',
+          'Enrolment is finalized only after (a) level/fit review (intermediate B1/B2+ minimum), (b) mutual confirmation of the cohort timetable, and (c) tuition payment (5,000 DA for the first classroom cohort). The first eight applicants to complete payment secure a seat.',
         ],
       },
       {
         title: '3. Online IELTS Academic Mock Test Access Terms',
         paragraphs: [
-          'Purchasing the online IELTS Academic Mock Test (3,900 DZD via Chargily Pay) grants one personal, non-transferable candidate entitlement consisting of one complete timed attempt (Listening, Reading, and Writing) and 30 days of access to view the resulting report inside your account.',
+          'The public IELTS Academic mock is available free of charge with a personal IELTSLab account. The refund terms below apply to previous paid purchases.',
           'Candidates may not copy, record, scrape, redistribute, or share proprietary test passages, audio recordings, prompts, or account credentials.',
         ],
       },
@@ -63,7 +63,7 @@ const COPY: Record<
       {
         title: '5. Contact & Dispute Resolution',
         paragraphs: [
-          'Questions regarding orders, cohort schedules, or refund requests can be sent to ieltslab.oran@gmail.com or +213 780 34 31 03 (Bir El Djir, Oran 31130, Algeria). These terms are governed by the laws of Algeria.',
+          'Questions regarding orders, cohort schedules, or refund requests can be sent to ieltslab.oran@gmail.com or +213 780 34 31 03 (Millennium, Oran, Algeria). These terms are governed by the laws of Algeria.',
         ],
       },
     ],
@@ -76,7 +76,7 @@ const COPY: Record<
     updated: 'Dernière mise à jour : 18 novembre 2026',
     h1: 'Conditions d’Utilisation & Politique de Remboursement',
     intro:
-      'Les présentes conditions encadrent l’utilisation du site https://www.ieltslab.org, les candidatures aux cohortes présentielles à Bir El Djir (Oran) et l’achat du test blanc IELTS Academic en ligne.',
+      'Les présentes conditions encadrent l’utilisation du site https://www.ieltslab.org, les candidatures aux cohortes présentielles à Millennium, Oran et l’achat du test blanc IELTS Academic en ligne.',
     sections: [
       {
         title: '1. Indépendance & Absence de garantie de résultat officiel',
@@ -89,13 +89,13 @@ const COPY: Record<
         title: '2. Candidatures et inscription aux cohortes d’Oran',
         paragraphs: [
           'L’envoi de la candidature avec vos disponibilités est gratuit et ne réserve pas automatiquement l’une des 8 places du groupe.',
-          'L’inscription devient définitive uniquement après validation du niveau minimum requis (B1/B2+), confirmation mutuelle de l’emploi du temps et règlement des frais (tarif de lancement de 5 000 DA en salle pour le 1er groupe ; tarif standard de 29 500 DA pour les cohortes suivantes).',
+          'L’inscription devient définitive uniquement après validation du niveau minimum requis (B1/B2+), confirmation mutuelle de l’emploi du temps et règlement des frais (5 000 DA pour le premier groupe en salle). Les huit premières personnes qui règlent les frais réservent leur place.',
         ],
       },
       {
         title: '3. Accès au test blanc IELTS Academic en ligne',
         paragraphs: [
-          'L’achat du test blanc en ligne (3 900 DZD via Chargily Pay) ouvre un droit personnel et non cessible comprenant une tentative complète chronométrée (Listening, Reading et Writing) ainsi que la consultation des résultats dans votre compte pendant 30 jours.',
+          'Le test blanc IELTS Academic est accessible gratuitement avec un compte IELTSLab personnel. Les conditions de remboursement ci-dessous s’appliquent aux achats antérieurs.',
           'Toute reproduction, capture, diffusion ou partage des supports d’examen, enregistrements audio ou identifiants de compte est strictement interdit.',
         ],
       },
@@ -109,7 +109,7 @@ const COPY: Record<
       {
         title: '5. Contact et droit applicable',
         paragraphs: [
-          'Pour toute question relative à une commande ou à un remboursement, contactez ieltslab.oran@gmail.com ou le +213 780 34 31 03 (Bir El Djir, Oran 31130, Algérie). Les présentes conditions sont régies par le droit algérien.',
+          'Pour toute question relative à une commande ou à un remboursement, contactez ieltslab.oran@gmail.com ou le +213 780 34 31 03 (Millennium, Oran, Algérie). Les présentes conditions sont régies par le droit algérien.',
         ],
       },
     ],
@@ -122,7 +122,7 @@ const COPY: Record<
     updated: 'آخر تحديث: 18 نوفمبر 2026',
     h1: 'شروط الاستخدام وسياسة الاسترجاع',
     intro:
-      'تنظم هذه الشروط استخدام موقع https://www.ieltslab.org، وطلبات الترشح للدورات الحضورية في بئر الجير (وهران)، وشراء اختبار IELTS Academic التجريبي عبر الإنترنت.',
+      'تنظم هذه الشروط استخدام موقع https://www.ieltslab.org، وطلبات الترشح للدورات الحضورية في ميلينيوم، وهران، وشراء اختبار IELTS Academic التجريبي عبر الإنترنت.',
     sections: [
       {
         title: '1. الاستقلالية وعدم ضمان النتائج الرسمية أو التأشيرات',
@@ -135,13 +135,13 @@ const COPY: Record<
         title: '2. التقديم والتسجيل في الدورات الحضورية بوهران',
         paragraphs: [
           'إرسال طلب الالتحاق مع أوقات تفرّغك مجاني بالكامل ولا يُعد حجزاً تلقائياً لأحد المقاعد الثمانية.',
-          'يتأكد التسجيل النهائي فقط بعد التحقق من ملاءمة المستوى اللغوي (B1/B2 فما فوق)، وتأكيد الجدول الزمني مع المترشح، وسداد الرسوم المقررة (5,000 دج سعر إطلاق المجموعة الأولى في قاعة التدريس؛ و29,500 دج السعر العادي للدفعات اللاحقة).',
+          'يتأكد التسجيل النهائي فقط بعد التحقق من ملاءمة المستوى اللغوي (B1/B2 فما فوق)، وتأكيد الجدول الزمني مع المترشح، وسداد الرسوم المقررة (5,000 دج للمجموعة الأولى في قاعة الدروس). تُؤكَّد الأماكن لأول ثمانية متقدّمين يكملون الدفع.',
         ],
       },
       {
         title: '3. شروط صلاحية الاختبار التجريبي عبر الإنترنت',
         paragraphs: [
-          'يمنحك شراء اختبار IELTS Academic التجريبي عبر الإنترنت (3,900 دج عبر بوابة Chargily Pay) ترخيصاً شخصياً غير قابل للتحويل لإجراء محاولة كاملة واحدة محددة بالوقت (الاستماع والقراءة والكتابة)، مع إمكانية الاطلاع على النتائج المحفوظة داخل حسابك لمدة 30 يوماً.',
+          'الاختبار التجريبي IELTS Academic مجاني مع حساب شخصي في IELTSLab. تنطبق شروط الاسترجاع أدناه على عمليات الشراء السابقة.',
           'يُمنع نسخ أو تسجيل أو إعادة نشر نصوص الاختبار أو الملفات الصوتية أو مشاركة بيانات الحساب مع الغير.',
         ],
       },
@@ -155,7 +155,7 @@ const COPY: Record<
       {
         title: '5. التواصل والقانون الواجب التطبيق',
         paragraphs: [
-          'لجميع طلبات الدعم أو الاسترجاع، يرجى التواصل عبر ieltslab.oran@gmail.com أو الرقم +213 780 34 31 03 (بئر الجير، وهران 31130، الجزائر). تخضع هذه الشروط للقوانين السارية في الجزائر.',
+          'لجميع طلبات الدعم أو الاسترجاع، يرجى التواصل عبر ieltslab.oran@gmail.com أو الرقم +213 780 34 31 03 (ميلينيوم، وهران، الجزائر). تخضع هذه الشروط للقوانين السارية في الجزائر.',
         ],
       },
     ],

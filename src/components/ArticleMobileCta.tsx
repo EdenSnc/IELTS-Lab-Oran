@@ -2,14 +2,12 @@
 
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { isCohortDeadlinePassed } from '@/lib/cohort-launch';
-import { COURSE_PRICE_DZD, NEXT_COHORT_PRICE_DZD } from '@/lib/seo';
+import { COURSE_PRICE_DZD } from '@/lib/seo';
 
-export default function ArticleMobileCta() {
+export default function ArticleMobileCta({ isFull = false }: { isFull?: boolean }) {
   const rawLocale = useLocale();
   const locale = rawLocale === 'fr' || rawLocale === 'ar' ? rawLocale : 'en';
-  const deadlinePassed = isCohortDeadlinePassed();
-  const price = deadlinePassed ? NEXT_COHORT_PRICE_DZD : COURSE_PRICE_DZD;
+  const price = COURSE_PRICE_DZD;
 
   const formattedNumber =
     locale === 'ar'
@@ -20,20 +18,20 @@ export default function ArticleMobileCta() {
 
   const copy = {
     en: {
-      subtitle: deadlinePassed
-        ? `${formattedNumber} DA · Oran small-group cohort`
+      subtitle: isFull
+        ? 'Next cohort · Oran'
         : `${formattedNumber} DA · first cohort`,
       cta: 'APPLY NOW',
     },
     fr: {
-      subtitle: deadlinePassed
-        ? `${formattedNumber} DA · cohorte d’Oran`
+      subtitle: isFull
+        ? 'Prochain groupe · Oran'
         : `${formattedNumber} DA · premier groupe`,
       cta: 'POSTULER',
     },
     ar: {
-      subtitle: deadlinePassed
-        ? `${formattedNumber} دج · دورة وهران`
+      subtitle: isFull
+        ? 'المجموعة القادمة · وهران'
         : `${formattedNumber} دج · المجموعة الأولى`,
       cta: 'سجّل الآن',
     },

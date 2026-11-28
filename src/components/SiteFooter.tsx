@@ -2,7 +2,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 import { Locale } from '@/lib/seo';
 
-import { VENUE_MAP_URL, VENUE_PLUS_CODE } from '@/lib/location';
+import { VENUE_MAP_URL, VENUE_NAME } from '@/lib/location';
 
 const FOOTER_COPY: Record<
   Locale,
@@ -28,7 +28,7 @@ const FOOTER_COPY: Record<
       ['IELTS Registration & 40,000 DA Fee', '/articles/how-to-register-algeria'],
       ['Computer IELTS in Algeria (2026)', '/articles/computer-vs-paper-ielts'],
       ['One Skill Retake Algeria (25,000 DA)', '/articles/ielts-one-skill-retake-algeria'],
-      ['First Oran cohort archive', '/articles/first-ielts-preparation-cohort-oran'],
+      ['First IELTS cohort in Oran', '/articles/first-ielts-preparation-cohort-oran'],
       ['All 11 IELTS Algeria Guides →', '/articles'],
     ],
     platformTitle: 'Platform & Legal',
@@ -47,7 +47,7 @@ const FOOTER_COPY: Record<
       ['Inscription IELTS & tarif 40 000 DA', '/articles/how-to-register-algeria'],
       ['IELTS sur ordinateur en Algérie', '/articles/computer-vs-paper-ielts'],
       ['One Skill Retake Algérie (25 000 DA)', '/articles/ielts-one-skill-retake-algeria'],
-      ['Archive du premier groupe à Oran', '/articles/first-ielts-preparation-cohort-oran'],
+      ['Premier groupe IELTS à Oran', '/articles/first-ielts-preparation-cohort-oran'],
       ['Les 11 guides IELTS Algérie →', '/articles'],
     ],
     platformTitle: 'Plateforme & Mentions',
@@ -66,7 +66,7 @@ const FOOTER_COPY: Record<
       ['التسجيل ورسوم IELTS بالجزائر (40,000 دج)', '/articles/how-to-register-algeria'],
       ['اختبار IELTS على الكمبيوتر بالجزائر', '/articles/computer-vs-paper-ielts'],
       ['إعادة مهارة واحدة One Skill Retake', '/articles/ielts-one-skill-retake-algeria'],
-      ['أرشيف المجموعة الأولى بوهران', '/articles/first-ielts-preparation-cohort-oran'],
+      ['المجموعة الأولى لتحضير IELTS في وهران', '/articles/first-ielts-preparation-cohort-oran'],
       ['جميع أدلة IELTS الـ 11 ←', '/articles'],
     ],
     platformTitle: 'المنصة والشروط القانونية',
@@ -102,7 +102,7 @@ export default async function SiteFooter({ locale: localeProp, inlineMap = false
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <span><bdi dir="ltr">{VENUE_PLUS_CODE}</bdi> · {copy.addressLine}</span>
+                <span><bdi>{VENUE_NAME}</bdi> · {copy.addressLine}</span>
               </p>
               <p>
                 <a

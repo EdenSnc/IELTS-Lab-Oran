@@ -7,17 +7,17 @@ const META_COPY: Record<Locale, { title: string; description: string }> = {
   en: {
     title: 'Join the Next Cohort Waitlist | IELTS Lab Oran',
     description:
-      'Join the priority waitlist for the next 8-seat computer-based IELTS preparation cohort in Bir El Djir, Oran.',
+      'Join the priority waitlist for the next 8-seat computer-based IELTS preparation cohort in Millennium, Oran.',
   },
   fr: {
     title: 'Liste d’attente de la prochaine cohorte | IELTS Lab Oran',
     description:
-      'Rejoignez la liste d’attente prioritaire pour le prochain groupe de 8 places de préparation IELTS sur ordinateur à Bir El Djir, Oran.',
+      'Rejoignez la liste d’attente prioritaire pour le prochain groupe de 8 places de préparation IELTS sur ordinateur à Millennium, Oran.',
   },
   ar: {
     title: 'قائمة انتظار الدفعة القادمة | IELTS Lab Oran',
     description:
-      'انضم إلى قائمة الانتظار ذات الأولوية للدفعة القادمة (8 مقاعد) من دورة التحضير لاختبار IELTS على الكمبيوتر في بئر الجير، وهران.',
+      'انضم إلى قائمة الانتظار ذات الأولوية للدفعة القادمة (8 مقاعد) من دورة التحضير لاختبار IELTS على الكمبيوتر في ميلينيوم، وهران.',
   },
 };
 

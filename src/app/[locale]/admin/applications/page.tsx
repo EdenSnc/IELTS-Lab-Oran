@@ -65,6 +65,7 @@ export default async function ApplicationsPage({ params, searchParams }: {
     const attribution = applicant?.attribution.utmContent;
     const short = applicant?.schemaVersion === 5 ? applicant : null;
     const detailed = applicant?.schemaVersion !== 5 ? applicant : null;
+    const isPrivate = applicant?.format === 'private';
     const facts = detailed ? [
       { label: 'Goal', value: `${purposeLabels[detailed.purpose]} · ${detailed.targetCountry} · Band ${detailed.targetBand}` },
       { label: 'English level', value: detailed.englishLevel },
@@ -79,19 +80,20 @@ export default async function ApplicationsPage({ params, searchParams }: {
     if (applicant?.scheduledBlock) {
       const slot = formatCohortBlock(applicant.scheduledBlock, 'en');
       facts.push({ label: 'Selected class time (Oran)', value: `${slot.days} · ${slot.time}` });
-    } else if (detailed?.schemaVersion === 4) facts.push({ label: 'Class time', value: 'Awaiting timetable' });
+    } else if (detailed?.schemaVersion === 4 && !isPrivate) facts.push({ label: 'Class time', value: 'Awaiting timetable' });
+    if (applicant?.format) facts.unshift({ label: 'Request type', value: isPrivate ? 'Private lesson' : 'Group classes' });
     if (short) {
-      facts.unshift({ label: 'Request type', value: short.format === 'private' ? 'Private lesson' : 'Group classes' });
       if (short.skillFocus) facts.push({ label: 'Skill focus', value: short.skillFocus });
       if (short.examDate) facts.push({ label: 'Exam date', value: short.examDate });
-      if (short.format === 'private') {
-        facts.push({ label: 'Private lesson stage', value: override?.privateLesson?.stage ?? 'Received' });
-        if (override?.privateLesson?.confirmedTime) facts.push({ label: 'Confirmed time (Oran)', value: override.privateLesson.confirmedTime.replace('T', ' · ') });
-      } else if (!short.scheduledBlock) facts.push({ label: 'Class time', value: 'To be agreed' });
+      if (!isPrivate && !short.scheduledBlock) facts.push({ label: 'Class time', value: 'To be agreed' });
+    }
+    if (isPrivate) {
+      facts.push({ label: 'Private lesson stage', value: override?.privateLesson?.stage ?? 'Received' });
+      if (override?.privateLesson?.confirmedTime) facts.push({ label: 'Confirmed time (Oran)', value: override.privateLesson.confirmedTime.replace('T', ' · ') });
     }
     if (detailed?.universityAdmission != null) facts.push({ label: 'University admission', value: detailed.universityAdmission ? 'Yes' : 'No' });
     return {
-      id, privateLesson: short?.format === 'private', received: received.format(createdAt), archived: Boolean(archivedAt),
+      id, privateLesson: isPrivate, received: received.format(createdAt), archived: Boolean(archivedAt),
       poster: attribution ? labelByCode.get(attribution) : undefined,
       notes: detailed?.urgencyAndObstacles ?? (message.startsWith('{') ? undefined : message),
       facts,

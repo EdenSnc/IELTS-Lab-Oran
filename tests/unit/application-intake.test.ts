@@ -5,6 +5,17 @@ import { directLeadSchema, invalidLeadFields, normalizeLeadPhone } from '../../s
 import { resolveVisitUtms } from '../../src/lib/acquisition/utm-client';
 import { cohortBlockSchema, cohortBlockSnapshotSchema, formatCohortBlock } from '../../src/lib/leads/cohort-time-blocks';
 
+test('a detailed one-to-one request retains intake answers without taking a group time', () => {
+  const details = { ...validApplication, schemaVersion: 4, format: 'private', timeBlockId: null };
+  const request = applicationSchema.parse(details);
+  assert.equal(request.format, 'private');
+  assert.equal(request.targetBand, validApplication.targetBand);
+  assert.equal(applicationSchema.safeParse({
+    ...details,
+    timeBlockId: '44fbdf15-3ed5-4084-9aff-12db3845ce92',
+  }).success, false);
+});
+
 const validApplication = {
   schemaVersion: 2,
   discoverySource: 'social_media',

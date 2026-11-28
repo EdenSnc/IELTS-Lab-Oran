@@ -4,7 +4,6 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { isCohortDeadlinePassed } from '@/lib/cohort-launch';
 
 const GAP     = 20;   // px from screen edge when snapped
 const SZ      = 64;   // Bubble diameter in pixels
@@ -23,12 +22,11 @@ function clampY(y: number): number {
   return Math.max(GAP, Math.min(window.innerHeight - SZ - GAP, y));
 }
 
-export default function FloatingWidget() {
+export default function FloatingWidget({ isFull }: { isFull: boolean }) {
   const t = useTranslations('EventWidget');
   const locale = useLocale();
   const isRtl = locale === 'ar';
   const defaultSide: Side = isRtl ? 'right' : 'left';
-  const deadlinePassed = isCohortDeadlinePassed();
 
   const [expanded, setExpanded] = useState(false);
   const [side, setSide]         = useState<Side>(defaultSide);
@@ -47,6 +45,8 @@ export default function FloatingWidget() {
   const sideRef           = useRef<Side>(defaultSide);
   const topRef            = useRef(0);
   const expandedRef       = useRef(false);
+  const collapsedButton = useRef<HTMLButtonElement>(null);
+  const announcementLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const onResize = () => {
@@ -69,6 +69,12 @@ export default function FloatingWidget() {
     setExpanded(next);
     expandedRef.current = next;
   }, []);
+
+  function dismissAnnouncement() {
+    setExpanded(false);
+    expandedRef.current = false;
+    requestAnimationFrame(() => collapsedButton.current?.focus());
+  }
 
   const onPointerDown = useCallback((e: React.PointerEvent<HTMLElement>) => {
     if ((e.target as HTMLElement).closest('a, [data-dismiss="true"]')) return;
@@ -166,7 +172,10 @@ export default function FloatingWidget() {
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
-      className="cursor-grab active:cursor-grabbing"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && expanded) dismissAnnouncement();
+      }}
+      className={`cursor-grab active:cursor-grabbing max-sm:scale-[.82] ${isRight ? 'origin-bottom-right' : 'origin-bottom-left'}`}
     >
       <div style={{ position: 'relative', width: SZ, height: SZ }}>
         {/* Notification dot */}
@@ -233,17 +242,19 @@ export default function FloatingWidget() {
         >
           {/* Keyboard & screen-reader accessible trigger when collapsed */}
           <button
+            ref={collapsedButton}
             type="button"
             aria-label={t('linkAriaLabel')}
             aria-expanded={expanded}
             aria-hidden={expanded}
             tabIndex={expanded ? -1 : 0}
-            onClick={() => {
+            onClick={(event) => {
               if (pointerToggledRef.current) {
                 pointerToggledRef.current = false;
                 return;
               }
               toggleExpanded();
+              if (event.detail === 0) requestAnimationFrame(() => announcementLink.current?.focus());
             }}
             style={{
               position: 'absolute',
@@ -261,6 +272,7 @@ export default function FloatingWidget() {
 
           {/* Link overlay when expanded */}
           <Link
+            ref={announcementLink}
             href="/articles/first-ielts-preparation-cohort-oran"
             style={{
               position: 'absolute',
@@ -364,7 +376,7 @@ export default function FloatingWidget() {
                   maxWidth: pillW - SZ - 44,
                 }}
               >
-                {deadlinePassed ? t('closedTitle') : t('title')}
+                {isFull ? t('closedTitle') : t('title')}
               </span>
             </div>
 
@@ -376,8 +388,7 @@ export default function FloatingWidget() {
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
-                setExpanded(false);
-                expandedRef.current = false;
+                dismissAnnouncement();
               }}
               aria-label={t('minimizeLabel')}
               aria-hidden={!expanded}

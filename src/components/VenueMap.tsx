@@ -1,4 +1,4 @@
-import { VENUE_MAP_EMBED_URL, VENUE_MAP_URL, VENUE_PLUS_CODE } from '@/lib/location';
+import { VENUE_MAP_EMBED_URL, VENUE_MAP_URL } from '@/lib/location';
 import type { Locale } from '@/lib/seo';
 
 const copy = {
@@ -15,7 +15,7 @@ export default function VenueMap({ locale }: { locale: Locale }) {
         <iframe title={t.title} src={VENUE_MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer" allowFullScreen />
       </div>
       <a className="home-link venue-route" href={VENUE_MAP_URL} target="_blank" rel="noopener noreferrer">
-        {t.directions} <span aria-hidden="true">·</span> <bdi dir="ltr">{VENUE_PLUS_CODE}</bdi><span aria-hidden="true" className="home-arrow">↗</span>
+        {t.directions}<span aria-hidden="true" className="home-arrow">↗</span>
       </a>
     </div>
   );

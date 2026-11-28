@@ -35,7 +35,7 @@ const COPY: Record<
       {
         title: '1. Data Controller & Contact',
         paragraphs: [
-          'Personal data collected through https://www.ieltslab.org is controlled by IELTS Lab Oran (Founder: Amine Senouci), located in Bir El Djir, Oran 31130, Algeria.',
+          'Personal data collected through https://www.ieltslab.org is controlled by IELTS Lab Oran (Founder: Amine Senouci), located in Millennium, Oran, Algeria.',
           'For any privacy question, access request, correction, or deletion request, contact us directly by email at ieltslab.oran@gmail.com or by phone/WhatsApp at +213 780 34 31 03.',
         ],
       },
@@ -83,7 +83,7 @@ const COPY: Record<
       {
         title: '1. Responsable du traitement & Contact',
         paragraphs: [
-          'Le traitement des données collectées sur https://www.ieltslab.org est assuré par IELTS Lab Oran (Fondateur : Amine Senouci), situé à Bir El Djir, Oran 31130, Algérie.',
+          'Le traitement des données collectées sur https://www.ieltslab.org est assuré par IELTS Lab Oran (Fondateur : Amine Senouci), situé à Millennium, Oran, Algérie.',
           'Pour toute demande d’information, d’accès, de rectification ou de suppression, écrivez-nous à ieltslab.oran@gmail.com ou au +213 780 34 31 03.',
         ],
       },
@@ -131,7 +131,7 @@ const COPY: Record<
       {
         title: '1. المسؤول عن معالجة البيانات ووسائل الاتصال',
         paragraphs: [
-          'تتم معالجة البيانات المجمعة عبر الموقع الرسمي https://www.ieltslab.org من طرف مركز IELTS Lab Oran (المؤسس: أمين سنوسي)، الكائن في بئر الجير، وهران 31130، الجزائر.',
+          'تتم معالجة البيانات المجمعة عبر الموقع الرسمي https://www.ieltslab.org من طرف مركز IELTS Lab Oran (المؤسس: أمين سنوسي)، الكائن في ميلينيوم، وهران، الجزائر.',
           'لأي استفسار أو طلب متعلق بالاطلاع على بياناتك أو تصحيحها أو حذفها، يرجى مراسلتنا عبر البريد الإلكتروني ieltslab.oran@gmail.com أو عبر الهاتف/واتساب: +213 780 34 31 03.',
         ],
       },

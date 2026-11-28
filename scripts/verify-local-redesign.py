@@ -40,22 +40,23 @@ def inspect_home(browser):
             assert page.locator("#hero mark").count() == 1
             assert page.locator("#mock-test a").get_attribute("href") == f"/{locale}/mock-test"
             assert page.locator("#hero input[type=radio]").count() == 0
-            assert page.locator("#facility .venue-map bdi").inner_text() == "PCGP+XF"
+            assert page.locator("#facility .venue-place bdi").inner_text() == "CCE School"
             if width == 390:
                 nav = page.locator(".home-original-nav a[href='/"+locale+"#intake']:visible").first
                 assert nav.bounding_box()["height"] >= 44
                 nav.click()
-                expect(page.locator("#intake form input[name=fullName]")).to_be_visible()
+                expect(page.locator("#intake form input[name=classFormat]:visible")).to_have_count(2)
             page.close()
         print(f"{locale}: six viewports, visible navigation, red IELTS, highlighter, direct CTA and mock route", flush=True)
 
 
 def inspect_application(browser):
-    for mode in ("group", "private", "failure"):
+    future = str(date.today() + timedelta(days=14))
+    for mode in ("group", "private", "no-times", "failure"):
         page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         page.route("**/*", lambda route: open_only_local(HOST, route))
         slot = {"id": "44fbdf15-3ed5-4084-9aff-12db3845ce92", "days": ["tuesday"], "startMinutes": 540, "endMinutes": 660}
-        page.route("**/api/cohort/time-blocks", lambda route: route.fulfill(json={"blocks": [slot]}))
+        page.route("**/api/cohort/time-blocks", lambda route: route.fulfill(json={"blocks": [] if mode == "no-times" else [slot]}))
         submissions = []
         def capture(route):
             submissions.append(route.request.post_data_json)
@@ -64,32 +65,59 @@ def inspect_application(browser):
             else:
                 route.fulfill(status=201, json={"success": True})
         page.route("**/api/leads", capture)
-        anchor = "private-lessons" if mode == "private" else "intake"
-        page.goto(f"{ORIGIN}/fr?utm_source=ieltslab&utm_medium=poster&utm_content=fixture&il_scan={DEMO_SCAN}#{anchor}")
+        page.goto(f"{ORIGIN}/fr?utm_source=ieltslab&utm_medium=poster&utm_content=fixture&il_scan={DEMO_SCAN}#intake", wait_until="domcontentloaded", timeout=90000)
         form = page.locator("#intake form")
-        expect(form.locator('[required]')).to_have_count(2)
+        format_value = "private" if mode == "private" else "group"
+        form.locator(f'[name=classFormat][value={format_value}]').check()
+        form.get_by_role("button", name="Commencer").click()
         form.locator('[name=fullName]').fill('Profil synthétique')
-        form.locator('[name=phone]').fill('0555000000')
-        if mode == "private":
-            expect(form.get_by_role("radio", name="Cours particuliers")).to_be_checked()
+        form.locator('[name=email]').fill('fictional-review@example.com')
+        form.locator('[name=discoverySource]').select_option('poster')
+        if mode not in ("private", "no-times"):
+            form.locator('[name=timeBlockId]').check()
+        else:
             expect(form.locator('[name=timeBlockId]')).to_have_count(0)
-        elif mode == "group":
-            form.locator('[name=timeBlockId]').select_option(slot['id'])
-        form.locator('button[type=submit]').click()
+        phone = form.locator('[name=phone]')
+        if mode == "group":
+            phone.fill('123456789')
+            form.get_by_role("button", name="Suivant").click()
+            expect(form.get_by_role("alert")).to_contain_text("Entrez un numéro WhatsApp")
+        phone.fill('05 55 00 00 00')
+        form.get_by_role("button", name="Suivant").click()
+        if mode == "group":
+            form.get_by_role("button", name="Retour").click()
+            expect(phone).to_have_value('05 55 00 00 00')
+            form.get_by_role("button", name="Suivant").click()
+        form.locator('label:has([name=bookedExam][value=no])').click()
+        form.locator('[name=targetExamDate]').fill(future)
+        form.get_by_role("button", name="Suivant").click()
+        form.locator('[name=purpose]').select_option('higher_education')
+        form.locator('[name=universityAdmission]').select_option('yes')
+        form.locator('[name=targetCountry]').fill('Canada')
+        form.locator('[name=targetBand]').select_option('6.5')
+        form.get_by_role("button", name="Suivant").click()
+        form.locator('[name=takenIelts]').select_option('no')
+        form.locator('label:has([name=challengingModules][value=writing])').click()
+        form.locator('[name=englishLevel]').select_option('B1')
+        form.locator('[name=urgencyAndObstacles]').fill('Exemple fictif utilisé uniquement pour vérifier le formulaire.')
+        form.get_by_role("button", name="Suivant").click()
+        form.locator('[name=commitmentAccepted]').check()
+        form.get_by_role("button", name="Envoyer la candidature").click()
         if mode == "failure":
             expect(form.get_by_role('alert')).to_be_visible()
             expect(form.locator('[name=fullName]')).to_have_value('Profil synthétique')
-            form.locator('button[type=submit]').click()
-        expect(page.locator('#intake .direct-receipt')).to_be_visible()
+            form.get_by_role("button", name="Envoyer la candidature").click()
+        expect(page.get_by_role("heading",name="Candidature envoyée avec succès.")).to_be_visible()
         for data in submissions:
             assert data["scanId"] == DEMO_SCAN
-            assert data["application"]["schemaVersion"] == 5
-            assert data["application"]["format"] == ("private" if mode == "private" else "group")
+            assert data["phone"] == "+213555000000"
+            assert data["application"]["schemaVersion"] == 4
+            assert data["application"]["format"] == format_value
+            assert data["application"]["targetBand"] == "6.5"
+            assert data["application"]["timeBlockId"] == (slot['id'] if mode not in ("private", "no-times") else None)
         if mode == "failure":
             assert submissions[0]["submissionId"] == submissions[1]["submissionId"]
-        if mode == "group":
-            assert submissions[0]["application"]["timeBlockId"] == slot['id']
-        print(f"Synthetic {mode}: two required fields, QR attribution and stored-receipt behavior", flush=True)
+        print(f"Synthetic {mode}: five steps, retained answers, QR and saved receipt", flush=True)
         page.close()
 
 
@@ -234,15 +262,17 @@ def inspect_accessible_paths(browser):
     directions = page.locator("#facility .venue-map a")
     expect(directions).to_have_count(1)
     expect(directions).to_have_attribute("href", "https://www.google.com/maps?cid=2753081087660591364")
-    bubble = page.get_by_role("button", name="Contact IELTSLab")
+    bubble = page.get_by_role("button", name="Important announcements · IELTSLab Oran")
     bubble.press("Enter")
-    expect(page.get_by_role("link", name="Open Messenger")).to_have_attribute("href", "https://m.me/61591282143384")
-    bubble.press("Escape")
+    notice = page.get_by_role("link", name="Important announcements · IELTSLab Oran")
+    expect(notice).to_have_attribute("href", "/en/articles/first-ielts-preparation-cohort-oran")
+    expect(notice).to_be_focused()
+    notice.press("Escape")
     expect(bubble).to_be_focused()
-    expect(page.get_by_role("link", name="Open Messenger")).not_to_be_visible()
+    expect(notice).not_to_be_visible()
     portrait = page.locator(".instructor-portrait")
     assert portrait.evaluate("(e) => getComputedStyle(e).objectFit") == "contain"
-    print("Preserved French poster fragment, Arabic text resize, uncropped portrait, inline map control and keyboard contact launcher", flush=True)
+    print("Preserved French poster fragment, Arabic text resize, uncropped portrait, inline map control and keyboard announcement bubble", flush=True)
     page.close()
 
 

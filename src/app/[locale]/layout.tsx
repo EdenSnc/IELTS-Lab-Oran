@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
 import { Inter, Cairo } from 'next/font/google';
 import FloatingWidgetClient from '@/components/FloatingWidgetClient';
+import { getFoundingCohortStatus } from '@/lib/cohort';
 import AcquisitionUtmCapture from '@/components/AcquisitionUtmCapture';
 import { Locale, buildLocaleRootMetadata } from '@/lib/seo';
 import '../globals.css';
@@ -69,7 +70,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           <AcquisitionUtmCapture />
           {children}
-          <FloatingWidgetClient />
+          <FloatingWidgetClient isFull={getFoundingCohortStatus().isFull} />
         </NextIntlClientProvider>
         {process.env.IELTSLAB_LOCAL_PREVIEW !== '1' && <PublicTelemetry />}
       </body>

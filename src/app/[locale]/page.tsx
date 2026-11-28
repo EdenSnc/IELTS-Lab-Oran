@@ -3,15 +3,16 @@ import instructorPortrait from '../../../public/amine.jpg';
 import Script from 'next/script';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
-import HomeContactBubble from '@/components/HomeContactBubble';
 import Hero from '@/components/Hero';
 import MockTestOffer from '@/components/MockTestOffer';
 import FAQ from '@/components/FAQ';
 import Intake from '@/components/Intake';
 import FeaturedGuides from '@/components/FeaturedGuides';
+import LeadMagnet from '@/components/LeadMagnet';
 import LocalSchema from '@/components/LocalSchema';
 import Facility from '@/components/Facility';
 import SiteFooter from '@/components/SiteFooter';
+import { getFoundingCohortStatus } from '@/lib/cohort';
 import { landing, landingLocale } from '@/lib/landing-copy';
 import { buildLocaleRootMetadata } from '@/lib/seo';
 import './home.css';
@@ -33,7 +34,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const locale = landingLocale((await params).locale);
   const t = landing[locale];
   const instructor = locale === 'ar' ? 'أمين سنوسي' : 'Amine Senouci';
-  const whatsapp = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '213780343103').replace(/\D/gu, '');
   return (
     <div className="home-page classic-home">
       <LocalSchema locale={locale} />
@@ -54,10 +54,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <dt>{t.overall}</dt>
                   <dd><mark className="home-marker"><bdi>{locale === 'fr' ? '8,0' : '8.0'}</bdi></mark></dd>
                 </div>
-                <div>
-                  <dt>{t.listening}</dt>
-                  <dd><bdi>{locale === 'fr' ? '9,0' : '9.0'}</bdi></dd>
-                </div>
               </dl>
             </div>
             <div className="instructor-evidence">
@@ -65,12 +61,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
           </div>
         </section>
-        <FAQ />
+        <FAQ isFull={getFoundingCohortStatus().isFull} />
         <FeaturedGuides locale={locale} />
+        <LeadMagnet />
         <Facility />
       </main>
       <SiteFooter locale={locale} inlineMap hideReadingSample />
-      <HomeContactBubble locale={locale} whatsappUrl={`https://wa.me/${whatsapp}`} />
       <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
     </div>
   );

@@ -147,16 +147,16 @@ function directLead(data: z.output<typeof directLeadSchema>): LeadInput {
     email: data.email?.toLowerCase() ?? null,
     fullName: data.fullName ?? null,
     formName: data.formName,
-    source: data.application?.schemaVersion === 5
-      ? data.application.format === 'private' ? LeadSource.unknown : LeadSource.cohort_waitlist
-      : data.source,
+    source: data.application?.format === 'private' ? LeadSource.unknown
+      : data.application?.schemaVersion === 5 ? LeadSource.cohort_waitlist : data.source,
     utmSource: data.utmSource ?? null,
     utmMedium: data.utmMedium ?? null,
     utmCampaign: data.utmCampaign ?? null,
     utmContent: data.utmContent ?? null,
     externalEventId: data.submissionId && data.application ? `website-application:${data.submissionId}` : null,
     scanId: data.utmSource === 'ieltslab' ? data.scanId : null,
-    schedule: data.application && (data.application.schemaVersion !== 5 || (data.application.format === 'group' && data.application.timeBlockId)) ? {
+    schedule: data.application && data.application.format !== 'private'
+      && (data.application.schemaVersion !== 5 || data.application.timeBlockId) ? {
       id: data.application.schemaVersion >= 4 ? data.application.timeBlockId ?? null : null,
       legacy: data.application.schemaVersion < 4,
     } : undefined,
