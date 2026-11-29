@@ -12,9 +12,18 @@ export const metadata: Metadata = {
 
 const MODES = new Set<AuthMode>(['sign-in', 'sign-up', 'forgot-password', 'update-password']);
 const localMockStatus = {
-  en: 'This local preview shows the account form. The full test is unavailable here.',
-  fr: 'Cet aperçu local affiche le formulaire de compte. Le test complet n’est pas disponible ici.',
-  ar: 'تعرض هذه المعاينة المحلية استمارة الحساب. الاختبار الكامل غير متاح هنا.',
+  en: {
+    title: 'Mock attempts are switched off in this local preview',
+    detail: 'You can review the account form below. Starting the full mock locally requires a running account service and an approved copy of the test.',
+  },
+  fr: {
+    title: 'Le lancement du test blanc est désactivé dans cet aperçu local',
+    detail: 'Vous pouvez consulter le formulaire de compte ci-dessous. Pour lancer le test complet en local, il faut un service de comptes actif et une copie validée du test.',
+  },
+  ar: {
+    title: 'بدء الاختبار التجريبي معطّل في هذه المعاينة المحلية',
+    detail: 'تقدر تشوف استمارة الحساب أدناه. تشغيل الاختبار الكامل محليًا يتطلّب خدمة حسابات تعمل ونسخة معتمدة من الاختبار.',
+  },
 };
 
 export default async function AuthPage({
@@ -30,7 +39,9 @@ export default async function AuthPage({
   const { error, next } = await searchParams;
   const copy = authCopyForLocale(locale);
   const forMock = next === `/${locale}/mock-test`;
-  const showLocalStatus = forMock && process.env.IELTSLAB_LOCAL_PREVIEW === '1' && process.env.ATTEMPTS_ENABLED === 'false';
+  const localStatus = forMock && process.env.IELTSLAB_LOCAL_PREVIEW === '1' && process.env.ATTEMPTS_ENABLED === 'false'
+    ? localMockStatus[landingLocale(locale)]
+    : null;
 
   return (
     <main className="relative grid min-h-screen place-items-center overflow-hidden bg-[#f5f5f3] px-4 py-10 sm:px-6 sm:py-16">
@@ -38,9 +49,12 @@ export default async function AuthPage({
       <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-crimson/[0.055] blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -right-32 h-96 w-96 rounded-full bg-black/[0.035] blur-3xl" />
       <div className="relative z-10 mx-auto w-full max-w-[31rem]">
-        {showLocalStatus && <p role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-charcoal">
-          {localMockStatus[landingLocale(locale)]}
-        </p>}
+        {localStatus && (
+          <div role="status" className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-charcoal">
+            <p className="font-semibold">{localStatus.title}</p>
+            <p className="mt-1">{localStatus.detail}</p>
+          </div>
+        )}
         <AuthForm
           locale={locale}
           mode={mode as AuthMode}

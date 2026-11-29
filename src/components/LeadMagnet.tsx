@@ -1,8 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
 
-const OFFICIAL_PRACTICE = 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests';
-
 export default async function LeadMagnet() {
   const t = await getTranslations('PrepResources');
   return (
@@ -14,9 +12,9 @@ export default async function LeadMagnet() {
           <p>{t('description')}</p>
         </div>
         <div className="prep-resources-actions">
-          <a className="hero-mock-action" href={OFFICIAL_PRACTICE} target="_blank" rel="noopener noreferrer">
+          <Link className="hero-mock-action" href="/mock-test/start" rel="nofollow" prefetch={false}>
             {t('cta')}<span aria-hidden="true" className="home-arrow">↗</span>
-          </a>
+          </Link>
           <Link className="home-link" href="/articles/how-to-register-algeria">{t('second')}</Link>
         </div>
       </div>

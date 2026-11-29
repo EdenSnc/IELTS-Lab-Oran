@@ -204,9 +204,9 @@
   },
   "PrepResources": {
     "title": "Pas encore prêt à vous inscrire ?",
-    "subtitle": "Essayez un exercice gratuit sur ordinateur et préparez votre programme de révision.",
-    "description": "Commencez par une épreuve chronométrée. Repérez où vous perdez des points et travaillez cette compétence avant le prochain essai.",
-    "cta": "Essayer un exercice officiel",
+    "subtitle": "Essayez le test blanc Academic gratuit d’IELTSLab sur ordinateur.",
+    "description": "Entraînez-vous en Listening, Reading et Writing en temps limité avec un compte IELTSLab gratuit.",
+    "cta": "Ouvrir le test blanc gratuit",
     "second": "Consulter le guide d’inscription en Algérie"
   }
 }

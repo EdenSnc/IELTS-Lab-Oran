@@ -39,6 +39,7 @@ def inspect_home(browser):
             assert page.locator("#hero .hero-ielts").evaluate("(e)=>getComputedStyle(e).color") == "rgb(196, 22, 44)"
             assert page.locator("#hero mark").count() == 1
             assert page.locator("#mock-test a").get_attribute("href") == f"/{locale}/mock-test/start"
+            assert page.locator("#lead-magnet .hero-mock-action").get_attribute("href") == f"/{locale}/mock-test/start"
             assert page.locator("#hero input[type=radio]").count() == 0
             assert page.locator("#facility .venue-place bdi").inner_text() == "CCE School"
             if width == 390:
