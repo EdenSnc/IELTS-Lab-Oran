@@ -3,6 +3,7 @@ import instructorPortrait from '../../../../public/amine.jpg';
 import Navbar from '@/components/Navbar';
 import SiteFooter from '@/components/SiteFooter';
 import { Link } from '@/i18n/routing';
+import { VENUE_MAP_URL, VENUE_NAME } from '@/lib/location';
 import {
   Locale,
   SITE_NAME,
@@ -257,13 +258,43 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
           height: 512,
         },
         founder: { '@id': instructorId },
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Oran',
-          addressRegion: 'Oran',
-
-          addressCountry: 'DZ',
+        location: {
+          '@type': 'Place',
+          '@id': `${SITE_URL}/#class-venue`,
+          name: VENUE_NAME,
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: 'Millennium, Bir El Djir',
+            addressLocality: 'Oran',
+            addressRegion: 'Oran',
+            addressCountry: 'DZ',
+          },
+          geo: {
+            '@type': 'GeoCoordinates',
+            latitude: 35.7273842,
+            longitude: -0.56386,
+          },
+          hasMap: VENUE_MAP_URL,
         },
+        areaServed: [
+          { '@type': 'City', name: 'Oran' },
+          { '@type': 'Country', name: 'Algeria' },
+        ],
+        knowsAbout: [
+          'IELTS',
+          'IELTS Academic',
+          'IELTS General Training',
+          'Computer-delivered IELTS',
+          'IELTS Writing',
+          'IELTS Speaking',
+          'IELTS Reading',
+          'IELTS Listening',
+        ],
+        sameAs: [
+          'https://www.facebook.com/profile.php?id=61591282143384',
+          'https://www.instagram.com/ieltslab.oran/',
+          'https://www.linkedin.com/company/ielts-lab-oran',
+        ],
         email: 'ieltslab.oran@gmail.com',
         telephone: '+213780343103',
       },

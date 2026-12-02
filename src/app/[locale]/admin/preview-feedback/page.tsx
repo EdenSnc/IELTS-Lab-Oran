@@ -1,5 +1,13 @@
 import prisma from '@/lib/prisma';
 import { requireStaffPageAal2 } from '@/lib/auth/staff-page';
+import { CANONICAL_ORIGIN } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
+export const metadata = {
+  metadataBase: new URL(CANONICAL_ORIGIN),
+  title: 'Mock preview feedback | IELTS Lab Oran',
+  robots: { index: false, follow: false },
+};
 
 export default async function PreviewFeedbackInbox({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

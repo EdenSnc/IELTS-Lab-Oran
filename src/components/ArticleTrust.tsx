@@ -117,7 +117,12 @@ export default function ArticleTrust({
     datePublished: toAlgeriaIsoDate(publishedAt),
     dateModified: toAlgeriaIsoDate(reviewedAt),
     inLanguage: safeLocale,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
     mainEntityOfPage: articleUrl,
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['article h1', 'article p'],
+    },
     author: {
       '@type': 'Person',
       '@id': instructorId,

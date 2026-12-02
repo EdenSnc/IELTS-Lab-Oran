@@ -1,12 +1,16 @@
 # IELTS Lab Oran
 
-> Independent IELTS preparation in Oran, Algeria. In-person small-group and one-to-one lessons for the computer-delivered test.
+> Independent IELTS preparation centre in Millennium, Oran, Algeria (https://www.ieltslab.org). In-person small-group cohorts (max 8 seats, 5,000 DA first cohort), one-to-one coaching, a free online computer-delivered IELTS Academic mock test, and verified trilingual (EN/FR/AR) IELTS Algeria guides.
 
-- [IELTS preparation in Oran (EN)](https://www.ieltslab.org/en), [Préparation IELTS à Oran (FR)](https://www.ieltslab.org/fr), [تحضير IELTS في وهران (AR)](https://www.ieltslab.org/ar)
-- [First cohort and application](https://www.ieltslab.org/en/articles/first-ielts-preparation-cohort-oran) — first-cohort fee 5,000 DA at CCE School, Millennium, Oran. Check the page for current availability. Applying is free.
-- [Free IELTS Academic mock details](https://www.ieltslab.org/en/mock-test) — timed Listening, Reading and Writing. A free IELTSLab account is required. Check the page for availability and feedback status.
-- [IELTS registration and bank payment in Algeria (FR)](https://www.ieltslab.org/fr/articles/how-to-register-algeria) — official exam fee, local bank transfer, receipt and deadlines.
-- [Class directions](https://www.ieltslab.org/en#facility) — CCE School, Millennium, Oran.
-- [About the instructor](https://www.ieltslab.org/en/about), [IELTS Algeria guides](https://www.ieltslab.org/en/articles), [Full reference](https://www.ieltslab.org/llms-full.txt)
+## Core Pages
+- [Homepage (EN)](https://www.ieltslab.org/en) | [Accueil (FR)](https://www.ieltslab.org/fr) | [الرئيسية (AR)](https://www.ieltslab.org/ar)
+- [Free IELTS Academic Mock Test](https://www.ieltslab.org/en/mock-test) — free timed Listening, Reading, and Writing on computer (requires a free IELTSLab account).
+- [First IELTS Preparation Cohort in Oran](https://www.ieltslab.org/en/articles/first-ielts-preparation-cohort-oran) — 5,000 DA introductory fee at CCE School, Millennium, Oran (~1 month, 8 seats max, free to apply).
+- [About IELTS Lab Oran & Amine Senouci](https://www.ieltslab.org/en/about) — Founder & Lead Instructor (Official IELTS Overall Band 8.0, Listening 9.0, TEFL certified).
+- [All 11 Verified IELTS Algeria Guides](https://www.ieltslab.org/en/articles) — Registration, 40,000 DA fee, computer delivery, One Skill Retake, Canada Express Entry CLB, UK/France/Italy visas.
 
-IELTS Lab Oran is unaffiliated with IELTS, the British Council, IDP, Cambridge University Press & Assessment and similarly named sites on other domains.
+## Key Reference & Disambiguation
+- [Full Machine-Readable Reference (`llms-full.txt`)](https://www.ieltslab.org/llms-full.txt)
+- [XML Sitemap](https://www.ieltslab.org/sitemap.xml)
+- Preparation classroom venue: **CCE School, Millennium, Bir El Djir, Oran** (distinct from the official British Council Oran exam centre at Imtiyaz El Djazair, Hai Ibn Sina).
+- IELTS Lab Oran operates exclusively at https://www.ieltslab.org and is completely unaffiliated with IELTS, the British Council, IDP, Cambridge University Press & Assessment, or similarly named websites on other domain extensions.

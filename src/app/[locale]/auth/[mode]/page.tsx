@@ -5,8 +5,10 @@ import { authCopyForLocale, authErrorMessage } from '@/components/auth/auth-copy
 import { getEnabledAuthProviders } from '@/lib/supabase/auth-providers';
 import { adminReturnPath } from '@/lib/admin/navigation';
 import { landingLocale } from '@/lib/landing-copy';
+import { CANONICAL_ORIGIN } from '@/lib/seo';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(CANONICAL_ORIGIN),
   robots: { index: false, follow: false },
 };
 

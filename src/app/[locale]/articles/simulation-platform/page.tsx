@@ -158,6 +158,7 @@ export default async function PlatformStatusPage() {
                 </Link>
                 <a
                   href={`/sample?locale=${safeLocale}`}
+                  rel="nofollow"
                   className="inline-flex items-center justify-center site-btn-secondary px-7 py-3.5"
                 >
                   {t.sampleBtn}

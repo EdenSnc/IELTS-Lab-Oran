@@ -198,6 +198,7 @@ export default async function ArticlePage() {
             </p>
             <a
               href={`/sample?locale=${locale}`}
+              rel="nofollow"
               className="mt-4 inline-flex items-center gap-2 site-btn-primary"
             >
               {locale === 'fr'

@@ -8,9 +8,10 @@ import { storedApplicationSchema } from '@/lib/leads/application';
 import ApplicationsInbox, { type InboxItem } from '@/components/admin/ApplicationsInbox';
 import { founderDetailsSchema } from '@/lib/admin/application-record';
 import prisma from '@/lib/prisma';
+import { CANONICAL_ORIGIN } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Applications | IELTS Lab Oran', robots: { index: false, follow: false } };
+export const metadata = { metadataBase: new URL(CANONICAL_ORIGIN), title: 'Applications | IELTS Lab Oran', robots: { index: false, follow: false } };
 
 const pageSize = 25;
 const purposeLabels = { higher_education: 'Higher education', immigration: 'Immigration', career: 'Work', other: 'Other' };

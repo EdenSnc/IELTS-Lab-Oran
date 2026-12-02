@@ -6,8 +6,10 @@ import TestBrand from '@/components/brand/TestBrand';
 import { assertAccountReady } from '@/lib/auth/account-readiness';
 import { syncApplicationUser } from '@/lib/auth/request-user';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { CANONICAL_ORIGIN } from '@/lib/seo';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(CANONICAL_ORIGIN),
   robots: { index: false, follow: false },
 };
 

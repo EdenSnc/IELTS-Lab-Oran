@@ -4,9 +4,10 @@ import FounderQuickStart from '@/components/admin/FounderQuickStart';
 import WorkspaceIcon from '@/components/admin/WorkspaceIcon';
 import { requireStaffPageAal2 } from '@/lib/auth/staff-page';
 import prisma from '@/lib/prisma';
+import { CANONICAL_ORIGIN } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Administration | IELTS Lab Oran', robots: { index: false, follow: false } };
+export const metadata = { metadataBase: new URL(CANONICAL_ORIGIN), title: 'Administration | IELTS Lab Oran', robots: { index: false, follow: false } };
 
 export default async function AdminOverview({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

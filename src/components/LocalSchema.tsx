@@ -8,8 +8,11 @@ export default function LocalSchema({ locale = 'en' }: { locale?: Locale }) {
   const organization = { '@id': `${SITE_URL}/#organization` };
   const instructor = { '@id': `${SITE_URL}/#instructor` };
   const venue = { '@id': `${SITE_URL}/#class-venue` };
+  const website = { '@id': `${SITE_URL}/#website` };
   const { isFull } = getFoundingCohortStatus();
-  const intakeUrl = `${localizedUrl(locale)}#intake`;
+  const pageUrl = localizedUrl(locale);
+  const intakeUrl = `${pageUrl}#intake`;
+  const mockUrl = localizedUrl(locale, 'mock-test');
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -23,24 +26,88 @@ export default function LocalSchema({ locale = 'en' }: { locale?: Locale }) {
         description: t.lead,
         founder: instructor,
         location: venue,
-        areaServed: { '@type': 'City', name: 'Oran' },
+        areaServed: [
+          { '@type': 'City', name: 'Oran' },
+          { '@type': 'Country', name: 'Algeria' },
+        ],
+        knowsAbout: [
+          'IELTS',
+          'IELTS Academic',
+          'IELTS General Training',
+          'Computer-delivered IELTS',
+          'IELTS Writing',
+          'IELTS Speaking',
+          'IELTS Reading',
+          'IELTS Listening',
+        ],
         email: 'ieltslab.oran@gmail.com',
         telephone: '+213780343103',
-        sameAs: ['https://www.facebook.com/profile.php?id=61591282143384', 'https://www.instagram.com/ieltslab.oran/', 'https://www.linkedin.com/company/ielts-lab-oran'],
+        sameAs: [
+          'https://www.facebook.com/profile.php?id=61591282143384',
+          'https://www.instagram.com/ieltslab.oran/',
+          'https://www.linkedin.com/company/ielts-lab-oran',
+        ],
       },
       {
         '@type': 'Place',
         ...venue,
         name: VENUE_NAME,
         description: t.place,
-        address: { '@type': 'PostalAddress', addressLocality: 'Oran', addressRegion: 'Oran', addressCountry: 'DZ' },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Millennium, Bir El Djir',
+          addressLocality: 'Oran',
+          addressRegion: 'Oran',
+          addressCountry: 'DZ',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 35.7273842,
+          longitude: -0.56386,
+        },
         hasMap: VENUE_MAP_URL,
       },
-      { '@type': 'Person', ...instructor, name: 'Amine Senouci', jobTitle: t.role, image: `${SITE_URL}/amine.jpg` },
-      { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: SITE_URL, name: SITE_NAME, inLanguage: ['en', 'fr', 'ar'], publisher: organization },
+      {
+        '@type': 'Person',
+        ...instructor,
+        name: 'Amine Senouci',
+        alternateName: 'Mr. Senouci',
+        url: localizedUrl(locale, 'about#instructor'),
+        jobTitle: t.role,
+        image: `${SITE_URL}/amine.jpg`,
+        worksFor: organization,
+        knowsAbout: ['IELTS Preparation', 'English Language Teaching (TEFL)', 'Computer-delivered IELTS'],
+        sameAs: [
+          'https://www.linkedin.com/company/ielts-lab-oran',
+          'https://www.instagram.com/ieltslab.oran/',
+        ],
+      },
+      {
+        '@type': 'WebSite',
+        ...website,
+        url: SITE_URL,
+        name: SITE_NAME,
+        inLanguage: ['en', 'fr', 'ar'],
+        publisher: organization,
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: t.title,
+        description: t.lead,
+        inLanguage: locale,
+        isPartOf: website,
+        about: organization,
+        primaryImageOfPage: defaultOgImageUrl(),
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['#hero h1', '#hero .home-lead', '#faq h2', '#faq button'],
+        },
+      },
       {
         '@type': 'Course',
-        '@id': `${localizedUrl(locale)}#ielts-preparation-course`,
+        '@id': `${pageUrl}#ielts-preparation-course`,
         name: t.course,
         description: t.lead,
         inLanguage: locale,
@@ -49,9 +116,38 @@ export default function LocalSchema({ locale = 'en' }: { locale?: Locale }) {
         hasCourseInstance: {
           '@type': 'CourseInstance',
           courseMode: 'onsite',
+          courseWorkload: 'P1M',
           location: venue,
           instructor,
-          ...(isFull ? {} : { offers: { '@type': 'Offer', price: COURSE_PRICE_DZD, priceCurrency: 'DZD', url: intakeUrl } }),
+          ...(isFull
+            ? {}
+            : {
+                offers: {
+                  '@type': 'Offer',
+                  price: COURSE_PRICE_DZD,
+                  priceCurrency: 'DZD',
+                  availability: 'https://schema.org/LimitedAvailability',
+                  url: intakeUrl,
+                },
+              }),
+        },
+      },
+      {
+        '@type': 'LearningResource',
+        '@id': `${mockUrl}#academic-mock`,
+        name: t.mockTitle,
+        description: t.mockLead,
+        url: mockUrl,
+        inLanguage: locale,
+        isAccessibleForFree: true,
+        educationalUse: 'Practice',
+        provider: organization,
+        offers: {
+          '@type': 'Offer',
+          price: 0,
+          priceCurrency: 'DZD',
+          availability: 'https://schema.org/InStock',
+          url: mockUrl,
         },
       },
     ],

@@ -5,7 +5,7 @@ import SiteFooter from '@/components/SiteFooter';
 import StartAcademicPreview from '@/components/StartAcademicPreview';
 import { landing, landingLocale } from '@/lib/landing-copy';
 import { getAcademicPreviewBlueprint } from '@/lib/attempts/academic-preview';
-import { buildWebsitePageMetadata, localizedUrl, STANDALONE_PAGE_SEO_DESCRIPTIONS, STANDALONE_PAGE_SEO_TITLES } from '@/lib/seo';
+import { buildWebsitePageMetadata, defaultOgImageUrl, localizedUrl, SITE_NAME, SITE_URL, STANDALONE_PAGE_SEO_DESCRIPTIONS, STANDALONE_PAGE_SEO_TITLES } from '@/lib/seo';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import '../home.css';
 
@@ -27,19 +27,56 @@ export default async function MockPreview({ params }: Props) {
   const { data: { user } } = await (await createSupabaseServerClient()).auth.getUser();
   const canStart = user && process.env.ATTEMPTS_ENABLED !== 'false'
     && await getAcademicPreviewBlueprint().catch(() => null);
-  const breadcrumbs = {
+  const mockUrl = localizedUrl(locale, 'mock-test');
+  const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'IELTS Lab Oran', item: localizedUrl(locale) },
-      { '@type': 'ListItem', position: 2, name: t.mockTitle, item: localizedUrl(locale, 'mock-test') },
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${mockUrl}#webpage`,
+        url: mockUrl,
+        name: t.mockTitle,
+        description: t.mockLead,
+        inLanguage: locale,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        primaryImageOfPage: defaultOgImageUrl(),
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['main h1', 'main .home-lead'],
+        },
+      },
+      {
+        '@type': 'LearningResource',
+        '@id': `${mockUrl}#academic-mock`,
+        name: t.mockTitle,
+        description: t.mockLead,
+        url: mockUrl,
+        inLanguage: locale,
+        isAccessibleForFree: true,
+        educationalUse: 'Practice',
+        provider: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
+        offers: {
+          '@type': 'Offer',
+          price: 0,
+          priceCurrency: 'DZD',
+          availability: 'https://schema.org/InStock',
+          url: mockUrl,
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE_NAME, item: localizedUrl(locale) },
+          { '@type': 'ListItem', position: 2, name: t.mockTitle, item: mockUrl },
+        ],
+      },
     ],
   };
 
   return (
     <div className="home-page">
       <Navbar />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, '\\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       <main id="main-content" className="home-mock-page">
         <h1>{t.mockTitle}</h1>
         <p className="home-lead">{t.mockLead}</p>

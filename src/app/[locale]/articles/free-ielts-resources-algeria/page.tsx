@@ -216,6 +216,7 @@ export default async function ArticlePage() {
                 </div>
                 <a
                   href={`/sample?locale=${locale}`}
+                  rel="nofollow"
                   className="inline-flex shrink-0 items-center justify-center site-btn-primary"
                 >
                   {rc.sampleBtn}

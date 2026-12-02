@@ -175,7 +175,7 @@ export default async function SiteFooter({ locale: localeProp, inlineMap = false
                 </Link>
               </li>
               {!hideReadingSample && <li>
-                <a href={`/sample?locale=${safeLocale}`} className="transition-colors hover:text-crimson">
+                <a href={`/sample?locale=${safeLocale}`} rel="nofollow" className="transition-colors hover:text-crimson">
                   {copy.freeSample}
                 </a>
               </li>}

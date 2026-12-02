@@ -20,7 +20,7 @@ export async function generateMetadata({
     title: articleSeoTitle(locale, 'ielts-vs-toefl-canada'),
     description,
     publishedTime: '2026-07-29',
-    modifiedTime: '2026-11-18',
+    modifiedTime: '2026-12-02',
   });
 }
 
@@ -510,7 +510,7 @@ export default async function ArticlePage() {
             title={c.title}
             description={description}
             publishedAt="2026-07-29"
-            reviewedAt="2026-11-18"
+            reviewedAt="2026-12-02"
             sources={[
               {
                 label: locale === 'fr'
@@ -546,19 +546,27 @@ export default async function ArticlePage() {
               },
               {
                 label: locale === 'fr'
-                  ? 'Institut français d’Algérie : informations et inscription au TCF Canada'
+                  ? 'France Éducation international : présentation officielle du TCF Canada'
                   : locale === 'ar'
-                    ? 'المعهد الفرنسي بالجزائر: التسجيل ومواعيد اختبار TCF Canada'
-                    : 'Institut français d’Algérie: TCF Canada registration',
-                href: 'https://www.if-algerie.com/tests-et-examens/tcf-canada',
+                    ? 'France Éducation international: الدليل الرسمي لاختبار TCF Canada'
+                    : 'France Éducation international: official TCF Canada overview',
+                href: 'https://www.france-education-international.fr/test/tcf-canada',
               },
               {
                 label: locale === 'fr'
-                  ? 'CELPIP : centres d’examen disponibles dans le monde'
+                  ? 'France Éducation international : annuaire des centres agréés TCF (Algérie)'
                   : locale === 'ar'
-                    ? 'CELPIP: مراكز الاختبار المعتمدة حالياً'
-                    : 'CELPIP: current test locations',
-                href: 'https://www.celpip.ca/take-celpip/where-do-we-test/',
+                    ? 'France Éducation international: دليل مراكز TCF المعتمدة (الجزائر)'
+                    : 'France Éducation international: approved TCF test centres directory',
+                href: 'https://www.france-education-international.fr/centres-d-examen/liste',
+              },
+              {
+                label: locale === 'fr'
+                  ? 'CELPIP : portail officiel et recherche de centres d’examen'
+                  : locale === 'ar'
+                    ? 'CELPIP: البوابة الرسمية والبحث عن مراكز الاختبار'
+                    : 'CELPIP: official portal and test centre finder',
+                href: 'https://www.celpip.ca/',
               },
               {
                 label: locale === 'fr'

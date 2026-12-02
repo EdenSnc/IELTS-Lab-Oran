@@ -9,16 +9,19 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        // Search discovery & AI answer engines (ChatGPT Search, Perplexity, Claude, Apple, Meta, Amazon)
+        // Search discovery & AI answer engines (ChatGPT Search, Perplexity, Claude, Apple, Meta, Amazon, DuckDuckGo, Mistral)
         userAgent: [
           'OAI-SearchBot',
           'ChatGPT-User',
           'PerplexityBot',
+          'Perplexity-User',
           'Claude-SearchBot',
           'Claude-User',
           'Applebot-Extended',
           'Meta-ExternalAgent',
           'Amazonbot',
+          'DuckAssistBot',
+          'MistralAI-User',
         ],
         allow: '/',
         disallow: PUBLIC_DISALLOW,

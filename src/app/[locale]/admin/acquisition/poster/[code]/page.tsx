@@ -7,9 +7,11 @@ import { publicAcquisitionLink } from '@/lib/acquisition/public-link';
 import { requireStaffPageAal2 } from '@/lib/auth/staff-page';
 import { QUIET_MODULES } from '@/lib/acquisition/poster-artwork';
 import prisma from '@/lib/prisma';
+import { CANONICAL_ORIGIN } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 export const metadata = {
+  metadataBase: new URL(CANONICAL_ORIGIN),
   title: 'Poster editor | IELTS Lab Oran',
   alternates: { canonical: null, languages: {} },
   openGraph: null,
