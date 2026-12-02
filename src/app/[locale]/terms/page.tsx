@@ -213,26 +213,26 @@ export default async function TermsPage({ params }: { params: Promise<{ locale: 
         className={`mx-auto max-w-3xl px-6 pb-24 pt-32 ${isRtl ? 'font-cairo' : ''}`}
         dir={isRtl ? 'rtl' : 'ltr'}
       >
-        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-600">
-          <Link href="/" className="hover:text-[#b81428] underline-offset-4 hover:underline">
+        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-muted">
+          <Link href="/" className="hover:text-crimson underline-offset-4 hover:underline">
             {SITE_NAME}
           </Link>
           <span aria-hidden="true">/</span>
           <span className="text-charcoal">{c.breadcrumb}</span>
         </nav>
 
-        <article className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#b81428]">{c.updated}</p>
-          <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-charcoal leading-tight">
+        <article className="rounded-2xl border border-rule bg-paper p-7 sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">{c.updated}</p>
+          <h1 className="site-display mt-2 text-3xl sm:text-4xl text-charcoal">
             {c.h1}
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-gray-700">{c.intro}</p>
+          <p className="mt-5 text-base leading-relaxed text-muted">{c.intro}</p>
 
-          <div className="mt-8 space-y-8">
+          <div className="mt-8 space-y-8 border-t border-rule pt-8">
             {c.sections.map((section) => (
               <section key={section.title}>
-                <h2 className="text-xl font-extrabold text-charcoal">{section.title}</h2>
-                <div className="mt-3 space-y-3 text-sm sm:text-base leading-relaxed text-gray-700">
+                <h2 className="text-xl font-extrabold tracking-tight text-charcoal">{section.title}</h2>
+                <div className="mt-3 space-y-3 text-sm sm:text-base leading-relaxed text-muted">
                   {section.paragraphs.map((p) => (
                     <p key={p}>{p}</p>
                   ))}

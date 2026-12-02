@@ -118,52 +118,52 @@ export default async function PlatformStatusPage() {
             {t.badge}
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight text-charcoal">{t.title}</h1>
+          <h1 className="site-display text-4xl md:text-5xl mb-4 text-charcoal">{t.title}</h1>
 
-          <div className="flex items-center gap-2 text-gray-600 mb-10 font-medium text-sm">
+          <div className="flex items-center gap-2 text-muted mb-10 font-medium text-sm">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             {t.date}
           </div>
 
-          <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
-            <p className="lead text-xl text-gray-700 mb-8 font-medium">{t.description}</p>
+          <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
+            <p className="lead text-xl text-muted mb-8 font-medium">{t.description}</p>
 
             <h2 className="text-2xl font-extrabold mt-12 mb-6 text-charcoal tracking-tight">{t.whatToDo}</h2>
 
             <div className="grid gap-4 my-8 not-prose">
               {t.bullets.map(([title, text], i) => (
-                <div key={title} className="bg-white border border-gray-200 p-5 rounded-xl shadow-sm">
+                <div key={title} className="bg-white border border-rule p-5 rounded-xl shadow-sm">
                   <div className="flex items-center gap-3 mb-2">
                     <div className="w-8 h-8 rounded-full bg-emerald-50 flex items-center justify-center text-emerald-800 font-bold text-sm shrink-0">
                       {i + 1}
                     </div>
                     <h3 className="font-bold text-charcoal text-lg">{title}</h3>
                   </div>
-                  <p className="text-gray-600 text-sm ms-11">{text}</p>
+                  <p className="text-muted text-sm ms-11">{text}</p>
                 </div>
               ))}
             </div>
 
-            <div className="not-prose mt-12 bg-white border border-gray-200 rounded-3xl p-8 text-center shadow-sm">
+            <div className="not-prose mt-12 bg-white border border-rule rounded-2xl p-8 text-center shadow-sm">
               <h2 className="text-2xl font-bold text-charcoal mb-3">{t.ctaTitle}</h2>
-              <p className="text-gray-600 text-sm mb-6">{t.ctaDesc}</p>
+              <p className="text-muted text-sm mb-6">{t.ctaDesc}</p>
               <div className="flex flex-col sm:flex-row justify-center gap-3">
                 <Link
                   href="/mock-test"
-                  className="inline-flex items-center justify-center bg-[#c4162c] text-white px-7 py-3.5 rounded-full font-bold text-sm hover:bg-red-800 transition-all shadow-glow"
+                  className="inline-flex items-center justify-center site-btn-primary px-7 py-3.5"
                 >
                   {t.mockBtn}
                 </Link>
                 <a
                   href={`/sample?locale=${safeLocale}`}
-                  className="inline-flex items-center justify-center border border-gray-300 bg-white text-charcoal px-7 py-3.5 rounded-full font-bold text-sm hover:border-charcoal transition-all"
+                  className="inline-flex items-center justify-center site-btn-secondary px-7 py-3.5"
                 >
                   {t.sampleBtn}
                 </a>
               </div>
-              <Link href="/#intake" className="mt-5 inline-block text-xs font-bold text-[#b81428] underline underline-offset-4">
+              <Link href="/#intake" className="mt-5 inline-block text-xs font-bold text-crimson underline underline-offset-4">
                 {t.cohortLink}
               </Link>
             </div>

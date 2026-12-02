@@ -135,20 +135,20 @@ export default function FeaturedGuides({ locale }: { locale: Locale }) {
             <Link
               key={guide.slug}
               href={`/articles/${guide.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-black/10 bg-[#faf9f6] p-6 hover:border-crimson/40 hover:bg-white hover:shadow-md transition-all"
+              className="group flex flex-col justify-between rounded-2xl border border-rule bg-paper p-6 hover:border-crimson/40 hover:bg-white hover:shadow-md transition-all"
             >
               <div>
-                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-[#b81428] mb-2">
+                <span className="inline-block text-[11px] font-bold uppercase tracking-wider text-crimson mb-2">
                   {guide.tag[safeLocale]}
                 </span>
-                <h3 className="text-lg font-bold text-charcoal group-hover:text-[#b81428] transition-colors leading-snug mb-2">
+                <h3 className="text-lg font-bold text-charcoal group-hover:text-crimson transition-colors leading-snug mb-2">
                   {guide.title[safeLocale]}
                 </h3>
-                <p className="text-sm text-gray-600 leading-relaxed mb-4">
+                <p className="text-sm text-muted leading-relaxed mb-4">
                   {guide.summary[safeLocale]}
                 </p>
               </div>
-              <span className="text-xs font-bold text-charcoal group-hover:text-[#b81428]">
+              <span className="text-xs font-bold text-charcoal group-hover:text-crimson">
                 {copy.readMore}
               </span>
             </Link>

@@ -38,7 +38,7 @@ export default function AcademicGeneralQuiz({ locale }: { locale: Locale }) {
   const t = copy[locale];
 
   return (
-    <section className="not-prose my-12 rounded-[2rem] border border-gray-200 bg-white p-6 md:p-8 shadow-sm">
+    <section className="not-prose my-12 rounded-2xl border border-rule bg-paper p-6 md:p-8">
       <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-crimson">
         {locale === 'fr'
           ? 'Vérification interactive'
@@ -46,8 +46,8 @@ export default function AcademicGeneralQuiz({ locale }: { locale: Locale }) {
             ? 'فحص تفاعلي'
             : 'Interactive check'}
       </p>
-      <h2 className="mt-2 text-2xl font-extrabold text-charcoal">{t.title}</h2>
-      <p className="mt-2 text-sm text-gray-600">{t.prompt}</p>
+      <h2 className="site-display mt-2 text-2xl text-charcoal">{t.title}</h2>
+      <p className="mt-2 text-sm text-muted">{t.prompt}</p>
       <div className="mt-5 grid gap-3 md:grid-cols-2">
         {(['study', 'migration'] as const).map((option) => (
           <button
@@ -55,10 +55,10 @@ export default function AcademicGeneralQuiz({ locale }: { locale: Locale }) {
             type="button"
             aria-pressed={choice === option}
             onClick={() => setChoice(option)}
-            className={`rounded-2xl border p-4 text-start text-sm font-bold transition ${
+            className={`rounded-xl border p-4 text-start text-sm font-bold transition ${
               choice === option
                 ? 'border-crimson bg-crimson text-white'
-                : 'border-gray-200 bg-gray-50 text-charcoal hover:border-crimson/40'
+                : 'border-rule bg-white text-charcoal hover:border-crimson/50'
             }`}
           >
             {t[option]}
@@ -66,11 +66,11 @@ export default function AcademicGeneralQuiz({ locale }: { locale: Locale }) {
         ))}
       </div>
       {choice && (
-        <div aria-live="polite" className="mt-5 rounded-2xl bg-charcoal p-5 text-white">
-          <p className="font-extrabold">
+        <div aria-live="polite" className="site-dark-card mt-5 rounded-2xl p-5">
+          <p className="font-extrabold text-white">
             {choice === 'study' ? t.studyResult : t.migrationResult}
           </p>
-          <p className="mt-2 text-xs leading-relaxed text-gray-300">{t.caveat}</p>
+          <p className="mt-2 text-xs leading-relaxed text-[#dfdedf]">{t.caveat}</p>
         </div>
       )}
     </section>

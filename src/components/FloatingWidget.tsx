@@ -201,7 +201,7 @@ export default function FloatingWidget({ isFull }: { isFull: boolean }) {
               position: 'absolute',
               inset: 0,
               borderRadius: '50%',
-              backgroundColor: '#dc2626',
+              backgroundColor: '#c4162c',
               opacity: 0.7,
             }}
           />
@@ -211,8 +211,8 @@ export default function FloatingWidget({ isFull }: { isFull: boolean }) {
               width: '100%',
               height: '100%',
               borderRadius: '50%',
-              backgroundColor: '#dc2626',
-              border: '2px solid #111',
+              backgroundColor: '#c4162c',
+              border: '2px solid #222123',
             }}
           />
         </span>
@@ -228,11 +228,11 @@ export default function FloatingWidget({ isFull }: { isFull: boolean }) {
             width: expanded ? pillW : SZ,
             height: expanded ? PILL_H : SZ,
             borderRadius: expanded ? 32 : SZ / 2,
-            backgroundColor: 'rgba(18, 18, 18, 0.96)',
+            backgroundColor: 'rgba(34, 33, 35, 0.96)',
             backdropFilter: 'blur(20px)',
             WebkitBackdropFilter: 'blur(20px)',
             border: '1px solid rgba(255,255,255,0.14)',
-            boxShadow: '0 20px 60px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.3)',
+            boxShadow: '0 20px 60px rgba(34,32,30,0.34), 0 4px 16px rgba(34,32,30,0.22)',
             overflow: 'hidden',
             transition:
               isDragging || !isSnapAnim

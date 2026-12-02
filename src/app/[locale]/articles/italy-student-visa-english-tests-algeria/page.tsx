@@ -196,24 +196,24 @@ export default async function ArticlePage() {
         <article>
           <ArticleBreadcrumb locale={locale} title={c.title} />
           <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-5 leading-tight">{c.title}</h1>
-          <p className="text-xl leading-relaxed text-gray-600 mb-8">{c.lead}</p>
+          <p className="text-xl leading-relaxed text-muted mb-8">{c.lead}</p>
 
           <div className="bg-white border-s-4 border-crimson p-6 rounded-e-2xl shadow-sm mb-10">
             <h2 className="text-charcoal font-bold text-lg mb-2">{italyAeo.summaryTitle}</h2>
-            <p className="text-gray-700 text-sm sm:text-base leading-relaxed m-0">{italyAeo.summaryText}</p>
+            <p className="text-muted text-sm sm:text-base leading-relaxed m-0">{italyAeo.summaryText}</p>
           </div>
 
-          <section className="rounded-3xl border border-red-200 bg-red-50 p-6 md:p-8 mb-12">
+          <section className="rounded-2xl border border-red-200 bg-red-50 p-6 md:p-8 mb-12">
             <h2 className="text-xl font-extrabold text-charcoal mb-3">{c.alertTitle}</h2>
-            <p className="leading-relaxed text-gray-700">{c.alert}</p>
+            <p className="leading-relaxed text-muted">{c.alert}</p>
           </section>
 
-          <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
+          <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
             <h2 className="text-3xl font-extrabold mt-14 mb-5 text-charcoal tracking-tight">{c.distinctionTitle}</h2>
             <p>{c.distinction}</p>
 
             <h2 className="text-3xl font-extrabold mt-14 mb-6 text-charcoal tracking-tight">{c.tableTitle}</h2>
-            <div className="not-prose overflow-x-auto rounded-2xl border border-gray-200 shadow-sm mb-8">
+            <div className="not-prose overflow-x-auto rounded-2xl border border-rule shadow-sm mb-8">
               <table className="w-full border-collapse text-start text-sm">
                 <thead>
                   <tr className="bg-charcoal text-white">
@@ -224,12 +224,12 @@ export default async function ArticlePage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-100">
+                <tbody className="bg-white divide-y divide-rule/70">
                   {c.rows.map(([testName, status, advice]) => (
                     <tr key={testName}>
-                      <td className="p-4 font-extrabold text-charcoal bg-gray-50">{testName}</td>
-                      <td className="p-4 text-gray-700">{status}</td>
-                      <td className="p-4 text-gray-600 font-medium">{advice}</td>
+                      <td className="p-4 font-extrabold text-charcoal bg-paper">{testName}</td>
+                      <td className="p-4 text-muted">{status}</td>
+                      <td className="p-4 text-muted font-medium">{advice}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -247,17 +247,17 @@ export default async function ArticlePage() {
             <h2 className="text-3xl font-extrabold mt-14 mb-6 text-charcoal tracking-tight">{italyAeo.faqTitle}</h2>
             <div className="not-prose my-6 space-y-4">
               {italyAeo.faqs.map((item) => (
-                <section key={item.q} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <section key={item.q} className="rounded-2xl border border-rule bg-white p-5 shadow-sm">
                   <h3 className="text-base font-bold text-charcoal mb-2">{item.q}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed m-0">{item.a}</p>
+                  <p className="text-sm text-muted leading-relaxed m-0">{item.a}</p>
                 </section>
               ))}
             </div>
 
-            <div className="not-prose mt-14 rounded-[2.5rem] bg-charcoal p-8 text-white md:p-10">
+            <div className="not-prose mt-14 site-dark-card p-8 md:p-10">
               <h2 className="text-2xl font-extrabold">{c.ctaTitle}</h2>
               <p className="mt-3 text-gray-200">{c.cta}</p>
-              <Link href="/#intake" className="mt-6 inline-flex rounded-full bg-[#c4162c] px-7 py-3 font-bold text-white transition-opacity hover:opacity-90">
+              <Link href="/#intake" className="mt-6 inline-flex site-btn-primary px-7 py-3">
                 {c.ctaButton}
               </Link>
             </div>

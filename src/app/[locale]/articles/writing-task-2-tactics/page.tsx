@@ -190,17 +190,17 @@ export default async function ArticlePage() {
       >
         <article>
           <ArticleBreadcrumb locale={locale} title={c.title} />
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-6 leading-tight">
+          <h1 className="site-display text-4xl md:text-5xl mb-6 text-charcoal">
             {c.title}
           </h1>
 
           <div className="bg-white border-s-4 border-crimson p-6 rounded-e-2xl shadow-sm mb-8">
             <h2 className="text-charcoal font-bold text-lg mb-2">{t.summaryTitle}</h2>
-            <p className="text-gray-700 text-sm sm:text-base leading-relaxed m-0">{t.summaryText}</p>
+            <p className="text-muted text-sm sm:text-base leading-relaxed m-0">{t.summaryText}</p>
           </div>
 
-          <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
-            <p className="lead text-xl text-gray-600">{c.lead}</p>
+          <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
+            <p className="lead text-xl text-muted">{c.lead}</p>
 
             <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal">{t.factsTitle}</h2>
             <ul>
@@ -210,15 +210,15 @@ export default async function ArticlePage() {
             <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal">{t.methodTitle}</h2>
             <div className="not-prose grid gap-4 md:grid-cols-2">
               {t.stages.map(([title, text]) => (
-                <section key={title} className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-                  <h3 className="text-lg font-extrabold text-[#b81428]">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600">{text}</p>
+                <section key={title} className="rounded-2xl border border-rule bg-white p-6 shadow-sm">
+                  <h3 className="text-lg font-extrabold text-crimson">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
                 </section>
               ))}
             </div>
 
             <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal">{t.tableTitle}</h2>
-            <div className="not-prose overflow-x-auto rounded-2xl border border-gray-200 shadow-sm my-8">
+            <div className="not-prose overflow-x-auto rounded-2xl border border-rule shadow-sm my-8">
               <table className="w-full border-collapse text-start text-sm">
                 <thead>
                   <tr className="bg-charcoal text-white">
@@ -229,12 +229,12 @@ export default async function ArticlePage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-100">
+                <tbody className="bg-white divide-y divide-rule/70">
                   {t.tableRows.map((row) => (
                     <tr key={row[0]}>
-                      <td className="p-4 font-bold text-charcoal bg-gray-50">{row[0]}</td>
-                      <td className="p-4 text-gray-700">{row[1]}</td>
-                      <td className="p-4 text-gray-600">{row[2]}</td>
+                      <td className="p-4 font-bold text-charcoal bg-paper">{row[0]}</td>
+                      <td className="p-4 text-muted">{row[1]}</td>
+                      <td className="p-4 text-muted">{row[2]}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -249,21 +249,21 @@ export default async function ArticlePage() {
             <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal">{t.faqTitle}</h2>
             <div className="not-prose my-6 space-y-4">
               {t.faqs.map((item) => (
-                <section key={item.q} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <section key={item.q} className="rounded-2xl border border-rule bg-white p-5 shadow-sm">
                   <h3 className="text-base font-bold text-charcoal mb-2">{item.q}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed m-0">{item.a}</p>
+                  <p className="text-sm text-muted leading-relaxed m-0">{item.a}</p>
                 </section>
               ))}
             </div>
 
-            <div className="not-prose bg-white p-8 md:p-10 rounded-[2.5rem] mt-16 border border-gray-200 shadow-xl shadow-gray-200/50 flex flex-col md:flex-row items-center gap-8 justify-between">
+            <div className="not-prose bg-paper p-8 md:p-10 rounded-2xl mt-16 border border-rule flex flex-col md:flex-row items-center gap-8 justify-between">
               <div className="md:w-2/3">
                 <h2 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h2>
-                <p className="text-gray-600 leading-relaxed m-0">{c.ctaDesc}</p>
+                <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>
               </div>
               <Link
                 href="/#intake"
-                className="w-full md:w-auto text-center bg-charcoal text-white px-8 py-4 rounded-full font-bold hover:bg-[#c4162c] transition-colors"
+                className="w-full md:w-auto text-center site-btn-primary px-7 py-3.5"
               >
                 {c.ctaBtn}
               </Link>

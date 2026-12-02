@@ -316,8 +316,8 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
         className={`mx-auto max-w-4xl px-6 pb-24 pt-32 ${isRtl ? 'font-cairo' : ''}`}
         dir={isRtl ? 'rtl' : 'ltr'}
       >
-        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-600">
-          <Link href="/" className="hover:text-[#b81428] underline-offset-4 hover:underline">
+        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-muted">
+          <Link href="/" className="hover:text-crimson underline-offset-4 hover:underline">
             {SITE_NAME}
           </Link>
           <span aria-hidden="true">/</span>
@@ -325,21 +325,21 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
         </nav>
 
         <header className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b81428]">{c.eyebrow}</p>
-          <h1 className="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight text-charcoal leading-tight">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-crimson">{c.eyebrow}</p>
+          <h1 className="site-display mt-2 text-4xl sm:text-5xl text-charcoal">
             {c.h1}
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-gray-700">{c.summary}</p>
+          <p className="mt-5 text-lg leading-relaxed text-muted">{c.summary}</p>
         </header>
 
         {/* Disambiguation Card */}
-        <section className="mb-12 rounded-2xl border-s-4 border-crimson bg-white p-6 shadow-sm">
+        <section className="mb-12 rounded-2xl border border-rule border-s-4 border-s-crimson bg-paper p-6">
           <h2 className="text-base font-extrabold text-charcoal">{c.entityNoteTitle}</h2>
-          <p className="mt-2 text-sm leading-relaxed text-gray-700">{c.entityNoteBody}</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">{c.entityNoteBody}</p>
         </section>
 
         {/* Instructor Section */}
-        <section id="instructor" className="scroll-mt-28 rounded-[2.5rem] bg-charcoal p-8 text-white shadow-xl sm:p-12">
+        <section id="instructor" className="site-dark-card scroll-mt-28 p-8 sm:p-12">
           <div className="grid gap-8 md:grid-cols-12 items-center">
             <div className="md:col-span-5">
               <div className="relative aspect-[3/4] w-full max-w-xs mx-auto overflow-hidden rounded-2xl border border-white/15">
@@ -353,9 +353,9 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
               </div>
             </div>
             <div className="md:col-span-7">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#ff7a8a]">{c.instructorSubtitle}</p>
-              <h2 className="mt-2 text-3xl font-extrabold">{c.instructorTitle}</h2>
-              <div className="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-gray-300">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#fde047]">{c.instructorSubtitle}</p>
+              <h2 className="site-display mt-2 text-3xl text-white">{c.instructorTitle}</h2>
+              <div className="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-[#dfdedf]">
                 {c.instructorBio.map((p) => (
                   <p key={p}>{p}</p>
                 ))}
@@ -363,7 +363,7 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
               <dl className="mt-6 divide-y divide-white/10 text-sm">
                 {c.credentials.map(([k, v]) => (
                   <div key={k} className="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
-                    <dt className="text-gray-300 font-medium">{k}</dt>
+                    <dt className="text-[#dfdedf] font-medium">{k}</dt>
                     <dd className="font-bold text-white">{v}</dd>
                   </div>
                 ))}
@@ -371,7 +371,7 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
             </div>
           </div>
 
-          <figure className="mt-10 rounded-2xl bg-white p-4 text-charcoal">
+          <figure className="mt-10 rounded-2xl border border-rule bg-white p-4 text-charcoal">
             <Image
               src="/ielts_cropped.png"
               alt={c.trfAlt}
@@ -380,7 +380,7 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
               sizes="(max-width: 768px) 90vw, 768px"
               className="w-full h-auto rounded-xl object-contain"
             />
-            <figcaption className="mt-3 text-center text-xs font-semibold text-gray-600">
+            <figcaption className="mt-3 text-center text-xs font-semibold text-muted">
               {c.trfCaption}
             </figcaption>
           </figure>
@@ -388,12 +388,12 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
 
         {/* Methodology Pillars */}
         <section className="mt-14">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-charcoal">{c.philosophyTitle}</h2>
+          <h2 className="site-display text-2xl sm:text-3xl text-charcoal">{c.philosophyTitle}</h2>
           <div className="mt-6 grid gap-5 sm:grid-cols-3">
             {c.pillars.map((p) => (
-              <div key={p.title} className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+              <div key={p.title} className="rounded-2xl border border-rule bg-paper p-6">
                 <h3 className="text-base font-extrabold text-charcoal">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-600">{p.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
               </div>
             ))}
           </div>
@@ -401,33 +401,33 @@ export default async function AboutEntityPage({ params }: { params: Promise<{ lo
 
         {/* Location & Editorial Policy */}
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <section className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm">
-            <h2 className="text-xl font-extrabold text-charcoal">{c.locationTitle}</h2>
-            <dl className="mt-4 divide-y divide-gray-100 text-sm">
+          <section className="rounded-2xl border border-rule bg-white p-7">
+            <h2 className="text-xl font-extrabold tracking-tight text-charcoal">{c.locationTitle}</h2>
+            <dl className="mt-4 divide-y divide-rule text-sm">
               {c.locationFacts.map(([k, v]) => (
                 <div key={k} className="py-3">
-                  <dt className="font-semibold text-gray-600">{k}</dt>
+                  <dt className="font-semibold text-muted">{k}</dt>
                   <dd className="mt-1 font-bold text-charcoal">{v}</dd>
                 </div>
               ))}
             </dl>
           </section>
 
-          <section className="rounded-3xl border border-gray-200 bg-[#faf9f6] p-7 flex flex-col justify-between">
+          <section className="rounded-2xl border border-rule bg-paper p-7 flex flex-col justify-between">
             <div>
-              <h2 className="text-xl font-extrabold text-charcoal">{c.editorialTitle}</h2>
-              <p className="mt-4 text-sm leading-relaxed text-gray-700">{c.editorialBody}</p>
+              <h2 className="text-xl font-extrabold tracking-tight text-charcoal">{c.editorialTitle}</h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted">{c.editorialBody}</p>
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/#intake"
-                className="inline-flex items-center justify-center rounded-full bg-[#c4162c] px-6 py-3 text-xs font-bold text-white transition hover:bg-red-800"
+                className="site-btn-primary"
               >
                 {c.ctaCohort}
               </Link>
               <Link
                 href="/mock-test"
-                className="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-6 py-3 text-xs font-bold text-charcoal transition hover:border-charcoal"
+                className="site-btn-secondary"
               >
                 {c.ctaMock}
               </Link>

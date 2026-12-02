@@ -120,20 +120,20 @@ export default async function OneSkillRetakePage() {
       <main id="main-content" className={`mx-auto max-w-4xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32 ${isRtl ? 'font-cairo' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
         <article>
           <ArticleBreadcrumb locale={locale} title={t.title} />
-          <header className="rounded-3xl border border-red-100 bg-gradient-to-br from-red-50 via-white to-white p-6 sm:p-9">
+          <header className="rounded-2xl border border-red-100 bg-gradient-to-br from-red-50 via-white to-white p-6 sm:p-9">
             <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-charcoal sm:text-5xl">{t.title}</h1>
-            <p className="mt-4 max-w-2xl leading-relaxed text-gray-700">{t.intro}</p>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted">{t.intro}</p>
             <dl className="mt-6 grid gap-2 sm:grid-cols-3">
               {facts.map(({ value, label }) => (
                 <div key={label} className="rounded-2xl border border-red-100 bg-white px-4 py-3">
-                  <dt className="text-sm text-gray-700">{label}</dt>
-                  <dd className="mt-1 text-xl font-bold text-[#b81428]">{value}</dd>
+                  <dt className="text-sm text-muted">{label}</dt>
+                  <dd className="mt-1 text-xl font-bold text-crimson">{value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-sm leading-relaxed text-gray-600">
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               {t.feeNote}{' '}
-              <a className="font-semibold text-[#b81428] underline" href={OSR_FEE_SOURCE}>
+              <a className="font-semibold text-crimson underline" href={OSR_FEE_SOURCE}>
                 {t.feeLink}
               </a>
             </p>
@@ -141,23 +141,23 @@ export default async function OneSkillRetakePage() {
 
           <section aria-labelledby="visa" className="mt-9">
             <h2 id="visa" className="text-2xl font-extrabold text-charcoal">{t.visaTitle}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-700">{t.visaIntro}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{t.visaIntro}</p>
             <div className="mt-4 grid gap-2">
               {(Object.keys(routeRules) as RetakeRoute[]).map((route) => {
                 const rule = routeRules[route];
                 const [title, detail] = t.routes[route];
                 return (
-                  <details key={route} className="group rounded-xl border border-gray-200 bg-white">
+                  <details key={route} className="group rounded-xl border border-rule bg-white">
                     <summary className="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 focus-visible:outline-2 focus-visible:outline-crimson [&::-webkit-details-marker]:hidden">
                       <span className="min-w-0 flex-1 font-semibold text-charcoal">{title}</span>
                       <span className={`rounded-md px-2 py-1 text-xs font-semibold ${statusStyle[rule.status]}`}>{t.status[rule.status]}</span>
-                      <span aria-hidden="true" className="text-xl leading-none text-[#b81428] transition-transform group-open:rotate-45">+</span>
+                      <span aria-hidden="true" className="text-xl leading-none text-crimson transition-transform group-open:rotate-45">+</span>
                     </summary>
-                    <div className="px-4 pb-4 text-sm leading-relaxed text-gray-700">
+                    <div className="px-4 pb-4 text-sm leading-relaxed text-muted">
                       <p>{detail}</p>
                       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-                        <a className="font-semibold text-[#b81428] underline" href={rule.source}>{t.source}</a>
-                        {'extra' in rule && <a className="font-semibold text-[#b81428] underline" href={rule.extra}>{t.extraSource}</a>}
+                        <a className="font-semibold text-crimson underline" href={rule.source}>{t.source}</a>
+                        {'extra' in rule && <a className="font-semibold text-crimson underline" href={rule.extra}>{t.extraSource}</a>}
                       </div>
                     </div>
                   </details>
@@ -170,25 +170,25 @@ export default async function OneSkillRetakePage() {
             <h2 id="booking" className="text-2xl font-extrabold text-charcoal">{t.bookingTitle}</h2>
             <ol className="mt-4 grid gap-3 sm:grid-cols-3">
               {t.steps.map((step, index) => (
-                <li key={step} className="rounded-2xl border border-gray-200 bg-white p-4">
-                  <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-red-50 font-bold text-[#b81428]">{index + 1}</span>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-700">{step}</p>
+                <li key={step} className="rounded-2xl border border-rule bg-white p-4">
+                  <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-red-50 font-bold text-crimson">{index + 1}</span>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{step}</p>
                 </li>
               ))}
             </ol>
-            <p className="mt-4 text-sm leading-relaxed text-gray-700">{t.centre}</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">{t.centre}</p>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              <a className="font-semibold text-[#b81428] underline" href={OSR_CENTRE_SOURCE}>{t.centreLink}</a>
-              <a className="font-semibold text-[#b81428] underline" href={t.bookingSource}>{t.bookingLink}</a>
+              <a className="font-semibold text-crimson underline" href={OSR_CENTRE_SOURCE}>{t.centreLink}</a>
+              <a className="font-semibold text-crimson underline" href={t.bookingSource}>{t.bookingLink}</a>
             </div>
           </section>
 
-          <section aria-labelledby="results" className="mt-8 border-t border-gray-200 pt-6">
+          <section aria-labelledby="results" className="mt-8 border-t border-rule pt-6">
             <h2 id="results" className="text-xl font-extrabold text-charcoal">{t.resultsTitle}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-gray-700">{t.results}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{t.results}</p>
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-              <a className="font-semibold text-[#b81428] underline" href={OSR_RESULTS_SOURCE}>{t.resultsLink}</a>
-              <Link className="font-semibold text-[#b81428] underline" href="/articles/how-to-register-algeria">{t.related}</Link>
+              <a className="font-semibold text-crimson underline" href={OSR_RESULTS_SOURCE}>{t.resultsLink}</a>
+              <Link className="font-semibold text-crimson underline" href="/articles/how-to-register-algeria">{t.related}</Link>
             </div>
           </section>
 
@@ -196,9 +196,9 @@ export default async function OneSkillRetakePage() {
             <h2 className="text-2xl font-extrabold text-charcoal mb-5">{faqBlock.heading}</h2>
             <div className="space-y-4">
               {faqBlock.items.map((item) => (
-                <div key={item.q} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <div key={item.q} className="rounded-2xl border border-rule bg-white p-5 shadow-sm">
                   <h3 className="text-base font-bold text-charcoal">{item.q}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-600">{item.a}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.a}</p>
                 </div>
               ))}
             </div>

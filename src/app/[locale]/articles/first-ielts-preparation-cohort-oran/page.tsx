@@ -57,21 +57,21 @@ export default async function FirstCohortArticle() {
       <main id="main-content" className="mx-auto w-full max-w-2xl px-5 pb-20 pt-28 sm:px-8 sm:pt-36">
         <article>
           <p className="mb-3 text-sm font-semibold text-crimson">{isFull ? t.closedTitle : t.openLabel}</p>
-          <h1 className="text-balance text-4xl font-extrabold leading-tight tracking-tight text-charcoal sm:text-5xl">{t.articleTitle}</h1>
+          <h1 className="site-display text-4xl text-charcoal sm:text-5xl">{t.articleTitle}</h1>
           <p className="mt-4 text-2xl font-bold text-charcoal"><bdi>{t.price}</bdi></p>
           <a href={VENUE_MAP_URL} target="_blank" rel="noopener noreferrer"
-            className="mt-2 inline-flex min-h-11 flex-wrap items-center gap-x-2 font-semibold text-gray-700 underline-offset-4 hover:underline">
+            className="mt-2 inline-flex min-h-11 flex-wrap items-center gap-x-2 font-semibold text-muted underline-offset-4 hover:underline">
             <bdi>{VENUE_NAME}</bdi><span aria-hidden="true">·</span>{landing[locale].place}
           </a>
-          <p className="mt-4 max-w-prose text-base leading-7 text-gray-700">{isFull ? t.closedDesc : t.next}</p>
+          <p className="mt-4 max-w-prose text-base leading-7 text-muted">{isFull ? t.closedDesc : t.next}</p>
           <Link href="/#intake" className="mt-6 inline-flex min-h-12 items-center rounded-xl bg-crimson px-5 text-sm font-bold text-white transition-colors hover:bg-red-800">
             {isFull ? t.closedCta : t.apply}
           </Link>
-          <div className="mt-9 border-t border-gray-200 pt-5">
+          <div className="mt-9 border-t border-rule pt-5">
             <Link href="/mock-test/start" rel="nofollow" prefetch={false} className="inline-flex min-h-11 items-center gap-2 font-bold text-crimson underline underline-offset-4">
               {t.freeMock}
             </Link>
-            <p className="text-sm text-gray-700">{t.mockAccount}</p>
+            <p className="text-sm text-muted">{t.mockAccount}</p>
           </div>
         </article>
       </main>

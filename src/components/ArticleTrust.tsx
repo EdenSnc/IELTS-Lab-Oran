@@ -78,13 +78,13 @@ export function ArticleBreadcrumb({
   return (
     <nav
       aria-label={copy[safeLocale].breadcrumbAria}
-      className="not-prose mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-gray-600"
+      className="not-prose mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-muted"
     >
-      <Link href="/" className="hover:text-[#b81428] underline-offset-4 hover:underline">
+      <Link href="/" className="hover:text-crimson underline-offset-4 hover:underline">
         {SITE_NAME}
       </Link>
       <span aria-hidden="true">/</span>
-      <Link href="/articles" className="hover:text-[#b81428] underline-offset-4 hover:underline">
+      <Link href="/articles" className="hover:text-crimson underline-offset-4 hover:underline">
         {copy[safeLocale].breadcrumbGuides}
       </Link>
       <span aria-hidden="true">/</span>
@@ -187,7 +187,7 @@ export default function ArticleTrust({
           __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c'),
         }}
       />
-      <p className="mt-2 mb-8 text-sm font-medium text-gray-700">
+      <p className="mt-2 mb-8 text-sm font-medium text-muted">
         {reviewDateOnly === CONTENT_REVIEW_DATE
           ? copy[safeLocale].reviewed
           : safeLocale === 'fr'
@@ -196,8 +196,8 @@ export default function ArticleTrust({
               ? `تم التحقق في ${new Intl.DateTimeFormat('ar-DZ', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${reviewDateOnly}T00:00:00Z`))} بواسطة أمين سنوسي (IELTS Lab Oran)`
               : `Fact-checked ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${reviewDateOnly}T00:00:00Z`))} by Amine Senouci (IELTS Lab Oran)`}
       </p>
-      <aside className="not-prose my-10 rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-extrabold text-charcoal">{copy[safeLocale].sources}</h2>
+      <aside className="not-prose my-10 rounded-2xl border border-rule bg-white p-6">
+        <h2 className="text-lg font-extrabold tracking-tight text-charcoal">{copy[safeLocale].sources}</h2>
         <ul className="mt-4 grid gap-3">
           {sources.map((source) => (
             <li key={source.href}>
@@ -205,23 +205,23 @@ export default function ArticleTrust({
                 href={source.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#b81428] underline decoration-crimson/30 underline-offset-4 hover:decoration-crimson"
+                className="font-semibold text-crimson underline decoration-crimson/35 underline-offset-4 hover:decoration-crimson"
               >
                 {source.label}
               </a>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-xs leading-relaxed text-gray-600">{copy[safeLocale].note}</p>
+        <p className="mt-4 text-xs leading-relaxed text-muted">{copy[safeLocale].note}</p>
       </aside>
-      <nav aria-label={copy[safeLocale].relatedTitle} className="not-prose mt-8 rounded-3xl border border-gray-200 bg-[#faf9f6] p-6">
-        <h2 className="text-base font-extrabold text-charcoal mb-4">{copy[safeLocale].relatedTitle}</h2>
+      <nav aria-label={copy[safeLocale].relatedTitle} className="not-prose mt-8 rounded-2xl border border-rule bg-paper p-6">
+        <h2 className="text-base font-extrabold tracking-tight text-charcoal mb-4">{copy[safeLocale].relatedTitle}</h2>
         <ul className="grid gap-3 md:grid-cols-3">
           {related.map((guide) => (
             <li key={guide.slug}>
               <Link
                 href={`/articles/${guide.slug}`}
-                className="block h-full rounded-2xl border border-gray-200 bg-white p-4 text-sm font-bold text-charcoal hover:border-crimson/40 hover:text-[#b81428] transition-colors"
+                className="block h-full rounded-xl border border-rule bg-white p-4 text-sm font-bold text-charcoal hover:border-crimson/40 hover:text-crimson transition-colors"
               >
                 {guide.title[safeLocale]}
               </Link>

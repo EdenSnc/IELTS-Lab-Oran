@@ -300,18 +300,18 @@ export default async function ArticlePage() {
       >
         <article>
           <ArticleBreadcrumb locale={locale} title={c.title} />
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+          <h1 className="site-display text-4xl md:text-5xl mb-4 text-charcoal">
             {c.title}
           </h1>
           <div className="bg-white border-s-4 border-crimson p-6 rounded-e-2xl shadow-sm mb-10">
           <p className="text-charcoal font-bold text-lg mb-2">{c.keyTakeawayTitle}</p>
           <p
-            className="text-gray-600 m-0"
+            className="text-muted m-0"
             dangerouslySetInnerHTML={{ __html: c.keyTakeawayText }}
           />
         </div>
 
-        <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
+        <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
           <p className="lead">{t.intro}</p>
 
           <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">
@@ -322,13 +322,13 @@ export default async function ArticlePage() {
               [t.english, t.englishTests],
               [t.french, t.frenchTests],
             ].map(([language, tests]) => (
-              <section key={language as string} className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
+              <section key={language as string} className="rounded-2xl border border-rule bg-white p-6 shadow-sm">
                 <h3 className="text-sm font-extrabold uppercase tracking-[0.18em] text-crimson">
                   {language}
                 </h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {(tests as readonly string[]).map((test) => (
-                    <li key={test} className="rounded-full bg-gray-100 px-4 py-2 text-sm font-bold text-charcoal">
+                    <li key={test} className="rounded-full border border-rule bg-paper px-4 py-2 text-sm font-bold text-charcoal">
                       {test}
                     </li>
                   ))}
@@ -343,7 +343,7 @@ export default async function ArticlePage() {
             {t.practicalTitle}
           </h2>
           <div className="not-prose grid gap-5 md:grid-cols-2">
-            <section className="relative overflow-hidden rounded-3xl bg-charcoal p-7 text-white">
+            <section className="relative overflow-hidden rounded-2xl bg-charcoal p-7 text-white">
               <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-crimson/15 blur-3xl" />
               <div className="relative">
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-crimson">
@@ -361,15 +361,15 @@ export default async function ArticlePage() {
                 </ul>
               </div>
             </section>
-            <section className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm">
+            <section className="rounded-2xl border border-rule bg-white p-7 shadow-sm">
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-crimson">
                 {t.french}
               </p>
               <h3 className="mt-2 text-xl font-extrabold text-charcoal">{t.tcfTitle}</h3>
-              <p className="mt-4 text-sm leading-relaxed text-gray-600">{t.tcfDescription}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted">{t.tcfDescription}</p>
               <ul className="mt-5 space-y-3">
                 {t.tcfPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-3 text-sm text-gray-700">
+                  <li key={point} className="flex items-start gap-3 text-sm text-muted">
                     <span aria-hidden="true" className="font-bold text-crimson">✓</span>
                     <span>{point}</span>
                   </li>
@@ -377,11 +377,11 @@ export default async function ArticlePage() {
               </ul>
             </section>
           </div>
-          <aside className="not-prose mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-6">
+          <aside className="not-prose mt-6 rounded-2xl border border-rule bg-paper p-6">
             <h3 className="text-base font-extrabold text-charcoal">{t.otherTitle}</h3>
             <ul className="mt-4 grid gap-3">
               {t.otherPoints.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-gray-700">
+                <li key={point} className="flex items-start gap-3 text-sm leading-relaxed text-muted">
                   <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" />
                   <span>{point}</span>
                 </li>
@@ -389,13 +389,13 @@ export default async function ArticlePage() {
             </ul>
             <div className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4">
               <p className="text-sm font-extrabold text-charcoal">{t.notAcceptedTitle}</p>
-              <p className="mt-1 text-sm leading-relaxed text-gray-700">{t.notAccepted}</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{t.notAccepted}</p>
             </div>
           </aside>
 
-          <section className="not-prose mt-10 rounded-3xl border border-crimson/20 bg-crimson/5 p-7">
+          <section className="not-prose mt-10 rounded-2xl border border-crimson/20 bg-crimson/5 p-7">
             <h2 className="text-2xl font-extrabold text-charcoal">{t.academicTitle}</h2>
-            <p className="mt-3 leading-relaxed text-gray-700">{t.academicText}</p>
+            <p className="mt-3 leading-relaxed text-muted">{t.academicText}</p>
           </section>
 
           <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">
@@ -406,12 +406,12 @@ export default async function ArticlePage() {
             {t.bilingualPoints.map((point, index) => (
               <div
                 key={point}
-                className="flex gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+                className="flex gap-4 rounded-2xl border border-rule bg-white p-5 shadow-sm"
               >
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-charcoal text-sm font-extrabold text-white">
                   {index + 1}
                 </span>
-                <p className="m-0 text-sm leading-relaxed text-gray-700">{point}</p>
+                <p className="m-0 text-sm leading-relaxed text-muted">{point}</p>
               </div>
             ))}
           </div>
@@ -429,7 +429,7 @@ export default async function ArticlePage() {
           </h2>
           <p>{t.clbText}</p>
 
-          <div className="not-prose my-10 overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+          <div className="not-prose my-10 overflow-x-auto rounded-2xl border border-rule shadow-sm">
             <table className="w-full border-collapse text-center">
               <thead>
                 <tr className="bg-charcoal text-white">
@@ -442,7 +442,7 @@ export default async function ArticlePage() {
                 {clbRows.map((row) => (
                   <tr key={row[0]} className={row[0] === '9' ? 'bg-crimson/10 font-bold' : ''}>
                     {row.map((value, index) => (
-                      <td key={`${row[0]}-${index}`} className="border-t border-gray-100 p-3">
+                      <td key={`${row[0]}-${index}`} className="border-t border-rule/70 p-3">
                         {index === 0 ? `CLB ${value}` : value}
                       </td>
                     ))}
@@ -462,22 +462,22 @@ export default async function ArticlePage() {
           </h2>
           <div className="not-prose my-6 space-y-4">
             {canadaFaqs.items.map((item) => (
-              <section key={item.q} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <section key={item.q} className="rounded-2xl border border-rule bg-white p-5 shadow-sm">
                 <h3 className="text-base font-bold text-charcoal mb-2">{item.q}</h3>
-                <p className="text-sm text-gray-600 leading-relaxed m-0">{item.a}</p>
+                <p className="text-sm text-muted leading-relaxed m-0">{item.a}</p>
               </section>
             ))}
           </div>
 
-          <div className="not-prose group relative mt-16 flex flex-col items-center justify-between gap-8 overflow-hidden rounded-[2.5rem] border border-gray-200 bg-white p-8 shadow-xl shadow-gray-200/50 md:flex-row md:p-10">
+          <div className="not-prose group relative mt-16 flex flex-col items-center justify-between gap-8 overflow-hidden rounded-2xl border border-rule bg-paper p-8 md:flex-row md:p-10">
             <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-crimson/5 blur-3xl transition-colors duration-500 group-hover:bg-crimson/10" />
             <div className="relative z-10 md:w-2/3">
               <h2 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h2>
-              <p className="text-gray-600 leading-relaxed m-0">{c.ctaDesc}</p>
+              <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>
             </div>
             <Link
               href="/#intake"
-              className="relative z-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-8 py-4 text-center font-bold text-white shadow-soft transition-colors hover:bg-[#c4162c] md:w-auto"
+              className="relative z-10 inline-flex w-full items-center justify-center gap-2 site-btn-primary px-7 py-3.5 md:w-auto"
             >
               {c.ctaBtn} <span aria-hidden="true">→</span>
             </Link>

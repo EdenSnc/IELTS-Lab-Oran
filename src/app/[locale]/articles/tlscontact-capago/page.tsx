@@ -181,7 +181,7 @@ export default async function ArticlePage() {
       >
         <article>
           <ArticleBreadcrumb locale={locale} title={c.title} />
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+          <h1 className="site-display text-4xl md:text-5xl mb-4 text-charcoal">
             {c.title}
           </h1>
           <div className="bg-amber-50 border-s-4 border-amber-500 p-6 rounded-e-2xl shadow-sm mb-10">
@@ -192,7 +192,7 @@ export default async function ArticlePage() {
             />
           </div>
 
-          <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
+          <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
             <p className="lead">{t.intro}</p>
             <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">
               {t.ukTitle}
@@ -202,14 +202,14 @@ export default async function ArticlePage() {
               {t.ukSteps.map(([number, title, text]) => (
                 <div
                   key={number}
-                  className="grid grid-cols-[3rem_1fr] gap-4 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm"
+                  className="grid grid-cols-[3rem_1fr] gap-4 rounded-2xl border border-rule bg-white p-5 shadow-sm"
                 >
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-charcoal text-lg font-extrabold text-white">
                     {number}
                   </span>
                   <div>
                     <h3 className="font-extrabold text-charcoal">{title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-gray-600">{text}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
                   </div>
                 </div>
               ))}
@@ -223,7 +223,7 @@ export default async function ArticlePage() {
             <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">
               {t.tableTitle}
             </h2>
-            <div className="not-prose overflow-x-auto rounded-2xl border border-gray-200 shadow-sm my-8">
+            <div className="not-prose overflow-x-auto rounded-2xl border border-rule shadow-sm my-8">
               <table className="w-full border-collapse text-start text-sm">
                 <thead>
                   <tr className="bg-charcoal text-white">
@@ -234,19 +234,19 @@ export default async function ArticlePage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-100">
+                <tbody className="bg-white divide-y divide-rule/70">
                   {t.tableRows.map((row) => (
                     <tr key={row[0]}>
-                      <td className="p-4 font-bold text-charcoal bg-gray-50">{row[0]}</td>
-                      <td className="p-4 text-gray-700">{row[1]}</td>
-                      <td className="p-4 text-gray-700">{row[2]}</td>
+                      <td className="p-4 font-bold text-charcoal bg-paper">{row[0]}</td>
+                      <td className="p-4 text-muted">{row[1]}</td>
+                      <td className="p-4 text-muted">{row[2]}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
 
-            <div className="not-prose my-10 rounded-3xl bg-charcoal p-7 text-white">
+            <div className="not-prose my-10 rounded-2xl bg-charcoal p-7 text-white">
               <h2 className="text-xl font-extrabold">{t.checkTitle}</h2>
               <ol className="mt-5 space-y-3">
                 {t.checks.map((item, index) => (
@@ -263,21 +263,21 @@ export default async function ArticlePage() {
             </h2>
             <div className="not-prose my-6 space-y-4">
               {t.faqs.map((item) => (
-                <section key={item.q} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <section key={item.q} className="rounded-2xl border border-rule bg-white p-5 shadow-sm">
                   <h3 className="text-base font-bold text-charcoal mb-2">{item.q}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed m-0">{item.a}</p>
+                  <p className="text-sm text-muted leading-relaxed m-0">{item.a}</p>
                 </section>
               ))}
             </div>
 
-            <div className="not-prose bg-white p-8 md:p-10 rounded-[2.5rem] mt-16 border border-gray-200 shadow-xl shadow-gray-200/50 flex flex-col md:flex-row items-center gap-8 justify-between">
+            <div className="not-prose bg-paper p-8 md:p-10 rounded-2xl mt-16 border border-rule flex flex-col md:flex-row items-center gap-8 justify-between">
               <div className="md:w-2/3">
                 <h2 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h2>
-                <p className="text-gray-600 leading-relaxed m-0">{c.ctaDesc}</p>
+                <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>
               </div>
               <Link
                 href="/#intake"
-                className="w-full md:w-auto text-center bg-charcoal text-white px-8 py-4 rounded-full font-bold hover:bg-[#c4162c] transition-colors"
+                className="w-full md:w-auto text-center site-btn-primary px-7 py-3.5"
               >
                 {c.ctaBtn}
               </Link>

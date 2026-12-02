@@ -115,19 +115,19 @@ export default async function AccountPage({
           };
 
   return (
-    <main id="main-content" className={`min-h-screen bg-[#f5f5f3] px-4 py-6 sm:px-6 sm:py-10 ${isRtl ? 'font-cairo' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
+    <main id="main-content" className={`min-h-screen bg-paper px-4 py-6 sm:px-6 sm:py-10 ${isRtl ? 'font-cairo' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
       <div className="mx-auto max-w-5xl">
         <header className="flex items-center justify-between gap-5 px-1">
           <TestBrand href={`/${locale}`} responsive={false} />
           <SignOutButton locale={locale} />
         </header>
 
-        <section className="mt-8 overflow-hidden rounded-[2rem] border border-black/[0.07] bg-white p-7 shadow-[0_20px_70px_-40px_rgba(0,0,0,0.3)] sm:p-10">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#b81428]">{headerCopy.eyebrow}</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{headerCopy.welcome}</h1>
-          <p className="mt-3 text-sm text-gray-600">{user.email}</p>
+        <section className="mt-8 overflow-hidden rounded-2xl border border-rule bg-white p-7 shadow-soft sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-crimson">{headerCopy.eyebrow}</p>
+          <h1 className="site-display mt-3 text-3xl text-charcoal sm:text-4xl">{headerCopy.welcome}</h1>
+          <p className="mt-3 text-sm text-muted">{user.email}</p>
           {user.role === 'ADMIN' && (
-            <Link href={`/${locale}/admin`} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-charcoal px-4 text-sm font-semibold text-white">
+            <Link href={`/${locale}/admin`} className="site-btn-primary mt-5">
               {locale === 'fr' ? 'Tableau de bord' : locale === 'ar' ? 'لوحة الإدارة' : 'Founder dashboard'}
             </Link>
           )}

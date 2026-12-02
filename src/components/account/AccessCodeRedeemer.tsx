@@ -29,14 +29,14 @@ export default function AccessCodeRedeemer() {
   }
 
   return (
-    <section className="mt-6 rounded-[2rem] border border-black/[0.07] bg-white p-6 shadow-[0_18px_60px_-42px_rgba(0,0,0,0.35)] sm:p-8">
+    <section className="mt-6 rounded-2xl border border-rule bg-white p-6 shadow-soft sm:p-8">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">Access code</p>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight">Redeem prepaid access</h2>
+      <h2 className="site-display mt-2 text-2xl text-charcoal">Redeem prepaid access</h2>
       <form onSubmit={(event) => void redeem(event)} className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <input name="code" required autoComplete="off" maxLength={64} placeholder="IELTS-XXXX-XXXX-XXXX-XXXX-XXXX" className="min-h-12 flex-1 rounded-full border border-black/10 px-5 font-mono uppercase tracking-wide outline-none focus:border-crimson" />
-        <button disabled={pending} className="min-h-12 rounded-full bg-charcoal px-6 font-semibold text-white transition hover:bg-crimson disabled:opacity-40">{pending ? 'Checking…' : 'Redeem'}</button>
+        <input name="code" required autoComplete="off" maxLength={64} placeholder="IELTS-XXXX-XXXX-XXXX-XXXX-XXXX" className="min-h-12 flex-1 rounded-xl border border-rule bg-paper/60 px-4 font-mono uppercase tracking-wide text-charcoal outline-none transition focus:border-crimson focus:bg-white" />
+        <button disabled={pending} className="site-btn-primary min-h-12 px-6 disabled:opacity-40">{pending ? 'Checking…' : 'Redeem'}</button>
       </form>
-      {message && <p role="status" className="mt-3 text-sm text-black/55">{message}</p>}
+      {message && <p role="status" className="mt-3 text-sm text-muted">{message}</p>}
     </section>
   );
 }

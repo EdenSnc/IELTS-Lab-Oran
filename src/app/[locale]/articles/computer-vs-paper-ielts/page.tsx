@@ -117,20 +117,20 @@ export default async function ArticlePage() {
       >
         <article>
           <ArticleBreadcrumb locale={locale} title={content.title} />
-          <h1 className="mb-8 text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
+          <h1 className="site-display mb-8 text-4xl text-charcoal md:text-5xl">
             {content.title}
           </h1>
 
-          <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
+          <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
             <div className="mb-10 rounded-e-2xl border-s-4 border-crimson bg-red-50 p-6 shadow-sm">
-              <p className="mb-2 text-lg font-bold text-[#b81428]">{content.alertTitle}</p>
+              <p className="mb-2 text-lg font-bold text-crimson">{content.alertTitle}</p>
               <p
-                className="m-0 text-gray-700"
+                className="m-0 text-muted"
                 dangerouslySetInnerHTML={{ __html: content.alertText }}
               />
             </div>
 
-            <p className="lead mb-8 text-xl font-medium text-gray-600">{content.lead}</p>
+            <p className="lead mb-8 text-xl font-medium text-muted">{content.lead}</p>
 
             <h2 className="mt-16 mb-6 text-3xl font-extrabold tracking-tight text-charcoal">
               {content.h2_1}
@@ -145,10 +145,10 @@ export default async function ArticlePage() {
                 return (
                   <div
                     key={title}
-                    className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-colors hover:border-crimson/50"
+                    className="rounded-xl border border-rule bg-white p-5 shadow-sm transition-colors hover:border-crimson/50"
                   >
                     <div className="mb-2 flex items-center gap-3">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-crimson/10 text-sm font-bold text-[#b81428] shrink-0">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-crimson/10 text-sm font-bold text-crimson shrink-0">
                         {index + 1}
                       </div>
                       <h3
@@ -157,7 +157,7 @@ export default async function ArticlePage() {
                       />
                     </div>
                     <p
-                      className="ms-11 text-sm text-gray-600"
+                      className="ms-11 text-sm text-muted"
                       dangerouslySetInnerHTML={{ __html: text }}
                     />
                   </div>
@@ -173,15 +173,15 @@ export default async function ArticlePage() {
             {faqs[locale].map((item) => (
               <section
                 key={item.q}
-                className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm"
+                className="rounded-2xl border border-rule bg-white p-6 shadow-sm"
               >
                 <h3 className="mb-2 text-lg font-bold text-charcoal">{item.q}</h3>
-                <p className="text-sm text-gray-600">{item.a}</p>
+                <p className="text-sm text-muted">{item.a}</p>
               </section>
             ))}
           </div>
 
-          <div className="not-prose my-10 rounded-3xl border border-crimson/20 bg-crimson/5 p-6">
+          <div className="not-prose my-10 rounded-2xl border border-crimson/20 bg-crimson/5 p-6">
             <h3 className="text-xl font-extrabold text-charcoal">
               {locale === 'fr'
                 ? 'Testez l’interface sur ordinateur gratuitement'
@@ -189,7 +189,7 @@ export default async function ArticlePage() {
                   ? 'جرّب واجهة الاختبار على الكمبيوتر مجاناً'
                   : 'Try the computer test interface for free'}
             </h3>
-            <p className="mt-2 text-sm text-gray-700 leading-relaxed">
+            <p className="mt-2 text-sm text-muted leading-relaxed">
               {locale === 'fr'
                 ? 'Essayez notre extrait officiel de compréhension écrite (Academic Reading) avec chronomètre et écran partagé avant votre inscription.'
                 : locale === 'ar'
@@ -198,7 +198,7 @@ export default async function ArticlePage() {
             </p>
             <a
               href={`/sample?locale=${locale}`}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-crimson px-6 py-3 text-sm font-bold text-white hover:bg-red-800 transition-colors"
+              className="mt-4 inline-flex items-center gap-2 site-btn-primary"
             >
               {locale === 'fr'
                 ? 'Ouvrir l’échantillon Reading gratuit'
@@ -209,16 +209,16 @@ export default async function ArticlePage() {
             </a>
           </div>
 
-          <div className="relative mt-16 flex flex-col items-center justify-between gap-8 overflow-hidden rounded-[2.5rem] border border-gray-200 bg-white p-8 shadow-xl shadow-gray-200/50 md:flex-row md:p-10">
+          <div className="relative mt-16 flex flex-col items-center justify-between gap-8 overflow-hidden rounded-2xl border border-rule bg-paper p-8 md:flex-row md:p-10">
             <div className="relative z-10 md:w-2/3">
               <h3 className="mb-3 text-2xl font-extrabold text-charcoal">
                 {content.ctaTitle}
               </h3>
-              <p className="m-0 leading-relaxed text-gray-600">{content.ctaDesc}</p>
+              <p className="m-0 leading-relaxed text-muted">{content.ctaDesc}</p>
             </div>
             <Link
               href="/#intake"
-              className="relative z-10 inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-8 py-4 text-center font-bold text-white shadow-soft transition-colors hover:bg-[#c4162c] md:w-auto"
+              className="relative z-10 inline-flex w-full items-center justify-center gap-2 site-btn-primary px-7 py-3.5 md:w-auto"
             >
               {content.ctaBtn} <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
             </Link>

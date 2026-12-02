@@ -134,35 +134,38 @@ export default async function ArticlesPage() {
 
       <main
         id="main-content"
-        className={`px-6 pb-24 pt-36 max-w-4xl mx-auto relative z-10 ${isRtl ? 'font-cairo' : ''}`}
+        className={`site-wrap pb-24 pt-32 sm:pt-36 relative z-10 ${isRtl ? 'font-cairo' : ''}`}
         dir={isRtl ? 'rtl' : 'ltr'}
       >
-        <nav aria-label="Breadcrumb" className="mb-6 flex justify-center flex-wrap items-center gap-2 text-xs font-semibold text-gray-600">
-          <Link href="/" className="hover:text-[#b81428] underline-offset-4 hover:underline">
+        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-muted">
+          <Link href="/" className="hover:text-crimson underline-offset-4 hover:underline">
             {SITE_NAME}
           </Link>
           <span aria-hidden="true">/</span>
           <span className="text-charcoal">{GUIDE_BREADCRUMB[locale]}</span>
         </nav>
 
-        <header className="pb-14 text-center">
-          <h1 className="text-5xl md:text-6xl font-extrabold tracking-tight mb-6">{c.pageTitle}</h1>
-          <p className="text-xl text-gray-600 font-light max-w-2xl mx-auto">{c.pageSubtitle}</p>
-          <p className="mt-4 text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed">{HUB_INTRO[locale]}</p>
+        <header className="max-w-3xl pb-12">
+          <h1 className="site-display text-4xl sm:text-5xl md:text-6xl text-charcoal mb-5">{c.pageTitle}</h1>
+          <p className="text-lg sm:text-xl text-muted leading-relaxed">{c.pageSubtitle}</p>
+          <p className="mt-4 text-sm text-muted leading-relaxed">{HUB_INTRO[locale]}</p>
         </header>
 
-        <div className="grid gap-8">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {c.articles.map((article) => (
             <Link
               key={article.href}
               href={article.href as ArticleHref}
-              className="bg-white p-8 rounded-[2.5rem] border border-gray-200/80 shadow-sm hover:shadow-xl transition-all group flex flex-col md:flex-row gap-6 items-center"
+              className="group flex flex-col justify-between rounded-2xl border border-rule bg-paper p-6 transition-all hover:border-crimson/40 hover:bg-white hover:shadow-md"
             >
-              <div className="md:w-full">
-                <div className="text-[#b81428] font-bold text-xs tracking-widest uppercase mb-2">{article.category}</div>
-                <h2 className="text-2xl font-bold mb-3 group-hover:text-[#b81428] transition-colors">{article.title}</h2>
-                <p className="text-gray-600 line-clamp-2">{article.desc}</p>
+              <div>
+                <div className="mb-2 text-[11px] font-bold uppercase tracking-wider text-crimson">{article.category}</div>
+                <h2 className="mb-2.5 text-lg font-bold leading-snug text-charcoal transition-colors group-hover:text-crimson">{article.title}</h2>
+                <p className="text-sm leading-relaxed text-muted line-clamp-3">{article.desc}</p>
               </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-charcoal group-hover:text-crimson">
+                {locale === 'fr' ? 'Lire le guide →' : locale === 'ar' ? 'اقرأ الدليل ←' : 'Read guide →'}
+              </span>
             </Link>
           ))}
         </div>

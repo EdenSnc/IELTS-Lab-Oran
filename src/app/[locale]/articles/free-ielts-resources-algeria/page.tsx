@@ -149,17 +149,17 @@ export default async function ArticlePage() {
       <main id="main-content" className={`pt-32 pb-24 px-6 max-w-3xl mx-auto ${isRtl ? 'font-cairo' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
         <article>
           <ArticleBreadcrumb locale={locale} title={c.title} />
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8 leading-tight">{c.title}</h1>
+          <h1 className="site-display text-4xl md:text-5xl text-charcoal mb-8">{c.title}</h1>
 
           <div className="bg-white border-s-4 border-crimson p-6 rounded-e-2xl shadow-sm mb-8">
             <h2 className="text-charcoal font-bold text-lg mb-2">{rc.summaryTitle}</h2>
-            <p className="text-gray-700 text-sm sm:text-base leading-relaxed m-0">{rc.summaryText}</p>
+            <p className="text-muted text-sm sm:text-base leading-relaxed m-0">{rc.summaryText}</p>
           </div>
 
-          <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
-            <p className="lead text-xl text-gray-600 mb-8 font-medium">
+          <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
+            <p className="lead text-xl text-muted mb-8 font-medium">
               {c.lead}{' '}
-              <Link href="/" className="text-[#b81428] font-bold hover:underline">
+              <Link href="/" className="text-crimson font-bold hover:underline">
                 {locale === 'ar' ? 'التحضير للايلتس في وهران' : locale === 'fr' ? 'préparation IELTS à Oran' : 'IELTS preparation in Oran'}
               </Link>
               .
@@ -175,7 +175,7 @@ export default async function ArticlePage() {
                 const title = match ? match[1] : `Resource ${i + 1}`;
                 const text = match ? match[2].replace(/^:\s*/, '') : b;
                 return (
-                  <div key={i} className="bg-white border border-gray-200 p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+                  <div key={i} className="bg-white border border-rule p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
                     <div className="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-blue-100 transition-colors z-0" />
                     <div className="relative z-10">
                       <div className="flex items-center gap-3 mb-3">
@@ -186,7 +186,7 @@ export default async function ArticlePage() {
                         </div>
                         <h3 className="font-bold text-charcoal text-lg leading-tight" dangerouslySetInnerHTML={{ __html: title }} />
                       </div>
-                      <p className="text-gray-600 text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: text }} />
+                      <p className="text-muted text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: text }} />
                     </div>
                   </div>
                 );
@@ -196,27 +196,27 @@ export default async function ArticlePage() {
             <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">{c.h2_3}</h2>
             <p>{c.p2}</p>
 
-            <section className="not-prose my-12 rounded-3xl border border-gray-200 bg-[#faf9f6] p-6 md:p-8">
+            <section className="not-prose my-12 rounded-2xl border border-rule bg-paper p-6 md:p-8">
               <h2 className="text-2xl font-extrabold text-charcoal mb-3">{rc.heading}</h2>
-              <p className="text-sm text-gray-700 leading-relaxed mb-5">{rc.body}</p>
+              <p className="text-sm text-muted leading-relaxed mb-5">{rc.body}</p>
               <div className="grid gap-4 md:grid-cols-2 mb-6">
-                <div className="rounded-2xl bg-white p-5 border border-gray-200">
+                <div className="rounded-2xl bg-white p-5 border border-rule">
                   <h3 className="font-bold text-charcoal text-base mb-1">{rc.freeLabel}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed m-0">{rc.freeDesc}</p>
+                  <p className="text-sm text-muted leading-relaxed m-0">{rc.freeDesc}</p>
                 </div>
-                <div className="rounded-2xl bg-white p-5 border border-gray-200">
-                  <h3 className="font-bold text-[#b81428] text-base mb-1">{rc.premiumLabel}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed m-0">{rc.premiumDesc}</p>
+                <div className="rounded-2xl bg-white p-5 border border-rule">
+                  <h3 className="font-bold text-crimson text-base mb-1">{rc.premiumLabel}</h3>
+                  <p className="text-sm text-muted leading-relaxed m-0">{rc.premiumDesc}</p>
                 </div>
               </div>
               <div className="rounded-2xl border border-crimson/20 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
                   <h3 className="font-bold text-charcoal text-base">{rc.sampleTitle}</h3>
-                  <p className="text-sm text-gray-600 mt-1 m-0">{rc.sampleDesc}</p>
+                  <p className="text-sm text-muted mt-1 m-0">{rc.sampleDesc}</p>
                 </div>
                 <a
                   href={`/sample?locale=${locale}`}
-                  className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#c4162c] px-6 py-3 text-sm font-bold text-white hover:bg-red-800 transition-colors"
+                  className="inline-flex shrink-0 items-center justify-center site-btn-primary"
                 >
                   {rc.sampleBtn}
                 </a>
@@ -226,21 +226,21 @@ export default async function ArticlePage() {
             <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">{rc.faqTitle}</h2>
             <div className="not-prose my-6 space-y-4">
               {rc.faqs.map((item) => (
-                <section key={item.q} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                <section key={item.q} className="rounded-2xl border border-rule bg-white p-5 shadow-sm">
                   <h3 className="text-base font-bold text-charcoal mb-2">{item.q}</h3>
-                  <p className="text-sm text-gray-600 leading-relaxed m-0">{item.a}</p>
+                  <p className="text-sm text-muted leading-relaxed m-0">{item.a}</p>
                 </section>
               ))}
             </div>
 
-            <div className="bg-white p-8 md:p-10 rounded-[2.5rem] mt-16 border border-gray-200 shadow-xl shadow-gray-200/50 flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden group">
+            <div className="bg-paper p-8 md:p-10 rounded-2xl mt-16 border border-rule flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-32 h-32 bg-crimson/5 rounded-full blur-3xl -mr-10 -mt-10 transition-all duration-500 group-hover:bg-crimson/10 pointer-events-none" />
               <div className="relative z-10 md:w-2/3">
                 <h3 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h3>
-                <p className="text-gray-600 leading-relaxed m-0">{c.ctaDesc}</p>
+                <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>
               </div>
               <div className="relative z-10 md:w-1/3 w-full flex flex-col gap-3 items-end">
-                <Link href="/#intake" className="w-full md:w-auto text-center inline-flex justify-center items-center gap-2 bg-charcoal text-white px-8 py-4 rounded-full font-bold hover:bg-[#c4162c] transition-colors shadow-soft">
+                <Link href="/#intake" className="w-full md:w-auto text-center inline-flex justify-center items-center gap-2 site-btn-primary px-7 py-3.5">
                   {c.ctaBtn} <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
                 </Link>
               </div>

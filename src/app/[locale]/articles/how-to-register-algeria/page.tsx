@@ -197,16 +197,16 @@ export default async function ArticlePage() {
       <main id="main-content" className={`pt-32 pb-24 px-6 max-w-3xl mx-auto ${isRtl ? 'font-cairo' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
         <article>
           <ArticleBreadcrumb locale={locale} title={c.title} />
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8 leading-tight">{c.title}</h1>
+          <h1 className="site-display text-4xl md:text-5xl text-charcoal mb-8">{c.title}</h1>
           <div className="bg-white border-s-4 border-crimson p-6 rounded-e-2xl shadow-sm mb-8">
               <p className="text-charcoal font-bold text-lg mb-2">{c.summaryTitle}</p>
-              <p className="text-gray-600 m-0" dangerouslySetInnerHTML={{ __html: c.summaryText }} />
+              <p className="text-muted m-0" dangerouslySetInnerHTML={{ __html: c.summaryText }} />
           </div>
 
-          <section aria-labelledby="pay-ielts" className="mb-10 rounded-2xl border border-gray-200 bg-white p-6">
+          <section aria-labelledby="pay-ielts" className="mb-10 rounded-2xl border border-rule bg-white p-6">
             <h2 id="pay-ielts" className="scroll-mt-24 text-2xl font-extrabold text-charcoal">{whereToPay.title}</h2>
-            <p className="mt-3 leading-relaxed text-gray-700">{whereToPay.body}</p>
-            <ol className="mt-4 list-decimal space-y-3 ps-5 leading-relaxed text-gray-700">
+            <p className="mt-3 leading-relaxed text-muted">{whereToPay.body}</p>
+            <ol className="mt-4 list-decimal space-y-3 ps-5 leading-relaxed text-muted">
               <li>
                 {whereToPay.details}
                 <a href={whereToPay.purl} className="flex min-h-11 w-fit items-center font-semibold text-crimson underline underline-offset-4">{whereToPay.portal}</a>
@@ -223,23 +223,23 @@ export default async function ArticlePage() {
                 </a>
               </li>
             </ol>
-            <p className="mt-5 leading-relaxed text-gray-700">{whereToPay.cash}</p>
+            <p className="mt-5 leading-relaxed text-muted">{whereToPay.cash}</p>
             <a href={officialPaymentUrl} className="inline-flex min-h-11 items-center font-semibold text-crimson underline underline-offset-4">{whereToPay.official}</a>
           </section>
 
-          <section aria-labelledby="key-facts-heading" className="mb-10 rounded-2xl border border-gray-200 bg-[#faf9f6] p-6">
+          <section aria-labelledby="key-facts-heading" className="mb-10 rounded-2xl border border-rule bg-paper p-6">
             <h2 id="key-facts-heading" className="text-xl font-extrabold text-charcoal mb-4">{keyFacts.heading}</h2>
-            <dl className="divide-y divide-gray-200 text-sm">
+            <dl className="divide-y divide-rule text-sm">
               {keyFacts.rows.map(([label, value]) => (
                 <div key={label} className="py-2.5 flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <dt className="font-semibold text-gray-600">{label}</dt>
+                  <dt className="font-semibold text-muted">{label}</dt>
                   <dd className="font-bold text-charcoal">{value}</dd>
                 </div>
               ))}
             </dl>
           </section>
 
-          <div className="prose prose-lg prose-gray max-w-none text-gray-700 leading-relaxed">
+          <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
               <p>{c.intro}</p>
               
               <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">{c.h2_1}</h2>
@@ -247,7 +247,7 @@ export default async function ArticlePage() {
               {/* Visual Infographic: Timeline Flowchart */}
               <div className="my-10 not-prose relative">
                   {/* Connecting vertical line */}
-                  <div className={`absolute top-0 bottom-0 w-0.5 bg-gray-200 ${isRtl ? 'right-6' : 'left-6'} transform ${isRtl ? 'translate-x-1/2' : '-translate-x-1/2'} z-0`}></div>
+                  <div className={`absolute top-0 bottom-0 w-0.5 bg-rule ${isRtl ? 'right-6' : 'left-6'} transform ${isRtl ? 'translate-x-1/2' : '-translate-x-1/2'} z-0`}></div>
                   
                   <div className="space-y-8 relative z-10">
                     {c.steps.map((step, i) => (
@@ -255,9 +255,9 @@ export default async function ArticlePage() {
                           <div className="w-12 h-12 bg-charcoal text-white rounded-full flex items-center justify-center font-bold text-xl shrink-0 shadow-[0_0_0_4px_white] group-hover:bg-crimson group-hover:scale-110 transition-all z-10">
                             {i + 1}
                           </div>
-                          <div className="bg-white border border-gray-100 p-5 rounded-2xl shadow-sm flex-1 group-hover:shadow-md transition-shadow">
+                          <div className="bg-white border border-rule/70 p-5 rounded-2xl shadow-sm flex-1 group-hover:shadow-md transition-shadow">
                               <h3 className="font-bold text-charcoal text-xl mb-2">{step.title}</h3>
-                              <p className="text-gray-600 leading-relaxed text-sm" dangerouslySetInnerHTML={{ __html: step.desc }} />
+                              <p className="text-muted leading-relaxed text-sm" dangerouslySetInnerHTML={{ __html: step.desc }} />
                           </div>
                       </div>
                     ))}
@@ -266,7 +266,7 @@ export default async function ArticlePage() {
 
               <aside className="not-prose my-10 rounded-2xl border border-amber-200 bg-amber-50 p-6">
                 <h2 className="mb-2 text-xl font-extrabold text-charcoal">{paymentNote.title}</h2>
-                <p className="m-0 text-sm leading-relaxed text-gray-700">{paymentNote.body}</p>
+                <p className="m-0 text-sm leading-relaxed text-muted">{paymentNote.body}</p>
               </aside>
 
               <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">{c.h2_2}</h2>
@@ -284,21 +284,21 @@ export default async function ArticlePage() {
               </h2>
               <div className="not-prose my-6 space-y-4">
                 {faqs.map((item) => (
-                  <section key={item.q} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+                  <section key={item.q} className="rounded-2xl border border-rule bg-white p-5 shadow-sm">
                     <h3 className="text-base font-bold text-charcoal mb-2">{item.q}</h3>
-                    <p className="text-sm text-gray-600 leading-relaxed m-0">{item.a}</p>
+                    <p className="text-sm text-muted leading-relaxed m-0">{item.a}</p>
                   </section>
                 ))}
               </div>
 
-              <div className="bg-white p-8 md:p-10 rounded-[2.5rem] mt-16 border border-gray-200 shadow-xl shadow-gray-200/50 flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden group">
+              <div className="bg-paper p-8 md:p-10 rounded-2xl mt-16 border border-rule flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-crimson/5 rounded-full blur-3xl -mr-10 -mt-10 transition-all duration-500 group-hover:bg-crimson/10 pointer-events-none"></div>
                   <div className="relative z-10 md:w-2/3">
                       <h3 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h3>
-                      <p className="text-gray-600 leading-relaxed m-0">{c.ctaDesc}</p>
+                      <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>
                   </div>
                   <div className="relative z-10 md:w-1/3 w-full flex justify-end">
-                      <Link href="/#intake" className="w-full md:w-auto text-center inline-flex justify-center items-center gap-2 bg-charcoal text-white px-8 py-4 rounded-full font-bold hover:bg-crimson transition-colors shadow-soft">
+                      <Link href="/#intake" className="w-full md:w-auto text-center inline-flex justify-center items-center gap-2 site-btn-primary px-7 py-3.5">
                           {c.ctaBtn} <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
                       </Link>
                   </div>

@@ -40,16 +40,16 @@ export default function ArticleMobileCta({ isFull = false }: { isFull?: boolean 
   return (
     <aside
       aria-label="IELTS Lab Oran"
-      className="md:hidden fixed bottom-0 inset-x-0 w-full bg-white/95 backdrop-blur-lg border-t border-gray-200 p-4 z-50 shadow-up flex justify-between items-center"
+      className="md:hidden fixed bottom-0 inset-x-0 w-full bg-white/95 backdrop-blur-lg border-t border-rule p-4 z-50 shadow-up flex justify-between items-center"
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
     >
       <div>
         <div className="text-sm font-bold text-charcoal">IELTS Lab Oran</div>
-        <div className="text-xs text-[#b81428] font-semibold">{copy.subtitle}</div>
+        <div className="text-xs text-crimson font-semibold">{copy.subtitle}</div>
       </div>
       <Link
         href="/#intake"
-        className="bg-[#c4162c] text-white px-6 py-3 rounded-full font-bold text-sm shadow-glow active:scale-95 transition-transform"
+        className="site-btn-primary px-5 py-2.5 text-sm shadow-glow"
       >
         {copy.cta}
       </Link>

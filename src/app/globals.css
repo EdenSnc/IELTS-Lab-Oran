@@ -45,21 +45,39 @@
 }
 
 @theme inline {
-  --color-crimson: #D91E36;
-  --color-charcoal: #0a0a0a;
-  --color-surface: #F3F4F6;
-  
+  --color-crimson: #c4162c;
+  --color-crimson-hover: #a81023;
+  --color-charcoal: #22201e;
+  --color-dark: #222123;
+  --color-ink: #22201e;
+  --color-muted: #534e49;
+  --color-surface: #f7f5f1;
+  --color-paper: #f7f5f1;
+  --color-rule: #dedbd4;
+  --color-marker: #fde047;
+
   --font-sans: var(--font-inter-face), 'Inter', sans-serif;
   --font-inter: var(--font-inter-face), 'Inter', sans-serif;
   --font-cairo: var(--font-cairo-face), 'Cairo', sans-serif;
-  
+
   --radius-3xl: 1.5rem;
   --radius-4xl: 2.5rem;
   --radius-5xl: 3.5rem;
-  
-  --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
-  --shadow-glow: 0 0 20px rgba(192, 16, 32, 0.4);
-  --shadow-up: 0 -10px 30px rgba(0,0,0,0.1);
+
+  --shadow-soft: 0 12px 36px -12px rgba(34, 32, 30, 0.1);
+  --shadow-glow: 0 10px 24px -8px rgba(196, 22, 44, 0.35);
+  --shadow-up: 0 -10px 30px rgba(34, 32, 30, 0.08);
+}
+
+:root {
+  --site-ink: #22201e;
+  --site-muted: #534e49;
+  --site-red: #c4162c;
+  --site-red-hover: #a81023;
+  --site-paper: #f7f5f1;
+  --site-rule: #dedbd4;
+  --site-dark: #222123;
+  --site-marker: #fde047;
 }
 
 html {
@@ -86,12 +104,134 @@ body {
     border-radius: 2rem;
 }
 
-.highlight {
-    background: linear-gradient(104deg, rgba(255, 238, 100, 1) 0%, rgba(255, 226, 60, 1) 100%);
-    color: #0a0a0a;
-    padding: 0 0.25rem;
-    border-radius: 0.125rem;
-    font-weight: 600;
+.highlight,
+.site-marker {
+    background: var(--site-marker);
+    color: #211903;
+    padding: 0 0.22em;
+    border-radius: 2px;
+    font-weight: 700;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* Shared editorial system utilities across all website pages */
+.site-wrap {
+  width: min(100% - 112px, 1240px);
+  margin-inline: auto;
+}
+@media (max-width: 1023px) {
+  .site-wrap {
+    width: min(100% - 64px, 1240px);
+  }
+}
+@media (max-width: 760px) {
+  .site-wrap {
+    width: calc(100% - 40px);
+  }
+}
+
+.site-display {
+  letter-spacing: -0.045em;
+  font-weight: 780;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+[dir='rtl'] .site-display {
+  font-family: var(--font-cairo-face), sans-serif;
+  letter-spacing: 0;
+  line-height: 1.24;
+}
+
+.site-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  border-radius: 12px;
+  background-color: var(--site-red);
+  color: #ffffff;
+  padding: 0.6875rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: transform 160ms, background-color 160ms;
+}
+.site-btn-primary:hover {
+  background-color: var(--site-red-hover);
+  transform: translateY(-2px);
+}
+.site-btn-primary:active {
+  transform: translateY(1px);
+}
+
+.site-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--site-rule);
+  background-color: #ffffff;
+  color: var(--site-ink);
+  padding: 0.6875rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: border-color 160ms, background-color 160ms;
+}
+.site-btn-secondary:hover {
+  border-color: var(--site-ink);
+  background-color: var(--site-paper);
+}
+
+.site-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: var(--site-ink);
+  padding: 0.6875rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 740;
+  transition: background-color 160ms, transform 160ms;
+}
+.site-btn-light:hover {
+  background-color: #fff2d1;
+  transform: translateY(-2px);
+}
+.site-btn-light:active {
+  transform: translateY(1px);
+}
+
+.site-dark-card {
+  color: #ffffff;
+  background: linear-gradient(145deg, #282729, #121213 85%);
+  border: 1px solid #292829;
+  border-radius: 24px;
+  box-shadow: 0 17px 44px rgba(34, 32, 30, 0.1);
+}
+
+.site-editorial-cta {
+  color: #ffffff;
+  background: radial-gradient(ellipse at 100% 0, #3c222a 0, #222123 58%);
+  border: 1px solid #3f3639;
+  border-radius: 24px;
+  box-shadow: 0 16px 38px rgba(34, 26, 27, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-btn-primary,
+  .site-btn-light {
+    transition: none;
+  }
+  .site-btn-primary:hover,
+  .site-btn-light:hover {
+    transform: none;
+  }
 }
 
 /* Testimonial Hover Animations */

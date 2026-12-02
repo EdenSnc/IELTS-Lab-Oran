@@ -185,58 +185,58 @@ export default function AssessmentDashboard({
   return (
     <>
       {(paymentOrder || message) && (
-        <p role="status" className="mt-6 rounded-2xl border border-black/[0.07] bg-white px-5 py-4 text-sm leading-6 shadow-sm">
+        <p role="status" className="mt-6 rounded-2xl border border-rule bg-white px-5 py-4 text-sm leading-6 text-charcoal">
           {message ?? `Order ${paymentOrder?.status.toLowerCase()}. ${paymentOrder?.status === 'PAID' ? 'Your verified access is ready.' : paymentOrder?.status === 'PENDING' ? 'Waiting for the verified payment notification.' : 'No new access was granted.'}`}
-          {paymentOrder?.status === 'PENDING' && <button type="button" onClick={() => void refreshPaymentOrder(paymentOrder.id)} className="ms-3 font-semibold underline">Check status</button>}
-          {paymentOrder && <Link href={`/${locale}/account/orders/${paymentOrder.id}`} className="ms-3 font-semibold underline">Receipt</Link>}
+          {paymentOrder?.status === 'PENDING' && <button type="button" onClick={() => void refreshPaymentOrder(paymentOrder.id)} className="ms-3 font-semibold text-crimson underline underline-offset-4">Check status</button>}
+          {paymentOrder && <Link href={`/${locale}/account/orders/${paymentOrder.id}`} className="ms-3 font-semibold text-crimson underline underline-offset-4">Receipt</Link>}
         </p>
       )}
 
-      <section className="mt-6 rounded-[2rem] border border-black/[0.07] bg-white p-6 shadow-[0_18px_60px_-42px_rgba(0,0,0,0.35)] sm:p-8">
+      <section className="mt-6 rounded-2xl border border-rule bg-white p-6 shadow-soft sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">Progress</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">Your tests</h2><p className="mt-2 text-sm text-black/50">Resume active work or open a stored result.</p></div>
-          <Link href="/speaking" className="rounded-full border border-black/10 px-4 py-2 text-sm font-semibold transition hover:border-black/20 hover:bg-black/[0.025]">Speaking appointments</Link>
+          <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">Progress</p><h2 className="site-display mt-2 text-2xl text-charcoal">Your tests</h2><p className="mt-2 text-sm text-muted">Resume active work or open a stored result.</p></div>
+          <Link href="/speaking" className="site-btn-secondary">Speaking appointments</Link>
         </div>
-        {!attempts.length && <p className="mt-5 rounded-2xl bg-black/[0.025] p-5 text-sm text-black/50">No test attempts yet. Your active tests will appear here.</p>}
+        {!attempts.length && <p className="mt-5 rounded-xl border border-rule bg-paper p-5 text-sm text-muted">No test attempts yet. Your active tests will appear here.</p>}
         <div className="mt-5 grid gap-3">
           {attempts.map((attempt) => (
-            <article key={attempt.id} className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-black/[0.07] p-5">
-              <div><p className="font-semibold">{attempt.blueprint.name}</p><p className="mt-1 text-sm text-black/50">{statusLabel(attempt.state)} · {formatDate(attempt.createdAt, locale)}{attempt.overallBand !== null ? ` · Overall ${attempt.overallBand.toFixed(1)}` : ''}</p></div>
+            <article key={attempt.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rule p-5">
+              <div><p className="font-semibold text-charcoal">{attempt.blueprint.name}</p><p className="mt-1 text-sm text-muted">{statusLabel(attempt.state)} · {formatDate(attempt.createdAt, locale)}{attempt.overallBand !== null ? ` · Overall ${attempt.overallBand.toFixed(1)}` : ''}</p></div>
               {(() => {
-                if (attempt.resultsAccessExpired) return <span className="rounded-full bg-black/[0.04] px-4 py-2 text-sm font-semibold text-black/40">Results access ended</span>;
-                if (deviceTrusted !== true) return <span className="rounded-full bg-black/[0.04] px-4 py-2 text-sm font-semibold text-black/45">{deviceTrusted === null ? 'Checking device…' : 'Trust a browser first'}</span>;
-                return (attempt.state === 'DRAFT' || attempt.state === 'ACTIVE' || attempt.submittedAt) && <Link className="rounded-full bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson" href={`/sim/attempt/${attempt.id}`}>{attempt.submittedAt ? 'View result' : 'Continue'}</Link>;
+                if (attempt.resultsAccessExpired) return <span className="rounded-xl bg-paper px-4 py-2 text-sm font-semibold text-muted">Results access ended</span>;
+                if (deviceTrusted !== true) return <span className="rounded-xl bg-paper px-4 py-2 text-sm font-semibold text-muted">{deviceTrusted === null ? 'Checking device…' : 'Trust a browser first'}</span>;
+                return (attempt.state === 'DRAFT' || attempt.state === 'ACTIVE' || attempt.submittedAt) && <Link className="site-btn-primary" href={`/sim/attempt/${attempt.id}`}>{attempt.submittedAt ? 'View result' : 'Continue'}</Link>;
               })()}
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mt-6 rounded-[2rem] border border-black/[0.07] bg-white p-6 shadow-[0_18px_60px_-42px_rgba(0,0,0,0.35)] sm:p-8">
+      <section className="mt-6 rounded-2xl border border-rule bg-white p-6 shadow-soft sm:p-8">
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">Access</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight">Available tests</h2>
-        <p className="mt-2 text-sm text-black/50">Start a test included with your current access.</p>
-        {!entitlements.length && <p className="mt-5 rounded-2xl bg-black/[0.025] p-5 text-sm text-black/50">You do not have active test access yet.</p>}
+        <h2 className="site-display mt-2 text-2xl text-charcoal">Available tests</h2>
+        <p className="mt-2 text-sm text-muted">Start a test included with your current access.</p>
+        {!entitlements.length && <p className="mt-5 rounded-xl border border-rule bg-paper p-5 text-sm text-muted">You do not have active test access yet.</p>}
         <div className="mt-5 grid gap-4">
           {entitlements.map((entitlement) => {
             const remaining = entitlement.maximumAttempts === null ? 'Unlimited attempts' : `${Math.max(0, entitlement.maximumAttempts - entitlement.attemptsUsed)} attempt(s) remaining`;
-            return <article key={entitlement.id} className="rounded-2xl border border-black/[0.07] p-5"><p className="font-semibold">{entitlement.product.name}</p><p className="mt-1 text-sm text-black/50">{remaining}{entitlement.endsAt ? ` · ends ${formatDate(entitlement.endsAt, locale)}` : ''}</p><div className="mt-4 flex flex-wrap gap-2">{entitlement.product.blueprints.map((blueprint) => {
+            return <article key={entitlement.id} className="rounded-xl border border-rule p-5"><p className="font-semibold text-charcoal">{entitlement.product.name}</p><p className="mt-1 text-sm text-muted">{remaining}{entitlement.endsAt ? ` · ends ${formatDate(entitlement.endsAt, locale)}` : ''}</p><div className="mt-4 flex flex-wrap gap-2">{entitlement.product.blueprints.map((blueprint) => {
               const key = `attempt:${entitlement.id}:${blueprint.id}`;
-              return <button key={blueprint.id} type="button" disabled={deviceTrusted !== true || busy !== null || (entitlement.maximumAttempts !== null && entitlement.attemptsUsed >= entitlement.maximumAttempts)} onClick={() => void startAttempt(entitlement.id, blueprint.id)} className="rounded-full bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson disabled:opacity-40">{deviceTrusted !== true ? (deviceTrusted === null ? 'Checking device…' : 'Trust a browser first') : busy === key ? 'Starting…' : `Start ${blueprint.name}`}</button>;
+              return <button key={blueprint.id} type="button" disabled={deviceTrusted !== true || busy !== null || (entitlement.maximumAttempts !== null && entitlement.attemptsUsed >= entitlement.maximumAttempts)} onClick={() => void startAttempt(entitlement.id, blueprint.id)} className="site-btn-primary disabled:opacity-40">{deviceTrusted !== true ? (deviceTrusted === null ? 'Checking device…' : 'Trust a browser first') : busy === key ? 'Starting…' : `Start ${blueprint.name}`}</button>;
             })}</div></article>;
           })}
         </div>
       </section>
 
-      <section className="mt-6 rounded-[2rem] bg-charcoal p-6 text-white shadow-[0_24px_70px_-38px_rgba(0,0,0,0.7)] sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#ff6679]">{paymentTestMode ? 'Payment sandbox' : 'Test shop'}</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight">{paymentTestMode ? 'Test the checkout safely' : 'Choose your next test'}</h2>
-        <p className="mt-2 text-sm text-white/55">{paymentTestMode ? 'Chargily test mode is active. No real money will be charged. Access is added only after a verified test webhook.' : 'Secure checkout. Access is added only after payment is verified.'}</p>
-        {!products.length && <p className="mt-5 rounded-2xl bg-white/[0.07] p-5 text-sm text-white/55">No tests are currently available for purchase.</p>}
-        {!!products.length && <div className="mt-5 grid gap-3 md:grid-cols-2">{products.map((product) => <article key={product.code} className="rounded-2xl border border-white/10 bg-white/[0.055] p-5"><p className="font-semibold">{product.name}</p><p className="mt-3 text-3xl font-semibold tracking-tight">{new Intl.NumberFormat(locale, { style: 'currency', currency: product.currency, maximumFractionDigits: 0 }).format(product.priceMinor / 100)}</p><p className="mt-1 text-sm text-white/50">{product.maximumAttempts === null ? 'Unlimited attempts' : `${product.maximumAttempts} attempt`}{product.accessDays ? ` · results available for ${product.accessDays} days` : ''}</p><button type="button" disabled={busy !== null} onClick={() => void checkout(product.code)} className="mt-5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-charcoal transition hover:bg-[#ffebee] disabled:opacity-40">{busy === `checkout:${product.code}` ? 'Opening payment…' : paymentTestMode ? 'Open test checkout' : 'Buy securely'}</button></article>)}</div>}
+      <section className="site-dark-card mt-6 p-6 sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#fde047]">{paymentTestMode ? 'Payment sandbox' : 'Test shop'}</p>
+        <h2 className="site-display mt-2 text-2xl text-white">{paymentTestMode ? 'Test the checkout safely' : 'Choose your next test'}</h2>
+        <p className="mt-2 text-sm text-[#dfdedf]">{paymentTestMode ? 'Chargily test mode is active. No real money will be charged. Access is added only after a verified test webhook.' : 'Secure checkout. Access is added only after payment is verified.'}</p>
+        {!products.length && <p className="mt-5 rounded-xl bg-white/[0.07] p-5 text-sm text-[#dfdedf]">No tests are currently available for purchase.</p>}
+        {!!products.length && <div className="mt-5 grid gap-3 md:grid-cols-2">{products.map((product) => <article key={product.code} className="rounded-2xl border border-white/15 bg-white/[0.05] p-5"><p className="font-semibold text-white">{product.name}</p><p className="mt-3 text-3xl font-bold tracking-tight text-white">{new Intl.NumberFormat(locale, { style: 'currency', currency: product.currency, maximumFractionDigits: 0 }).format(product.priceMinor / 100)}</p><p className="mt-1 text-sm text-[#dfdedf]/80">{product.maximumAttempts === null ? 'Unlimited attempts' : `${product.maximumAttempts} attempt`}{product.accessDays ? ` · results available for ${product.accessDays} days` : ''}</p><button type="button" disabled={busy !== null} onClick={() => void checkout(product.code)} className="site-btn-light mt-5 disabled:opacity-40">{busy === `checkout:${product.code}` ? 'Opening payment…' : paymentTestMode ? 'Open test checkout' : 'Buy securely'}</button></article>)}</div>}
       </section>
 
-      {!!orders.length && <section className="mt-6 rounded-[2rem] border border-black/[0.07] bg-white p-6 shadow-[0_18px_60px_-42px_rgba(0,0,0,0.35)] sm:p-8"><h2 className="text-2xl font-semibold tracking-tight">Recent orders</h2><div className="mt-4 grid gap-2">{orders.map((order) => <Link href={`/${locale}/account/orders/${order.id}`} key={order.id} className="flex items-center justify-between gap-3 rounded-2xl bg-black/[0.025] px-4 py-3 text-sm"><span>{order.product.name}</span><strong>{statusLabel(order.status)}</strong></Link>)}</div></section>}
+      {!!orders.length && <section className="mt-6 rounded-2xl border border-rule bg-white p-6 shadow-soft sm:p-8"><h2 className="site-display text-2xl text-charcoal">Recent orders</h2><div className="mt-4 grid gap-2">{orders.map((order) => <Link href={`/${locale}/account/orders/${order.id}`} key={order.id} className="flex items-center justify-between gap-3 rounded-xl border border-rule bg-paper px-4 py-3 text-sm text-charcoal transition hover:border-charcoal"><span>{order.product.name}</span><strong>{statusLabel(order.status)}</strong></Link>)}</div></section>}
     </>
   );
 }

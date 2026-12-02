@@ -140,24 +140,24 @@ export default function AuthForm({
   const forMock = continueTo === `/${locale}/mock-test`;
   const previewQuery = forMock ? `?next=${encodeURIComponent(continueTo)}` : '';
   const mockCopy = landing[landingLocale(locale)];
-  const inputClassName = 'h-12 w-full rounded-2xl border border-black/10 bg-black/[0.025] px-4 text-[15px] text-charcoal outline-none transition placeholder:text-black/35 focus:border-crimson/50 focus:bg-white focus:ring-4 focus:ring-crimson/[0.08]';
+  const inputClassName = 'h-12 w-full rounded-xl border border-rule bg-paper/60 px-4 text-[15px] text-charcoal outline-none transition placeholder:text-muted/60 focus:border-crimson focus:bg-white focus:ring-4 focus:ring-crimson/[0.08]';
 
   return (
-    <section className="w-full max-w-[31rem] rounded-[2rem] border border-black/[0.07] bg-white p-6 shadow-[0_24px_80px_-32px_rgba(0,0,0,0.25)] sm:p-10">
+    <section className="w-full max-w-[31rem] rounded-2xl border border-rule bg-white p-6 shadow-soft sm:p-10">
       <Link href={`/${locale}`} className="inline-flex items-center gap-3" aria-label="IELTS Lab Oran home">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-crimson/[0.08]">
+        <span className="grid h-11 w-11 place-items-center rounded-xl bg-crimson/[0.08]">
           <Image src="/ielts-lab-mark.svg" alt="" aria-hidden="true" width={30} height={30} priority draggable={false} />
         </span>
         <span className="leading-none">
-          <strong className="block text-[15px] font-bold tracking-tight">IELTS Lab</strong>
+          <strong className="block text-[15px] font-bold tracking-tight text-charcoal">IELTS Lab</strong>
           <small className="mt-1 block text-[10px] font-bold uppercase tracking-[0.24em] text-crimson">Oran</small>
         </span>
       </Link>
 
-      <div className="mt-9">
+      <div className="mt-8">
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-crimson">{forMock ? mockCopy.mockTitle : copy.eyebrow}</p>
-        <h1 className="mt-3 text-[2rem] font-semibold tracking-[-0.035em] text-charcoal sm:text-[2.25rem]">{copy.title}</h1>
-        <p className="mt-3 max-w-sm text-[15px] leading-6 text-black/55">{forMock ? mockCopy.mockLead : copy.description}</p>
+        <h1 className="site-display mt-3 text-[2rem] text-charcoal sm:text-[2.25rem]">{copy.title}</h1>
+        <p className="mt-3 max-w-sm text-[15px] leading-6 text-muted">{forMock ? mockCopy.mockLead : copy.description}</p>
       </div>
 
       <form onSubmit={submit} className="mt-8 grid gap-4">
@@ -165,45 +165,45 @@ export default function AuthForm({
           <>
             <div className="grid gap-3 sm:grid-cols-2">
               {providers.google && (
-                <button type="button" disabled={pending} onClick={() => void signInWithProvider('google')} className="h-12 rounded-full border border-black/10 bg-white px-4 text-sm font-semibold text-charcoal transition hover:border-black/20 hover:bg-black/[0.02] disabled:opacity-50">
+                <button type="button" disabled={pending} onClick={() => void signInWithProvider('google')} className="site-btn-secondary h-12 px-4 text-sm disabled:opacity-50">
                   {localized.continueGoogle}
                 </button>
               )}
               {providers.facebook && (
-                <button type="button" disabled={pending} onClick={() => void signInWithProvider('facebook')} className="h-12 rounded-full border border-black/10 bg-white px-4 text-sm font-semibold text-charcoal transition hover:border-black/20 hover:bg-black/[0.02] disabled:opacity-50">
+                <button type="button" disabled={pending} onClick={() => void signInWithProvider('facebook')} className="site-btn-secondary h-12 px-4 text-sm disabled:opacity-50">
                   {localized.continueFacebook}
                 </button>
               )}
             </div>
-            <div className="flex items-center gap-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-black/35">
-              <span className="h-px flex-1 bg-black/[0.08]" />
+            <div className="flex items-center gap-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+              <span className="h-px flex-1 bg-rule" />
               {localized.orEmail}
-              <span className="h-px flex-1 bg-black/[0.08]" />
+              <span className="h-px flex-1 bg-rule" />
             </div>
           </>
         )}
         {mode === 'sign-up' && (
           <>
-            <label className="grid gap-2 text-sm font-semibold text-black/75">
+            <label className="grid gap-2 text-sm font-semibold text-charcoal">
               {localized.fullName}
               <input name="fullName" type="text" autoComplete="name" minLength={2} maxLength={120} required className={inputClassName} placeholder={localized.fullNamePlaceholder} />
             </label>
-            <label className="grid gap-2 text-sm font-semibold text-black/75">
+            <label className="grid gap-2 text-sm font-semibold text-charcoal">
               {localized.whatsapp}
               <input name="whatsapp" type="tel" dir="ltr" inputMode="tel" autoComplete="tel" minLength={8} maxLength={24} required className={`${inputClassName} text-start`} placeholder="+213 555 00 00 00" />
-              <span className="text-xs font-normal leading-5 text-black/45">{localized.whatsappHelp}</span>
+              <span className="text-xs font-normal leading-5 text-muted">{localized.whatsappHelp}</span>
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="grid gap-2 text-sm font-semibold text-black/75 sm:col-span-2">
+              <label className="grid gap-2 text-sm font-semibold text-charcoal sm:col-span-2">
                 {localized.wilaya}
                 <select name="wilaya" defaultValue="" required className={inputClassName}>
                   <option value="" disabled>{localized.select}</option>
                   {wilayas.map((wilaya) => <option key={wilaya} value={wilaya}>{wilaya}</option>)}
                 </select>
-                <span className="text-xs font-normal leading-5 text-black/45">{localized.wilayaHelp}</span>
+                <span className="text-xs font-normal leading-5 text-muted">{localized.wilayaHelp}</span>
               </label>
             </div>
-            <label className="grid gap-2 text-sm font-semibold text-black/75">
+            <label className="grid gap-2 text-sm font-semibold text-charcoal">
               {localized.preferredLanguage}
               <select name="preferredLocale" defaultValue={locale} required className={inputClassName}>
                 <option value="en">English</option>
@@ -215,14 +215,14 @@ export default function AuthForm({
         )}
 
         {needsEmail && (
-          <label className="grid gap-2 text-sm font-semibold text-black/75">
+          <label className="grid gap-2 text-sm font-semibold text-charcoal">
             {localized.email}
             <input name="email" type="email" dir="ltr" autoComplete="email" required className={`${inputClassName} text-start`} placeholder="you@example.com" />
           </label>
         )}
 
         {needsPassword && (
-          <label className="grid gap-2 text-sm font-semibold text-black/75">
+          <label className="grid gap-2 text-sm font-semibold text-charcoal">
             {localized.password}
             <input
               name="password"
@@ -237,13 +237,13 @@ export default function AuthForm({
               placeholder={mode === 'sign-in' ? localized.currentPassword : localized.newPassword}
             />
             {mode !== 'sign-in' && (
-              <span className="text-xs font-normal leading-5 text-black/45">{localized.passwordRequirements}</span>
+              <span className="text-xs font-normal leading-5 text-muted">{localized.passwordRequirements}</span>
             )}
           </label>
         )}
 
         {needsConfirmation && (
-          <label className="grid gap-2 text-sm font-semibold text-black/75">
+          <label className="grid gap-2 text-sm font-semibold text-charcoal">
             {localized.confirmPassword}
             <input
               name="confirmPassword"
@@ -261,33 +261,33 @@ export default function AuthForm({
         )}
 
         {mode === 'sign-up' && (
-          <div className="grid gap-3 rounded-2xl bg-black/[0.025] p-4 text-sm text-black/65">
+          <div className="grid gap-3 rounded-xl border border-rule bg-paper p-4 text-sm text-muted">
             <label className="flex items-start gap-3"><input name="termsAccepted" type="checkbox" required className="mt-1 accent-crimson" /><span>{localized.acceptTerms}</span></label>
             <label className="flex items-start gap-3"><input name="privacyAccepted" type="checkbox" required className="mt-1 accent-crimson" /><span>{localized.acceptPrivacy}</span></label>
             <label className="flex items-start gap-3"><input name="marketingAccepted" type="checkbox" className="mt-1 accent-crimson" /><span>{localized.marketing}</span></label>
           </div>
         )}
 
-        <button disabled={pending} className="mt-2 h-12 rounded-full bg-charcoal px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-crimson focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-crimson/20 disabled:cursor-wait disabled:opacity-50">
+        <button disabled={pending} className="site-btn-primary mt-2 h-12 w-full disabled:cursor-wait disabled:opacity-50">
           {pending ? localized.wait : copy.submit}
         </button>
 
         {message && (
-          <p role="status" aria-live="polite" className="rounded-2xl bg-black/[0.035] px-4 py-3 text-sm leading-5 text-black/65">
+          <p role="status" aria-live="polite" className="rounded-xl border border-rule bg-paper px-4 py-3 text-sm leading-5 text-charcoal">
             {message}
           </p>
         )}
       </form>
 
-      <div className="mt-7 border-t border-black/[0.07] pt-6 text-center text-sm text-black/55">
+      <div className="mt-7 border-t border-rule pt-6 text-center text-sm text-muted">
         {mode === 'sign-in' && (
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-            <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-up${previewQuery}`}>{localized.createAccount}</Link>
+            <Link className="font-semibold text-charcoal underline underline-offset-4 decoration-[#b0a9a1] hover:text-crimson hover:decoration-crimson" href={`/${locale}/auth/sign-up${previewQuery}`}>{localized.createAccount}</Link>
             <Link className="hover:text-charcoal" href={`/${locale}/auth/forgot-password`}>{localized.forgotPassword}</Link>
           </div>
         )}
-        {mode === 'sign-up' && <p>{localized.alreadyRegistered} <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-in${previewQuery}`}>{localized.signIn}</Link></p>}
-        {mode === 'forgot-password' && <Link className="font-semibold text-charcoal hover:text-crimson" href={`/${locale}/auth/sign-in${previewQuery}`}>{localized.backToSignIn}</Link>}
+        {mode === 'sign-up' && <p>{localized.alreadyRegistered} <Link className="font-semibold text-charcoal underline underline-offset-4 decoration-[#b0a9a1] hover:text-crimson hover:decoration-crimson" href={`/${locale}/auth/sign-in${previewQuery}`}>{localized.signIn}</Link></p>}
+        {mode === 'forgot-password' && <Link className="font-semibold text-charcoal underline underline-offset-4 decoration-[#b0a9a1] hover:text-crimson hover:decoration-crimson" href={`/${locale}/auth/sign-in${previewQuery}`}>{localized.backToSignIn}</Link>}
       </div>
     </section>
   );

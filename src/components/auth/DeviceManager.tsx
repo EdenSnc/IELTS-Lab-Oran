@@ -142,37 +142,37 @@ export default function DeviceManager({
   }
 
   return (
-    <section className="mt-6 rounded-[2rem] border border-black/[0.07] bg-white p-6 shadow-[0_18px_60px_-42px_rgba(0,0,0,0.35)] sm:p-8">
+    <section className="mt-6 rounded-2xl border border-rule bg-white p-6 shadow-soft sm:p-8">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">Security</p>
-      <h2 className="mt-2 text-2xl font-semibold tracking-tight">Trusted test devices</h2>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-black/50">
+      <h2 className="site-display mt-2 text-2xl text-charcoal">Trusted test devices</h2>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">
         {autoEnrollEligible
           ? 'Your first browser is registered automatically when paid test access becomes active. A second browser requires your confirmation.'
           : 'No device slot is used while your account has no active test access. Your first browser will be registered automatically after access is added.'}
       </p>
 
       {loading ? (
-        <p className="mt-5 rounded-2xl bg-black/[0.025] p-5 text-sm text-black/50">Checking secure access…</p>
+        <p className="mt-5 rounded-xl border border-rule bg-paper p-5 text-sm text-muted">Checking secure access…</p>
       ) : (
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {[1, 2].map((slotNumber) => {
             const slot = slots.find((candidate) => candidate.slotNumber === slotNumber);
             return (
-              <div key={slotNumber} className="rounded-2xl bg-black/[0.025] p-5">
-                <p className="font-semibold">Device {slotNumber}{slot?.id === currentSlotId ? ' · This browser' : ''}</p>
-                <p className="mt-1 text-sm text-black/50">{slot?.label ?? 'Available after test access is active'}</p>
+              <div key={slotNumber} className="rounded-xl border border-rule bg-paper p-5">
+                <p className="font-semibold text-charcoal">Device {slotNumber}{slot?.id === currentSlotId ? ' · This browser' : ''}</p>
+                <p className="mt-1 text-sm text-muted">{slot?.label ?? 'Available after test access is active'}</p>
                 {slot && slot.id !== currentSlotId && (
                   <form className="mt-4 grid gap-2" onSubmit={(event) => void replace(event, slotNumber)}>
-                    <input name="label" aria-label={`New label for device ${slotNumber}`} placeholder="New browser name" maxLength={80} required className="rounded-xl border border-black/15 bg-white px-3 py-2 text-sm" />
+                    <input name="label" aria-label={`New label for device ${slotNumber}`} placeholder="New browser name" maxLength={80} required className="rounded-xl border border-rule bg-white px-3 py-2 text-sm text-charcoal" />
                     {stepUpMethods.emailOtp && (
                       <>
-                        <button type="button" onClick={() => void sendStepUpCode()} className="rounded-full border border-black/15 px-3 py-2 text-sm font-semibold transition hover:border-black/25 hover:bg-white">Send email verification code</button>
-                        <input name="otp" aria-label="Email verification code" inputMode="numeric" autoComplete="one-time-code" placeholder="6-digit code" minLength={6} maxLength={6} required className="rounded-xl border border-black/15 bg-white px-3 py-2 text-sm" />
-                        <button name="stepUpMethod" value="email_otp" className="rounded-full border border-black/15 px-3 py-2 text-sm font-semibold transition hover:border-black/25 hover:bg-white">Replace with email verification</button>
+                        <button type="button" onClick={() => void sendStepUpCode()} className="site-btn-secondary min-h-10 px-3 py-2 text-sm">Send email verification code</button>
+                        <input name="otp" aria-label="Email verification code" inputMode="numeric" autoComplete="one-time-code" placeholder="6-digit code" minLength={6} maxLength={6} required className="rounded-xl border border-rule bg-white px-3 py-2 text-sm text-charcoal" />
+                        <button name="stepUpMethod" value="email_otp" className="site-btn-secondary min-h-10 px-3 py-2 text-sm">Replace with email verification</button>
                       </>
                     )}
-                    {stepUpMethods.aal2 && <button name="stepUpMethod" value="aal2" formNoValidate className="rounded-full border border-black/15 px-3 py-2 text-sm font-semibold transition hover:border-black/25 hover:bg-white">Replace with authenticator verification</button>}
-                    <p className="text-xs leading-5 text-black/40">Replacement immediately revokes this slot’s old test-access token. Each slot can be replaced once every seven days.</p>
+                    {stepUpMethods.aal2 && <button name="stepUpMethod" value="aal2" formNoValidate className="site-btn-secondary min-h-10 px-3 py-2 text-sm">Replace with authenticator verification</button>}
+                    <p className="text-xs leading-5 text-muted">Replacement immediately revokes this slot’s old test-access token. Each slot can be replaced once every seven days.</p>
                   </form>
                 )}
               </div>
@@ -182,12 +182,12 @@ export default function DeviceManager({
       )}
 
       {!loading && autoEnrollEligible && !currentSlotId && slots.length === 1 && (
-        <button onClick={() => void enroll()} className="mt-5 rounded-full bg-charcoal px-4 py-2 text-sm font-semibold text-white transition hover:bg-crimson">
+        <button onClick={() => void enroll()} className="site-btn-primary mt-5">
           Trust this as my second browser
         </button>
       )}
       {!loading && currentSlotId && <p className="mt-4 text-sm font-medium text-emerald-700">This browser can access your protected tests and results.</p>}
-      {message && <p role="status" className="mt-4 text-sm text-black/70">{message}</p>}
+      {message && <p role="status" className="mt-4 text-sm text-charcoal">{message}</p>}
     </section>
   );
 }

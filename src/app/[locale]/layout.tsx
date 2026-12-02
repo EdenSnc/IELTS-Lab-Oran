@@ -60,7 +60,7 @@ export default async function LocaleLayout({
       data-type="service"
       suppressHydrationWarning
     >
-      <body suppressHydrationWarning className="bg-surface text-charcoal selection:bg-crimson selection:text-white antialiased">
+      <body suppressHydrationWarning className="bg-white text-charcoal selection:bg-crimson selection:text-white antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-charcoal focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-crimson"
