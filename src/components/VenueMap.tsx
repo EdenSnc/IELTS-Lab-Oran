@@ -12,7 +12,7 @@ export default function VenueMap({ locale }: { locale: Locale }) {
   return (
     <div className="venue-map">
       <div className="venue-map-frame">
-        <iframe title={t.title} src={VENUE_MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer" allowFullScreen />
+        <iframe title={t.title} src={VENUE_MAP_EMBED_URL} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
       </div>
       <a className="home-link venue-route" href={VENUE_MAP_URL} target="_blank" rel="noopener noreferrer">
         {t.directions}<span aria-hidden="true" className="home-arrow">↗</span>
