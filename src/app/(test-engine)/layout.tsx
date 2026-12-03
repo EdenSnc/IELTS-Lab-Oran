@@ -3,6 +3,7 @@ import { Cairo, Inter } from 'next/font/google';
 import { headers } from 'next/headers';
 import { CANONICAL_ORIGIN } from '@/lib/seo';
 import '../globals.css';
+import '../test-engine.css';
 
 const inter = Inter({
   subsets: ['latin'],

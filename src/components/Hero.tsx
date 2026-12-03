@@ -32,7 +32,7 @@ export default async function Hero() {
         </div>
         <div className="hero-study-visual">
           <Image src="/ieltslab-study-desk.webp" alt={visualAlt[locale]} width={840} height={1050}
-            sizes="(max-width: 760px) 330px, 390px" loading="eager" />
+            sizes="(max-width: 760px) 330px, 390px" priority fetchPriority="high" />
         </div>
       </div>
     </header>

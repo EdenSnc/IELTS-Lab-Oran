@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import instructorPortrait from '../../../public/amine.jpg';
-import Script from 'next/script';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
@@ -63,7 +62,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Facility />
       </main>
       <SiteFooter locale={locale} inlineMap hideReadingSample />
-      <Script src="/assets/moments/moments.js" type="module" strategy="afterInteractive" />
     </div>
   );
 }

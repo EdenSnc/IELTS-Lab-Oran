@@ -47,7 +47,15 @@ export default async function LocaleLayout({
   }
 
   const safeLocale: Locale = locale === 'fr' || locale === 'ar' ? locale : 'en';
-  const messages = await getMessages();
+  const allMessages = await getMessages();
+  // Only serialize namespaces consumed by client components (`useTranslations`) to keep RSC payload lean.
+  const clientMessages = {
+    Navbar: allMessages.Navbar,
+    FAQ: allMessages.FAQ,
+    EventWidget: allMessages.EventWidget,
+    Testimonials: allMessages.Testimonials,
+    TrustBadges: allMessages.TrustBadges,
+  };
   const isRtl = safeLocale === 'ar';
   const fontClass = isRtl ? 'font-cairo' : 'font-sans';
 
@@ -67,7 +75,7 @@ export default async function LocaleLayout({
         >
           {SKIP_LABELS[safeLocale]}
         </a>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <AcquisitionUtmCapture />
           {children}
           <FloatingWidgetClient isFull={getFoundingCohortStatus().isFull} />

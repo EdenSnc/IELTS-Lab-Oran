@@ -4,9 +4,13 @@ import { FormEvent, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { readActiveUtms } from '@/lib/acquisition/utm-client';
-import { ieltsBands, oranToday } from '@/lib/leads/application';
-import { formatCohortBlock, type CohortBlock } from '@/lib/leads/cohort-time-blocks';
-import { directLeadSchema, invalidLeadFields, normalizeLeadPhone } from '@/lib/leads/direct-intake';
+import {
+  formatCohortBlock,
+  ieltsBands,
+  normalizeLeadPhone,
+  oranToday,
+  type CohortBlock,
+} from '@/lib/leads/client-helpers';
 import { shortIntake } from '@/lib/short-intake-copy';
 
 type Locale = 'en' | 'fr' | 'ar';
@@ -285,6 +289,7 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
     let requestTimeout: number | undefined;
 
     try {
+      const { directLeadSchema, invalidLeadFields } = await import('@/lib/leads/direct-intake');
       const fullName = String(form.get('fullName') ?? '').trim();
       const parsed = directLeadSchema.safeParse({
           phone: form.get('phone'), email: form.get('email'), fullName,

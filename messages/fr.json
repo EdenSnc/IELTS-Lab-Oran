@@ -119,7 +119,7 @@
     "q1": "Quelle est la différence entre l'IELTS sur papier et sur ordinateur ?",
     "a1": "Les questions et la notation sont identiques. Sur ordinateur, vous répondez à l’écran en Listening, Reading et Writing. Le Speaking se déroule toujours avec un examinateur. Le British Council en Algérie est passé au format sur ordinateur le 30 avril 2026.",
     "q2": "Combien coûte l’IELTS et comment le payer en Algérie ?",
-    "a2": "Au British Council en Algérie, l’IELTS Academic et General Training coûtent 40 000 DA et le One Skill Retake 25 000 DA. Payez par votre banque ou suivez les consignes du British Council pour le règlement en espèces, qui entraîne un droit de timbre de 1 %.",
+    "a2": "Au British Council en Algérie, l’IELTS Academic et General Training coûtent 40 000 DA, l’IELTS for UKVI 43 400 DA et le One Skill Retake 25 000 DA. Réglez par virement interbancaire depuis votre banque vers HSBC Algérie ou suivez les consignes du British Council pour le dépôt en espèces (droit de timbre de 1 %).",
     "q3": "Cette formation convient-elle aux débutants complets en anglais ?",
     "a3": "Non. La préparation s’adresse aux candidats qui ont déjà un niveau intermédiaire en anglais (environ B1 ou plus). Le cours porte sur les épreuves, le temps et la notation.",
     "q4": "Comment le groupe permet-il un suivi individuel ?",
@@ -127,10 +127,12 @@
     "q5": "Puis-je rejoindre ce programme si je fais face à une échéance imminente pour un visa Capago ou TLScontact ?",
     "a5": "Oui, si les horaires vous conviennent. Indiquez-nous votre échéance, votre niveau actuel et le score visé. Nous vous dirons ce que vous pouvez travailler dans le temps qui vous reste.",
     "q6": "Que couvrent les 5 000 DA du premier groupe ?",
-    "a6": "Les 5 000 DA couvrent environ un mois de préparation en présentiel à CCE School, à Millennium, Oran. Le premier groupe travaille les quatre épreuves en salle de cours, avec des retours individuels en Writing et en Speaking. Nous confirmons les horaires avant l’inscription.",
+    "a6": "Les 5 000 DA du tarif de lancement couvrent environ un mois de préparation en présentiel dans une salle louée à CCE School, Millennium, Oran (local d’accueil temporaire uniquement, non partenaire). Le programme couvre Listening, Reading, Writing et Speaking avec retours individuels. Les horaires sont confirmés avant l’inscription.",
     "q7": "Quand ouvre le Lab et la candidature réserve-t-elle une place ?",
     "a7": "Les candidatures au premier groupe sont ouvertes. La demande est gratuite. Nous vous communiquerons les horaires et les modalités de paiement avant l’inscription. Les huit premières personnes qui règlent les frais réservent leur place.",
-    "a7Full": "Le premier groupe est complet. Vous pouvez candidater au groupe suivant ou demander un cours particulier. La demande est gratuite."
+    "a7Full": "Le premier groupe est complet. Vous pouvez candidater au groupe suivant ou demander un cours particulier. La demande est gratuite.",
+    "q8": "Comment IELTS Lab Oran se distingue-t-il des autres écoles de préparation IELTS à Oran ?",
+    "a8": "Contrairement aux écoles de langues généralistes d’Oran (souvent 15 000 à 35 000 DA en grands groupes sur papier), IELTS Lab Oran est dédié à la préparation IELTS sur ordinateur : groupes limités à 8 candidats maximum, tarif de lancement de 5 000 DA pour la première cohorte, cours particuliers 1-to-1 disponibles, correction ligne par ligne en Writing et Speaking par Amine Senouci (score officiel IELTS Band 8.0, Listening 9.0, certifié TEFL) et un test blanc IELTS Academic gratuit en ligne sur ieltslab.org/fr/mock-test."
   },
   "LeadMagnet": {
     "title": "Pas prêt à vous inscrire ?",

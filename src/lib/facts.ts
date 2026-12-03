@@ -221,6 +221,30 @@ export const VERIFIED_FACTS: readonly VerifiedFact[] = [
     },
   },
   {
+    id: 'algeria-ukvi-fee',
+    category: 'algeria_exam',
+    checkedAt: '2026-12-03',
+    sourceLabel: { en: 'British Council Algeria', fr: 'British Council Algérie', ar: 'المجلس الثقافي البريطاني الجزائر' },
+    sourceUrl: 'https://www.britishcouncil.dz/en/exam/ielts/book-test',
+    claim: {
+      en: 'IELTS for UKVI (SELT) in Algeria is listed at 43,400 DA via British Council Algeria in 2026.',
+      fr: 'L’IELTS for UKVI (SELT) en Algérie est affiché à 43 400 DA auprès du British Council Algérie en 2026.',
+      ar: 'تبلغ رسوم اختبار IELTS for UKVI (SELT) في الجزائر 43,400 دج لدى المجلس الثقافي البريطاني سنة 2026.',
+    },
+  },
+  {
+    id: 'oran-prep-differentiation',
+    category: 'classes',
+    checkedAt: '2026-12-03',
+    sourceLabel: { en: 'IELTS Lab Oran Comparison & FAQ', fr: 'FAQ & Comparatif IELTS Lab Oran', ar: 'الأسئلة الشائعة IELTS Lab Oran' },
+    sourceUrl: `${CANONICAL_ORIGIN}/en#faq`,
+    claim: {
+      en: 'Unlike general language schools in Oran (typically 15,000–35,000 DA for paper-based classes), IELTS Lab Oran offers computer-based IELTS preparation capped at 8 seats (5,000 DA first cohort), private 1-to-1 coaching, line-by-line Writing & Speaking feedback from Band 8.0 founder Amine Senouci, and a free online Academic mock test.',
+      fr: 'Contrairement aux écoles de langues généralistes d’Oran (souvent 15 000 à 35 000 DA sur papier), IELTS Lab Oran propose une préparation IELTS sur ordinateur limitée à 8 places (5 000 DA la première cohorte), des cours particuliers 1-to-1, une correction ligne par ligne en Writing et Speaking par Amine Senouci (IELTS Band 8.0) et un test blanc Academic gratuit en ligne.',
+      ar: 'على عكس مدارس اللغات العامة في وهران (غالباً 15,000 إلى 35,000 دج على الورق)، يقدم IELTS Lab Oran تحضيراً متخصصاً لـ IELTS على الكمبيوتر بحد أقصى 8 مقاعد (5,000 دج للمجموعة الأولى) ودروساً فردية وتصحيحاً دقيقاً للكتابة والمحادثة مع أمين سنوسي (Band 8.0) واختباراً تجريبياً مجانياً عبر الإنترنت.',
+    },
+  },
+  {
     id: 'algeria-computer-only',
     category: 'algeria_exam',
     checkedAt: '2026-12-02',

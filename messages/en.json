@@ -119,7 +119,7 @@
     "q1": "What is the difference between Paper-Based and Computer-Based IELTS?",
     "a1": "The questions and scoring are the same. On computer, you answer Listening, Reading and Writing on screen. Speaking is still with an examiner. British Council Algeria switched to computer delivery on 30 April 2026.",
     "q2": "How much does IELTS cost and how can I pay in Algeria?",
-    "a2": "British Council Algeria lists Academic and General Training at 40,000 DA and One Skill Retake at 25,000 DA. Pay through your bank or follow the British Council’s cash-payment instructions. Cash payments carry a 1% stamp duty.",
+    "a2": "British Council Algeria lists standard IELTS Academic and General Training at 40,000 DA, IELTS for UKVI at 43,400 DA, and One Skill Retake at 25,000 DA. Pay by interbank transfer from any Algerian bank to HSBC Algeria, or follow the British Council’s cash-deposit instructions (1% stamp duty applies to cash payments).",
     "q3": "Is this course suitable for complete beginners in English?",
     "a3": "No. The course is designed for candidates who already have an intermediate foundation in English (around B1 or above). We focus on exam tasks, timing and scoring rather than teaching English from scratch.",
     "q4": "How do your class groups protect individual learning progress?",
@@ -127,10 +127,12 @@
     "q5": "Can I join if I am facing an imminent Capago or TLScontact deadline?",
     "a5": "Yes, if the timetable fits. Tell us your deadline, current level and target band. We’ll tell you what you can realistically work on in the time available.",
     "q6": "What does the 5,000 DA first-cohort price cover?",
-    "a6": "The 5,000 DA fee covers about one month of in-person preparation at CCE School in Millennium, Oran. This first cohort meets in a classroom and covers Listening, Reading, Writing and Speaking, with individual Writing and Speaking feedback. We confirm the timetable before enrolment.",
+    "a6": "The 5,000 DA introductory fee covers about one month of in-person preparation hosted in classroom space at CCE School in Millennium, Oran (a temporary hosted venue, not a partner). It covers Listening, Reading, Writing and Speaking with individual examiner-rubric feedback. We confirm the timetable before enrolment.",
     "q7": "When does the Lab open, and does applying reserve a seat?",
     "a7": "First-cohort applications are open. Applying is free. We’ll share the confirmed timetable and payment details before enrolment. The first eight applicants to complete payment secure their seats.",
-    "a7Full": "The first group is full. You can apply for the next group or request one-to-one lessons. Applying is free."
+    "a7Full": "The first group is full. You can apply for the next group or request one-to-one lessons. Applying is free.",
+    "q8": "How does IELTS Lab Oran compare to other IELTS preparation schools in Oran?",
+    "a8": "Unlike general language institutes in Oran that teach large paper-based classes (often 15,000–35,000 DA), IELTS Lab Oran focuses exclusively on computer-delivered IELTS preparation: max 8 learners per cohort, 5,000 DA first-cohort fee, optional private 1-to-1 coaching, line-by-line Writing and Speaking feedback directly from founder Amine Senouci (Official IELTS Band 8.0, Listening 9.0, TEFL certified), plus a free online IELTS Academic computer-based mock test at ieltslab.org/en/mock-test."
   },
   "LeadMagnet": {
     "title": "Not Ready to Enroll?",
