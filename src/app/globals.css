@@ -223,6 +223,25 @@ body {
   box-shadow: 0 16px 38px rgba(34, 26, 27, 0.1);
 }
 
+@keyframes confirm-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.35);
+    transform: scale(0.94);
+  }
+  65% {
+    box-shadow: 0 0 0 12px rgba(5, 150, 105, 0);
+    transform: scale(1.03);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+    transform: scale(1);
+  }
+}
+
+.animate-confirm-pulse {
+  animation: confirm-pulse 650ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-btn-primary,
   .site-btn-light {
@@ -231,6 +250,9 @@ body {
   .site-btn-primary:hover,
   .site-btn-light:hover {
     transform: none;
+  }
+  .animate-confirm-pulse {
+    animation: none;
   }
 }
 

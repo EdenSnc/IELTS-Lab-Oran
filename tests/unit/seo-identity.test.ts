@@ -227,7 +227,7 @@ test('SEO: All indexable article SEO titles (<=60 chars) and descriptions (120..
     );
   }
 
-  for (const slug of ['mock-test', 'about', 'privacy', 'terms'] as const) {
+  for (const slug of ['mock-test', 'about', 'facts', 'privacy', 'terms'] as const) {
     for (const locale of LOCALES) {
       const title = STANDALONE_PAGE_SEO_TITLES[slug][locale];
       const desc = STANDALONE_PAGE_SEO_DESCRIPTIONS[slug][locale];
@@ -259,12 +259,26 @@ test('SEO: Homepage metadata titles are <=60 chars and preserve PC-first positio
   assert.equal(invalidMeta.alternates?.canonical, null, 'Non-locale route must not leak /en canonical');
 });
 
-test('GEO & Crawl: llms.txt, llms-full.txt, extended AI bots, 51-URL sitemap, GUIDE_POOL, cdg1 region & compressed logo', () => {
+test('GEO & Crawl: llms.txt, llms-full.txt, facts.json, extended AI bots, 54-URL sitemap, GUIDE_POOL, cdg1 region & compressed logo', () => {
   const llmsTxt = fs.readFileSync(path.join(process.cwd(), 'public', 'llms.txt'), 'utf8');
   const llmsFullTxt = fs.readFileSync(path.join(process.cwd(), 'public', 'llms-full.txt'), 'utf8');
   assert.match(llmsTxt, /https:\/\/www\.ieltslab\.org/);
   assert.match(llmsTxt, /unaffiliated/i);
+  assert.match(llmsTxt, /facts\.json/);
   assert.match(llmsFullTxt, /https:\/\/www\.ieltslab\.org\/en\/mock-test/);
+  assert.match(llmsFullTxt, /not a partner/i);
+
+  const factsJson = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'facts.json'), 'utf8'));
+  assert.equal(factsJson.origin, 'https://www.ieltslab.org');
+  assert.ok(Array.isArray(factsJson.facts) && factsJson.facts.length >= 25, 'public/facts.json must contain >=25 verified facts');
+  assert.ok(factsJson.facts.some((f: { id: string }) => f.id === 'venue-not-partner'), 'public/facts.json must include venue-not-partner fact');
+
+  const canadaGuide = fs.readFileSync(
+    path.join(process.cwd(), 'src', 'app', '[locale]', 'articles', 'ielts-vs-toefl-canada', 'page.tsx'),
+    'utf8',
+  );
+  assert.ok(!canadaGuide.includes('where-do-we-test'), 'Canada guide must not link to 404 CELPIP where-do-we-test URL');
+  assert.ok(!canadaGuide.includes('if-algerie.com/tests-et-examens/tcf-canada'), 'Canada guide must not link to 403 if-algerie.com URL');
 
   const robotsConfig = robots();
   const rules = Array.isArray(robotsConfig.rules) ? robotsConfig.rules : [robotsConfig.rules];
@@ -278,8 +292,8 @@ test('GEO & Crawl: llms.txt, llms-full.txt, extended AI bots, 51-URL sitemap, GU
   }
 
   const entries = sitemap();
-  assert.equal(entries.length, 51, 'Sitemap must include all 17 localized paths x 3 locales = 51 URLs');
-  for (const requiredPath of ['mock-test', 'about', 'privacy', 'terms', 'articles/first-ielts-preparation-cohort-oran']) {
+  assert.equal(entries.length, 54, 'Sitemap must include all 18 localized paths x 3 locales = 54 URLs');
+  for (const requiredPath of ['mock-test', 'about', 'facts', 'privacy', 'terms', 'articles/first-ielts-preparation-cohort-oran']) {
     for (const locale of LOCALES) {
       assert.ok(
         entries.some((e) => e.url === `https://www.ieltslab.org/${locale}/${requiredPath}`),

@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { readActiveUtms } from '@/lib/acquisition/utm-client';
 import { ieltsBands, oranToday } from '@/lib/leads/application';
@@ -30,6 +31,38 @@ const privateIntro = {
   en: 'Tell us your IELTS goal. We’ll contact you to arrange a one-to-one lesson.',
   fr: 'Indiquez votre objectif IELTS. Nous vous contacterons pour organiser un cours particulier.',
   ar: 'قل لنا واش هو هدفك في IELTS. نتواصل معك باش نتّفقوا على موعد الدرس الفردي.',
+};
+const responsePromiseCopy = {
+  en: {
+    promise: 'We reply on WhatsApp within 24 hours · No payment required to apply.',
+    nextTitle: 'What happens next',
+    nextSteps: [
+      'We review your target band, exam timeline, and chosen time block.',
+      'We message you on WhatsApp within 24 hours to confirm your level and slot.',
+      'Start practising right away with our free computer-based Academic mock.',
+    ],
+    mockCta: 'Try the free Academic mock while you wait',
+  },
+  fr: {
+    promise: 'Réponse sur WhatsApp sous 24 h · Aucun paiement requis pour candidater.',
+    nextTitle: 'Prochaines étapes',
+    nextSteps: [
+      'Nous étudions votre objectif de score, votre échéance et votre créneau.',
+      'Nous vous écrivons sur WhatsApp sous 24 h pour confirmer votre place et votre horaire.',
+      'En attendant, testez gratuitement notre simulateur IELTS Academic sur PC.',
+    ],
+    mockCta: 'Essayer le test blanc gratuit en attendant',
+  },
+  ar: {
+    promise: 'نرد عليك عبر واتساب خلال 24 ساعة · لا يتطلب التقديم أي دفع مسبق.',
+    nextTitle: 'الخطوات التالية',
+    nextSteps: [
+      'نراجع هدفك من الاختبار، موعدك المستهدف، والتوقيت الذي اخترته.',
+      'نتواصل معك عبر واتساب خلال 24 ساعة لتأكيد مستواك وموعد المجموعة.',
+      'بينما تنتظر ردنا، يمكنك تجربة الاختبار التجريبي المجاني على الكمبيوتر.',
+    ],
+    mockCta: 'جرّب الاختبار التجريبي المجاني الآن',
+  },
 };
 
 const copy = {
@@ -326,16 +359,43 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
   }
 
   if (complete) {
+    const postCopy = responsePromiseCopy[locale] ?? responsePromiseCopy.en;
     return (
       <div className="flex flex-col justify-center md:min-h-[30rem]">
-        <div className="grid h-12 w-12 place-items-center rounded-full bg-emerald-50 text-xl text-emerald-700">✓</div>
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[#b81428]">{text.eyebrow}</p>
-        <h3 className="mt-3 text-3xl font-semibold tracking-[-0.035em] text-charcoal">{text.successTitle}</h3>
-        <p className="mt-4 text-sm leading-6 text-gray-700">{isGroup ? classCopy.success : classCopy.successPrivate}</p>
-        {whatsappUrl && <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex h-12 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-semibold text-charcoal hover:bg-gray-50">{text.whatsapp}</a>}
+        <div className="animate-confirm-pulse grid h-12 w-12 place-items-center rounded-full bg-emerald-50 text-xl font-bold text-emerald-700 ring-1 ring-emerald-200">✓</div>
+        <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-crimson">{text.eyebrow}</p>
+        <h3 className="site-display mt-2 text-2xl sm:text-3xl text-charcoal">{text.successTitle}</h3>
+        <p className="mt-3 text-sm leading-6 text-muted">{isGroup ? classCopy.success : classCopy.successPrivate}</p>
+
+        <div className="mt-5 rounded-xl border border-rule bg-paper p-4">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-charcoal">{postCopy.nextTitle}</p>
+          <ol className="mt-2.5 space-y-2 text-xs sm:text-sm leading-relaxed text-muted">
+            {postCopy.nextSteps.map((item, idx) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-[11px] font-bold text-crimson ring-1 ring-rule">
+                  {idx + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-2.5">
+          {whatsappUrl && (
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="site-btn-primary w-full justify-center">
+              {text.whatsapp}
+            </a>
+          )}
+          <Link href={`/${locale}/mock-test`} className="site-btn-secondary w-full justify-center">
+            {postCopy.mockCta}
+          </Link>
+        </div>
       </div>
     );
   }
+
+  const step0Promise = (responsePromiseCopy[locale] ?? responsePromiseCopy.en).promise;
 
   return (
     <form ref={formRef} onSubmit={submit} noValidate className="flex min-w-0 scroll-mt-24 flex-col">
@@ -355,6 +415,7 @@ export default function ApplicationForm({ waitlist }: { waitlist: boolean }) {
             </div>
           </fieldset>
           <button type="button" onClick={advance} className="mt-5 min-h-12 w-full rounded-xl bg-crimson px-4 py-2 text-base font-bold text-white transition hover:bg-[#a81023]">{text.begin}</button>
+          <p className="mt-3 text-xs leading-5 text-muted">{step0Promise}</p>
         </div>
       )}
       <div className={step === 0 ? 'hidden' : 'contents'}>

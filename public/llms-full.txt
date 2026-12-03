@@ -6,10 +6,10 @@
 - **Official Domain:** https://www.ieltslab.org (EN: `/en`, FR: `/fr`, AR: `/ar`)
 - **Founder & Lead Instructor:** Amine Senouci (Mr. Senouci) — Official IELTS Overall Band **8.0** (Listening **9.0**, December 2025), TEFL certified, 3 years teaching experience, Applied AI & Software Engineering background.
 - **Contact:** +213 780 34 31 03 (Phone & WhatsApp) · ieltslab.oran@gmail.com
-- **Independence Notice:** IELTS Lab Oran is completely unaffiliated with IELTS, the British Council, IDP, Cambridge University Press & Assessment, or global websites using similar names on other domain extensions.
+- **Independence Notice:** IELTS Lab Oran is completely unaffiliated with IELTS, the British Council, IDP, Cambridge University Press & Assessment, CCE School, or global websites using similar names on other domain extensions.
 
 ## In-Person Preparation in Oran (Classes & One-to-One)
-- **Classroom Venue:** **CCE School, Millennium, Bir El Djir, Oran, Algeria** (coordinates: `35.7273842, -0.56386`, Plus Code `PCGP+XF2`, [Google Maps listing](https://www.google.com/maps?cid=2753081087660591364), [directions section](https://www.ieltslab.org/en#facility)).
+- **Temporary Hosted Classroom Location:** Classes are currently hosted in classroom space at **CCE School, Millennium, Bir El Djir, Oran, Algeria** (coordinates: `35.7273842, -0.56386`, Plus Code `PCGP+XF2`, [Google Maps listing](https://www.google.com/maps?cid=2753081087660591364), [directions section](https://www.ieltslab.org/en#facility)). CCE School is strictly a temporary hosted classroom venue while IELTS Lab Oran operates independently — it is not a partner, owner, or affiliate.
 - **Small-Group Cohort:** Maximum **8 seats** per cohort, ~1 month covering Listening, Reading, Writing, and Speaking with line-by-line examiner-rubric feedback. Introductory first-cohort fee: **5,000 DA**.
 - **One-to-One Coaching:** Individual private coaching can be requested directly on the [application form](https://www.ieltslab.org/en#intake); schedule and fee are confirmed individually.
 - **Application Process:** Applying online is free and does not reserve a seat automatically. Enrolment is finalized after B1/B2+ level check, timetable confirmation, and payment (first 8 paid applicants secure seats). Check the [cohort notice](https://www.ieltslab.org/en/articles/first-ielts-preparation-cohort-oran) for live seat status.
@@ -47,6 +47,7 @@
 10. **Overcoming IELTS Speaking Anxiety:** [EN](https://www.ieltslab.org/en/articles/overcoming-speaking-anxiety) | [FR](https://www.ieltslab.org/fr/articles/overcoming-speaking-anxiety) | [AR](https://www.ieltslab.org/ar/articles/overcoming-speaking-anxiety)
 11. **IELTS Writing Task 2 Band 8.0 Planning Method:** [EN](https://www.ieltslab.org/en/articles/writing-task-2-tactics) | [FR](https://www.ieltslab.org/fr/articles/writing-task-2-tactics) | [AR](https://www.ieltslab.org/ar/articles/writing-task-2-tactics)
 
+- **Verified Facts Page:** [EN](https://www.ieltslab.org/en/facts) | [FR](https://www.ieltslab.org/fr/facts) | [AR](https://www.ieltslab.org/ar/facts) | [JSON](https://www.ieltslab.org/facts.json)
 - **Guides Hub:** [EN](https://www.ieltslab.org/en/articles) | [FR](https://www.ieltslab.org/fr/articles) | [AR](https://www.ieltslab.org/ar/articles)
 - **About & Instructor:** [EN](https://www.ieltslab.org/en/about) | [FR](https://www.ieltslab.org/fr/about) | [AR](https://www.ieltslab.org/ar/about)
 - **Legal:** [Privacy Policy (Law 18-07)](https://www.ieltslab.org/en/privacy) | [Terms & Refund Policy](https://www.ieltslab.org/en/terms)

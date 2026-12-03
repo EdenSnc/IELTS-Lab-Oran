@@ -197,7 +197,20 @@ export default function AssessmentDashboard({
           <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">Progress</p><h2 className="site-display mt-2 text-2xl text-charcoal">Your tests</h2><p className="mt-2 text-sm text-muted">Resume active work or open a stored result.</p></div>
           <Link href="/speaking" className="site-btn-secondary">Speaking appointments</Link>
         </div>
-        {!attempts.length && <p className="mt-5 rounded-xl border border-rule bg-paper p-5 text-sm text-muted">No test attempts yet. Your active tests will appear here.</p>}
+        {!attempts.length && (
+          <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-xl border border-rule bg-paper p-5 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3.5">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rule bg-white text-crimson" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-charcoal">No test attempts yet</p>
+                <p className="mt-1 text-sm text-muted">Start our free computer-based IELTS Academic mock or launch an unlocked test below to see your progress here.</p>
+              </div>
+            </div>
+            <Link href={`/${locale}/mock-test`} className="site-btn-primary shrink-0">Try free mock test</Link>
+          </div>
+        )}
         <div className="mt-5 grid gap-3">
           {attempts.map((attempt) => (
             <article key={attempt.id} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-rule p-5">
@@ -216,7 +229,20 @@ export default function AssessmentDashboard({
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-crimson">Access</p>
         <h2 className="site-display mt-2 text-2xl text-charcoal">Available tests</h2>
         <p className="mt-2 text-sm text-muted">Start a test included with your current access.</p>
-        {!entitlements.length && <p className="mt-5 rounded-xl border border-rule bg-paper p-5 text-sm text-muted">You do not have active test access yet.</p>}
+        {!entitlements.length && (
+          <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-xl border border-rule bg-paper p-5 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3.5">
+              <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rule bg-white text-charcoal" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-charcoal">No active test pack yet</p>
+                <p className="mt-1 text-sm text-muted">Purchase a test pack below or apply for an in-person Oran cohort to unlock full simulated mock access.</p>
+              </div>
+            </div>
+            <Link href={`/${locale}#intake`} className="site-btn-secondary shrink-0">Apply for Oran cohort</Link>
+          </div>
+        )}
         <div className="mt-5 grid gap-4">
           {entitlements.map((entitlement) => {
             const remaining = entitlement.maximumAttempts === null ? 'Unlimited attempts' : `${Math.max(0, entitlement.maximumAttempts - entitlement.attemptsUsed)} attempt(s) remaining`;

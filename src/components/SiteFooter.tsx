@@ -16,6 +16,7 @@ const FOOTER_COPY: Record<
     mockTest: string;
     freeSample: string;
     about: string;
+    facts: string;
     privacy: string;
     terms: string;
   }
@@ -36,6 +37,7 @@ const FOOTER_COPY: Record<
     mockTest: 'Online Academic Mock Test',
     freeSample: 'Free Reading Sample (5 Qs)',
     about: 'About & Instructor',
+    facts: 'Verified Facts (2026)',
     privacy: 'Privacy Policy (Law 18-07)',
     terms: 'Terms & Refund Policy',
   },
@@ -55,6 +57,7 @@ const FOOTER_COPY: Record<
     mockTest: 'Test blanc Academic en ligne',
     freeSample: 'Échantillon Reading gratuit',
     about: 'À propos & Formateur',
+    facts: 'Faits vérifiés (2026)',
     privacy: 'Confidentialité (Loi 18-07)',
     terms: 'Conditions & Remboursement',
   },
@@ -74,6 +77,7 @@ const FOOTER_COPY: Record<
     mockTest: 'اختبار IELTS التجريبي عبر الإنترنت',
     freeSample: 'عينة القراءة المجانية',
     about: 'من نحن والمدرب',
+    facts: 'الحقائق الموثقة (2026)',
     privacy: 'سياسة الخصوصية (القانون 18-07)',
     terms: 'الشروط وسياسة الاسترجاع',
   },
@@ -182,6 +186,11 @@ export default async function SiteFooter({ locale: localeProp, inlineMap = false
               <li>
                 <Link href="/about" className="transition-colors hover:text-crimson">
                   {copy.about}
+                </Link>
+              </li>
+              <li>
+                <Link href="/facts" className="transition-colors hover:text-crimson">
+                  {copy.facts}
                 </Link>
               </li>
               <li>

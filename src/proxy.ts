@@ -13,6 +13,38 @@ const environment = parsePublicEnvironment(process.env);
 
 const BOTID_PROXY_SEGMENT = '149e9513-01fa-4fb0-aad4-566afd725d1b';
 
+const AI_FETCHERS: ReadonlyArray<{ token: string; bot: string; kind: 'live_assistant' | 'crawler' }> = [
+  { token: 'chatgpt-user', bot: 'ChatGPT-User', kind: 'live_assistant' },
+  { token: 'oai-searchbot', bot: 'OAI-SearchBot', kind: 'crawler' },
+  { token: 'claude-user', bot: 'Claude-User', kind: 'live_assistant' },
+  { token: 'claude-searchbot', bot: 'Claude-SearchBot', kind: 'crawler' },
+  { token: 'perplexity-user', bot: 'Perplexity-User', kind: 'live_assistant' },
+  { token: 'perplexitybot', bot: 'PerplexityBot', kind: 'crawler' },
+  { token: 'duckassistbot', bot: 'DuckAssistBot', kind: 'live_assistant' },
+  { token: 'mistralai-user', bot: 'MistralAI-User', kind: 'live_assistant' },
+];
+
+function detectAiFetcher(userAgent: string | null) {
+  if (!userAgent) return null;
+  const lower = userAgent.toLowerCase();
+  // Never serve markdown variant to Googlebot, Bingbot, or standard browsers.
+  if (lower.includes('googlebot') || lower.includes('bingbot')) return null;
+  for (const entry of AI_FETCHERS) {
+    if (lower.includes(entry.token)) {
+      return entry;
+    }
+  }
+  return null;
+}
+
+function prefersMarkdown(acceptHeader: string | null): boolean {
+  if (!acceptHeader) return false;
+  const lower = acceptHeader.toLowerCase();
+  if (!lower.includes('text/markdown')) return false;
+  // Respect explicit markdown negotiation (e.g. `Accept: text/markdown` or `text/markdown, text/plain`).
+  return !lower.includes('text/html');
+}
+
 function rtcConnectSources() {
   if (!process.env.LIVEKIT_URL) return [];
   const url = new URL(process.env.LIVEKIT_URL);
@@ -126,9 +158,40 @@ export default async function proxy(request: NextRequest) {
     response = NextResponse.redirect(destination, 308);
   } else if (isLocalizedRoute) {
     const subPath = segments.slice(2).join('/');
+    const aiFetcher = detectAiFetcher(request.headers.get('user-agent'));
+    const wantsMarkdown =
+      request.method === 'GET' &&
+      isIndexableLocalizedPath(subPath) &&
+      (aiFetcher !== null || prefersMarkdown(request.headers.get('accept')));
+
+    if (wantsMarkdown) {
+      const markdownUrl = request.nextUrl.clone();
+      markdownUrl.pathname = '/api/markdown';
+      markdownUrl.searchParams.set('locale', firstSegment);
+      markdownUrl.searchParams.set('path', subPath);
+      markdownUrl.searchParams.set('rewritten', '1');
+      if (process.env.NODE_ENV === 'production') {
+        console.info(
+          JSON.stringify({
+            event: 'ai_bot_visit',
+            bot: aiFetcher?.bot ?? 'markdown-client',
+            kind: aiFetcher?.kind ?? 'explicit_accept',
+            locale: firstSegment,
+            path: subPath ? `/${subPath}` : '/',
+            format: 'markdown',
+            ts: new Date().toISOString(),
+          }),
+        );
+      }
+      const mdResponse = NextResponse.rewrite(markdownUrl);
+      mdResponse.headers.set('Vary', 'Accept, User-Agent');
+      return mdResponse;
+    }
+
     const i18nResponse = handleI18nRouting(request);
     if (isIndexableLocalizedPath(subPath)) {
       response = alignXDefaultWithEnglish(i18nResponse);
+      response.headers.append('Vary', 'Accept, User-Agent');
     } else {
       // Never emit Link hreflang headers on private, noindex, or 404 localized URLs.
       i18nResponse.headers.delete('Link');

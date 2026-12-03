@@ -344,7 +344,6 @@ export default async function ArticlePage() {
           </h2>
           <div className="not-prose grid gap-5 md:grid-cols-2">
             <section className="relative overflow-hidden rounded-2xl bg-charcoal p-7 text-white">
-              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-crimson/15 blur-3xl" />
               <div className="relative">
                 <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-crimson">
                   {t.english}
@@ -470,7 +469,6 @@ export default async function ArticlePage() {
           </div>
 
           <div className="not-prose group relative mt-16 flex flex-col items-center justify-between gap-8 overflow-hidden rounded-2xl border border-rule bg-paper p-8 md:flex-row md:p-10">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-crimson/5 blur-3xl transition-colors duration-500 group-hover:bg-crimson/10" />
             <div className="relative z-10 md:w-2/3">
               <h2 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h2>
               <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>

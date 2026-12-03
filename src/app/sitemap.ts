@@ -12,6 +12,7 @@ import {
 const LAST_MODIFIED: Record<IndexableLocalizedPath, string> = {
   '': '2026-12-02',
   about: '2026-12-02',
+  facts: '2026-12-02',
   'mock-test': '2026-12-02',
   privacy: '2026-12-02',
   terms: '2026-12-02',
@@ -39,8 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
           ? 1
           : path === 'mock-test' || path === 'articles'
             ? 0.9
-            : path === 'about'
-              ? 0.8
+            : path === 'about' || path === 'facts'
+            ? 0.8
               : path === 'privacy' || path === 'terms'
                 ? 0.4
                 : 0.7;

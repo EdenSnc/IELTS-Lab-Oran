@@ -52,7 +52,7 @@ export default function LocalSchema({ locale = 'en' }: { locale?: Locale }) {
         '@type': 'Place',
         ...venue,
         name: VENUE_NAME,
-        description: t.place,
+        description: `Hosted classroom venue in ${t.place} (independent rented classroom space; not a partner of IELTS Lab Oran)`,
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Millennium, Bir El Djir',

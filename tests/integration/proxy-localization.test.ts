@@ -86,9 +86,35 @@ test('Proxy strips Link hreflang on 404/private paths, sets X-Robots-Tag, rewrit
   assert.equal(sampleArRes.headers.get('x-robots-tag'), 'noindex, nofollow');
 
   for (const locale of ['en', 'fr', 'ar']) {
-    for (const newSlug of ['mock-test', 'about', 'privacy', 'terms', 'articles/first-ielts-preparation-cohort-oran']) {
+    for (const newSlug of ['mock-test', 'about', 'facts', 'privacy', 'terms', 'articles/first-ielts-preparation-cohort-oran']) {
       const okRes = await proxy(new NextRequest(`https://www.ieltslab.org/${locale}/${newSlug}`));
       assert.match(okRes.headers.get('link') ?? '', /hreflang="x-default"/);
     }
   }
+});
+
+test('Proxy rewrites AI search fetchers and Accept: text/markdown requests to /api/markdown, never Googlebot or browsers', async () => {
+  const { default: proxy } = await import('../../src/proxy');
+
+  const chatGptRes = await proxy(
+    new NextRequest('https://www.ieltslab.org/en/facts', {
+      headers: { 'user-agent': 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0' },
+    }),
+  );
+  assert.match(chatGptRes.headers.get('x-middleware-rewrite') ?? '', /\/api\/markdown\?locale=en&path=facts&rewritten=1/);
+
+  const acceptMdRes = await proxy(
+    new NextRequest('https://www.ieltslab.org/fr', {
+      headers: { accept: 'text/markdown' },
+    }),
+  );
+  assert.match(acceptMdRes.headers.get('x-middleware-rewrite') ?? '', /\/api\/markdown\?locale=fr&path=&rewritten=1/);
+
+  const googlebotRes = await proxy(
+    new NextRequest('https://www.ieltslab.org/en/facts', {
+      headers: { 'user-agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' },
+    }),
+  );
+  assert.equal(googlebotRes.headers.get('x-middleware-rewrite'), null);
+  assert.match(googlebotRes.headers.get('link') ?? '', /hreflang="x-default"/);
 });

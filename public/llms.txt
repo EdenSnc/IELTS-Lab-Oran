@@ -10,7 +10,8 @@
 - [All 11 Verified IELTS Algeria Guides](https://www.ieltslab.org/en/articles) — Registration, 40,000 DA fee, computer delivery, One Skill Retake, Canada Express Entry CLB, UK/France/Italy visas.
 
 ## Key Reference & Disambiguation
+- [Verified Facts Page (28 Sourced Facts)](https://www.ieltslab.org/en/facts) | [Machine-Readable JSON (`/facts.json`)](https://www.ieltslab.org/facts.json)
 - [Full Machine-Readable Reference (`llms-full.txt`)](https://www.ieltslab.org/llms-full.txt)
 - [XML Sitemap](https://www.ieltslab.org/sitemap.xml)
-- Preparation classroom venue: **CCE School, Millennium, Bir El Djir, Oran** (distinct from the official British Council Oran exam centre at Imtiyaz El Djazair, Hai Ibn Sina).
-- IELTS Lab Oran operates exclusively at https://www.ieltslab.org and is completely unaffiliated with IELTS, the British Council, IDP, Cambridge University Press & Assessment, or similarly named websites on other domain extensions.
+- Temporary hosted classroom location: **CCE School, Millennium, Bir El Djir, Oran** (rented/shared local venue only — CCE School is not a partner, owner, or co-operator of IELTS Lab Oran, and is distinct from the official British Council Oran exam centre at Imtiyaz El Djazair, Hai Ibn Sina).
+- IELTS Lab Oran operates exclusively at https://www.ieltslab.org and is completely unaffiliated with IELTS, the British Council, IDP, Cambridge University Press & Assessment, CCE School, or similarly named websites on other domain extensions.

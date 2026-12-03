@@ -182,7 +182,6 @@ export default async function ArticlePage() {
             <div className="space-y-8 my-12 not-prose">
               {sections.map((section, i) => (
                 <div key={i} className="bg-white border border-rule p-8 rounded-2xl shadow-sm hover:shadow-lg transition-all relative overflow-hidden group">
-                  <div className="absolute -right-4 -top-4 w-24 h-24 bg-crimson/5 rounded-full blur-xl group-hover:bg-crimson/10 transition-colors z-0" />
                   <div className="relative z-10 flex flex-col md:flex-row gap-6 items-start">
                     <div className="w-16 h-16 bg-charcoal text-white rounded-2xl flex items-center justify-center font-black text-2xl shrink-0 shadow-md transform group-hover:rotate-6 transition-transform">
                       {i + 1}
@@ -235,7 +234,6 @@ export default async function ArticlePage() {
             </div>
 
             <div className="bg-paper p-8 md:p-10 rounded-2xl mt-16 border border-rule flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-crimson/5 rounded-full blur-3xl -mr-10 -mt-10 transition-all duration-500 group-hover:bg-crimson/10 pointer-events-none" />
               <div className="relative z-10 md:w-2/3">
                 <h3 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h3>
                 <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>

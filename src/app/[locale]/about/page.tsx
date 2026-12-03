@@ -52,7 +52,7 @@ const COPY: Record<
       'IELTS Lab Oran (https://www.ieltslab.org) is an independent IELTS preparation centre in Millennium, Oran, Algeria, pairing small-group 8-seat coaching with a proprietary computer-delivered IELTS Academic simulation platform.',
     entityNoteTitle: 'Official Identity & Independence Notice',
     entityNoteBody:
-      'IELTS Lab Oran operates exclusively at https://www.ieltslab.org in Millennium, Oran, Algeria, and is completely unaffiliated with global IELTS SaaS websites on other domain extensions, as well as unaffiliated with the British Council, IDP, or Cambridge University Press & Assessment.',
+      'IELTS Lab Oran operates exclusively at https://www.ieltslab.org in Millennium, Oran, Algeria, and is completely unaffiliated with global IELTS SaaS websites on other domain extensions, as well as unaffiliated with the British Council, IDP, or Cambridge University Press & Assessment. In-person classes are currently hosted in classroom space at CCE School (Millennium, Oran); CCE School is strictly a temporary venue location, not a partner or co-operator.',
     instructorTitle: 'Amine Senouci (Mr. Senouci)',
     instructorSubtitle: 'Founder & Lead IELTS Instructor',
     instructorBio: [
@@ -106,7 +106,7 @@ const COPY: Record<
       'IELTS Lab Oran (https://www.ieltslab.org) est un centre indépendant de préparation à l’IELTS situé à Millennium, Oran, Algérie, alliant des cours en petit groupe de 8 places et une plateforme en ligne de simulation IELTS Academic sur ordinateur.',
     entityNoteTitle: 'Identité officielle et indépendance',
     entityNoteBody:
-      'IELTS Lab Oran opère exclusivement sur https://www.ieltslab.org à Millennium, Oran et n’a aucun lien avec les plateformes internationales utilisant d’autres extensions de domaine, ni avec le British Council, IDP ou Cambridge University Press & Assessment.',
+      'IELTS Lab Oran opère exclusivement sur https://www.ieltslab.org à Millennium, Oran et n’a aucun lien avec les plateformes internationales utilisant d’autres extensions de domaine, ni avec le British Council, IDP ou Cambridge University Press & Assessment. Les cours en présentiel ont actuellement lieu dans une salle hébergée à CCE School (Millennium, Oran) : CCE School est uniquement un lieu d’accueil temporaire, sans partenariat ni affiliation.',
     instructorTitle: 'Amine Senouci (Mr. Senouci)',
     instructorSubtitle: 'Fondateur & Formateur IELTS Principal',
     instructorBio: [
@@ -160,7 +160,7 @@ const COPY: Record<
       'مركز IELTS Lab Oran (https://www.ieltslab.org) هو جهة تحضير مستقلة لاختبار الايلتس في ميلينيوم، وهران، الجزائر، يجمع بين التدريب الحضوري المصغّر (8 مقاعد فقط) ومنصة محاكاة رقمية لاختبار IELTS Academic على الكمبيوتر.',
     entityNoteTitle: 'تنويه الهوية الرسمية والاستقلالية',
     entityNoteBody:
-      'يعمل مركز IELTS Lab Oran حصرياً عبر النطاق الرسمي https://www.ieltslab.org في ميلينيوم، وهران، الجزائر، وهو غير تابع لأي مواقع دولية تحمل أسماء مشابهة على نطاقات أخرى، كما أنه جهة مستقلة غير تابعة للمجلس الثقافي البريطاني أو IDP أو جامعة كامبريدج.',
+      'يعمل مركز IELTS Lab Oran حصرياً عبر النطاق الرسمي https://www.ieltslab.org في ميلينيوم، وهران، الجزائر، وهو غير تابع لأي مواقع دولية تحمل أسماء مشابهة على نطاقات أخرى، كما أنه جهة مستقلة غير تابعة للمجلس الثقافي البريطاني أو IDP أو جامعة كامبريدج. تُقام الدروس الحضورية حالياً في قاعة مستضافة بمدرسة CCE School (ميلينيوم، وهران) كموقع مؤقت فقط، وليست CCE School شريكاً أو مشغّلاً لـ IELTS Lab Oran.',
     instructorTitle: 'أمين سنوسي (Mr. Senouci)',
     instructorSubtitle: 'المؤسس والمدرب الرئيسي لاختبار IELTS',
     instructorBio: [

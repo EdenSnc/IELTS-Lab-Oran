@@ -31,6 +31,7 @@ export type Locale = (typeof LOCALES)[number];
 export const INDEXABLE_LOCALIZED_PATHS = [
   '',
   'about',
+  'facts',
   'mock-test',
   'privacy',
   'terms',
@@ -317,7 +318,7 @@ export const HOMEPAGE_SEO_DESCRIPTIONS: Record<Locale, string> = {
   ar: 'تحضير حضوري لاختبار IELTS على الكمبيوتر في ميلينيوم، وهران. دروس في مجموعات من ثمانية أو دروس فردية، مع ملاحظات على الكتابة والمحادثة.',
 };
 
-export type StandalonePageSlug = 'mock-test' | 'about' | 'privacy' | 'terms';
+export type StandalonePageSlug = 'mock-test' | 'about' | 'facts' | 'privacy' | 'terms';
 
 export const STANDALONE_PAGE_SEO_TITLES: Record<StandalonePageSlug, Record<Locale, string>> = {
   'mock-test': {
@@ -329,6 +330,11 @@ export const STANDALONE_PAGE_SEO_TITLES: Record<StandalonePageSlug, Record<Local
     en: 'About IELTS Lab Oran & Amine Senouci (Band 8.0) | Oran',
     fr: 'À propos d’IELTS Lab Oran & Amine Senouci (Band 8.0)',
     ar: 'من نحن والمدرب أمين سنوسي (Band 8.0) | IELTS Lab Oran',
+  },
+  facts: {
+    en: 'Verified Facts: IELTS Lab Oran & IELTS Algeria (2026)',
+    fr: 'Faits vérifiés : IELTS Lab Oran & IELTS Algérie (2026)',
+    ar: 'حقائق موثقة: IELTS Lab Oran واختبار IELTS بالجزائر',
   },
   privacy: {
     en: 'Privacy Policy (Algeria Law 18-07) | IELTS Lab Oran',
@@ -352,6 +358,11 @@ export const STANDALONE_PAGE_SEO_DESCRIPTIONS: Record<StandalonePageSlug, Record
     en: 'Meet Amine Senouci (Official IELTS Band 8.0, Listening 9.0, TEFL) and discover IELTS Lab Oran in Millennium, Oran: 8-seat coaching & simulation.',
     fr: 'Découvrez IELTS Lab Oran à Millennium, Oran et son fondateur Amine Senouci (Band 8.0 officiel, Listening 9.0, certifié TEFL) : prépa et simulateur.',
     ar: 'تعرّف على مركز IELTS Lab Oran في ميلينيوم، وهران ومؤسسه المدرب المعتمد أمين سنوسي (Band 8.0 رسمية، و9.0 في الاستماع): تدريب ومحاكاة رقمية.',
+  },
+  facts: {
+    en: '28 sourced, dated facts about IELTS Lab Oran, hosted Millennium Oran classes, free Academic mock, 40,000 DA Algeria IELTS fee, CLB 9, and visa rules.',
+    fr: '28 faits sourcés et datés sur IELTS Lab Oran, les cours à Oran, le test blanc gratuit, le tarif IELTS 40 000 DA en Algérie, CLB 9 et les visas 2026.',
+    ar: '28 حقيقة موثقة بالمصدر والتاريخ حول IELTS Lab Oran، دروس وهران، الاختبار التجريبي المجاني، رسوم 40,000 دج بالجزائر، ومعادلة CLB 9 والتأشيرات.',
   },
   privacy: {
     en: 'How IELTS Lab Oran collects, protects, and retains cohort application data, Chargily payment records, and 30-day mock test results under Algeria Law 18-07.',

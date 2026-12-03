@@ -292,7 +292,6 @@ export default async function ArticlePage() {
               </div>
 
               <div className="bg-paper p-8 md:p-10 rounded-2xl mt-16 border border-rule flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-crimson/5 rounded-full blur-3xl -mr-10 -mt-10 transition-all duration-500 group-hover:bg-crimson/10 pointer-events-none"></div>
                   <div className="relative z-10 md:w-2/3">
                       <h3 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h3>
                       <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>

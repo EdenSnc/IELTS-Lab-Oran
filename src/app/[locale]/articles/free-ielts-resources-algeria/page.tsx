@@ -176,7 +176,6 @@ export default async function ArticlePage() {
                 const text = match ? match[2].replace(/^:\s*/, '') : b;
                 return (
                   <div key={i} className="bg-white border border-rule p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-full blur-2xl -mr-10 -mt-10 group-hover:bg-blue-100 transition-colors z-0" />
                     <div className="relative z-10">
                       <div className="flex items-center gap-3 mb-3">
                         <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
@@ -235,7 +234,6 @@ export default async function ArticlePage() {
             </div>
 
             <div className="bg-paper p-8 md:p-10 rounded-2xl mt-16 border border-rule flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-crimson/5 rounded-full blur-3xl -mr-10 -mt-10 transition-all duration-500 group-hover:bg-crimson/10 pointer-events-none" />
               <div className="relative z-10 md:w-2/3">
                 <h3 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h3>
                 <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>
