@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: A
     title: articleSeoTitle(locale, 'free-ielts-resources-algeria'),
     description: articleDescription(locale, 'free-ielts-resources-algeria'),
     publishedTime: '2026-07-29',
-    modifiedTime: '2026-11-18',
+    modifiedTime: '2026-12-05',
   });
 }
 
@@ -154,6 +154,9 @@ export default async function ArticlePage() {
           <div className="bg-white border-s-4 border-crimson p-6 rounded-e-2xl shadow-sm mb-8">
             <h2 className="text-charcoal font-bold text-lg mb-2">{rc.summaryTitle}</h2>
             <p className="text-muted text-sm sm:text-base leading-relaxed m-0">{rc.summaryText}</p>
+            <a download href="/books/cambridge-ielts-17-academic.pdf" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-charcoal px-5 py-2 font-semibold text-white hover:bg-crimson">
+              {locale === 'ar' ? 'تحميل كامبريدج IELTS 17 الأكاديمي' : locale === 'fr' ? 'Télécharger Cambridge IELTS 17 Academic' : 'Download Cambridge IELTS 17 Academic'} · PDF
+            </a>
           </div>
 
           <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
