@@ -287,7 +287,7 @@ html:has(#class-options) { scroll-behavior: auto; }
 .direct-receipt { padding: .6rem; line-height: 1.6; font-weight: 650; animation: direct-feedback 220ms ease-out both; }
 .direct-receipt:focus-visible { outline: 2px solid var(--home-red); outline-offset: 4px; }
 @keyframes direct-feedback { from { opacity: .7; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-.venue-section { min-height: auto; background: var(--home-paper); }
+.venue-section { min-height: auto; background: linear-gradient(to bottom, #fff, var(--home-paper) clamp(64px, 8vw, 112px)); }
 .venue-place { margin-block-end: 1rem; }
 .venue-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .venue-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem 1rem; }
@@ -385,6 +385,11 @@ html:has(#class-options) { scroll-behavior: auto; }
 .intake-cohort-price span { color: #eee9e4; font-size: .87rem; }
 .intake-cohort-details { display: grid; gap: .5rem; list-style: disc; padding-inline-start: 1.1rem; margin-block: .65rem 1rem; color: #f4efea; font-size: .94rem; }
 .intake-cohort-details li::marker { color: #fde047; }
+@media (min-width: 900px) {
+  .home-guides { padding-block-end: 32px; }
+  #lead-magnet { min-height: 0; padding-block: 24px 36px; }
+  #lead-magnet + .venue-section { padding-block-start: 44px; }
+}
 .prep-resources-card { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: clamp(1.25rem, 4vw, 3.5rem); align-items: center; max-width: 1024px; padding: clamp(1.65rem, 4.5vw, 3.4rem); border: 1px solid #3f3639; border-radius: clamp(24px, 4vw, 42px); background: radial-gradient(ellipse at 100% 0, #3c222a 0, #222123 58%); color: #fff; box-shadow: 0 16px 38px #221a1b1a; }
 .prep-resources-card h2 { font-size: clamp(1.6rem, 3vw, 2.35rem); }
 .prep-resources-card .home-lead { margin-block: .65rem .35rem; color: #f3edef; }
