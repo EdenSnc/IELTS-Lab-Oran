@@ -13,9 +13,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AccountOnboardingPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ preview?: string }> }) {
+export default async function AccountOnboardingPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ preview?: string; library?: string }> }) {
   const { locale } = await params;
-  const destination = (await searchParams).preview === '1' ? `/${locale}/mock-test` : `/${locale}/account`;
+  const target = await searchParams;
+  const destination = target.library === '1' ? '/' + locale + '/learn/library' : target.preview === '1' ? `/${locale}/mock-test` : `/${locale}/account`;
   const client = await createSupabaseServerClient();
   const { data } = await client.auth.getUser();
   if (!data.user) redirect(`/${locale}/auth/sign-in`);

@@ -1,3 +1,4 @@
+import { freeResources } from './free-ielts-resources';
 import { COHORT_ARTICLE_PATH, cohortLaunch } from './cohort-launch';
 import { OSR_PATH, osrCopy } from './one-skill-retake';
 
@@ -416,7 +417,7 @@ export function getArticlesListContent(locale: ArticleLocale) {
         { href: '/articles/how-to-register-algeria', category: 'Logistics', title: 'How to Register for IELTS in Algeria (2026)', desc: 'Current fee, ID rules, payment methods, 72-hour deadline, and computer-delivery information.' },
         { href: '/articles/computer-vs-paper-ielts', category: 'Test Format', title: 'The Official Switch to Computer-Based IELTS (2026)', desc: 'Understand the crucial differences between taking the IELTS on a computer versus on paper, and the new 2026 official transition.' },
         { href: '/articles/academic-vs-general', category: 'Test Format', title: 'IELTS Academic vs. General Training', desc: 'Learn the differences between IELTS Academic and General Training to choose the right test for your university or immigration goals.' },
-        { href: '/articles/free-ielts-resources-algeria', category: 'Preparation', title: 'Free IELTS Resources in Algeria', desc: 'Discover the best free IELTS practice tests and resources available to candidates in Algeria, and learn why Cambridge PDFs aren\'t enough.' },
+        { href: '/articles/free-ielts-resources-algeria', category: 'Preparation', title: freeResources.en.heading, desc: freeResources.en.intro },
         { href: '/articles/writing-task-2-tactics', category: 'Writing Section', title: 'IELTS Writing Task 2: A Reliable Planning Method', desc: 'Plan and check Task 2 against the official criteria without relying on band-guarantee templates.' },
         { href: '/articles/overcoming-speaking-anxiety', category: 'Speaking Section', title: 'Overcoming IELTS Speaking Anxiety', desc: 'A tactical guide for Algerian candidates to overcome nervousness and perform confidently in the IELTS Speaking test.' },
       ],
@@ -433,7 +434,7 @@ export function getArticlesListContent(locale: ArticleLocale) {
         { href: '/articles/how-to-register-algeria', category: 'Logistique', title: 'Comment s’inscrire à l’IELTS en Algérie (2026)', desc: 'Frais, identité, moyens de paiement, délai de 72 heures et passage sur ordinateur.' },
         { href: '/articles/computer-vs-paper-ielts', category: 'Format du Test', title: 'Le Passage Officiel à l\'IELTS sur Ordinateur (2026)', desc: 'Comprenez les différences cruciales entre l\'IELTS sur ordinateur et sur papier, et la nouvelle transition officielle de 2026.' },
         { href: '/articles/academic-vs-general', category: 'Format du Test', title: 'IELTS Academic vs. General Training', desc: 'Apprenez les différences entre l\'IELTS Academic et le General Training pour choisir le bon test.' },
-        { href: '/articles/free-ielts-resources-algeria', category: 'Préparation', title: 'Ressources IELTS Gratuites en Algérie', desc: 'Découvrez les meilleures ressources gratuites disponibles en Algérie, et pourquoi les PDFs Cambridge ne suffisent pas.' },
+        { href: '/articles/free-ielts-resources-algeria', category: 'Préparation', title: freeResources.fr.heading, desc: freeResources.fr.intro },
         { href: '/articles/writing-task-2-tactics', category: 'Section Écriture', title: 'IELTS Writing Task 2 : Méthode de Planification', desc: 'Planifiez selon les critères officiels sans dépendre de modèles qui promettent une bande.' },
         { href: '/articles/overcoming-speaking-anxiety', category: 'Section Orale', title: 'Surmonter l\'Anxiété au Speaking IELTS', desc: 'Un guide tactique pour les candidats algériens afin de surmonter le stress et performer avec confiance.' },
       ],
@@ -450,7 +451,7 @@ export function getArticlesListContent(locale: ArticleLocale) {
         { href: '/articles/how-to-register-algeria', category: 'اللوجستيات', title: 'كيفية التسجيل في IELTS بالجزائر (2026)', desc: 'الرسوم والهوية وطرق الدفع ومهلة 72 ساعة والاختبار على الكمبيوتر.' },
         { href: '/articles/computer-vs-paper-ielts', category: 'صيغة الاختبار', title: 'التحول الرسمي للايلتس على الكمبيوتر (2026)', desc: 'افهم الفروق الجوهرية بين الاختبار على الكمبيوتر والورق والتحول الرسمي لعام 2026.' },
         { href: '/articles/academic-vs-general', category: 'صيغة الاختبار', title: 'الايلتس الأكاديمي مقابل التدريب العام', desc: 'تعلّم الفروق بين الإصدارين لاختيار الاختبار المناسب لأهدافك.' },
-        { href: '/articles/free-ielts-resources-algeria', category: 'التحضير', title: 'موارد الايلتس المجانية في الجزائر', desc: 'اكتشف أفضل موارد الممارسة المجانية المتاحة في الجزائر.' },
+        { href: '/articles/free-ielts-resources-algeria', category: 'التحضير', title: freeResources.ar.heading, desc: freeResources.ar.intro },
         { href: '/articles/writing-task-2-tactics', category: 'قسم الكتابة', title: 'IELTS Writing Task 2: طريقة تخطيط موثوقة', desc: 'خطط وفق المعايير الرسمية دون الاعتماد على قوالب تعدك بدرجة محددة.' },
         { href: '/articles/overcoming-speaking-anxiety', category: 'قسم المحادثة', title: 'التغلب على قلق محادثة الايلتس', desc: 'دليل تكتيكي للمرشحين الجزائريين للتغلب على التوتر والأداء بثقة في اختبار المحادثة.' },
       ],

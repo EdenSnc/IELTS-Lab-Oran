@@ -21,7 +21,7 @@ const LAST_MODIFIED: Record<IndexableLocalizedPath, string> = {
   [OSR_PATH.slice(1) as 'articles/ielts-one-skill-retake-algeria']: '2026-12-02',
   'articles/academic-vs-general': '2026-12-02',
   'articles/computer-vs-paper-ielts': '2026-12-02',
-  'articles/free-ielts-resources-algeria': '2026-12-02',
+  'articles/free-ielts-resources-algeria': '2026-12-06',
   'articles/how-to-register-algeria': '2026-12-02',
   'articles/ielts-vs-toefl-canada': '2026-12-02',
   'articles/italy-student-visa-english-tests-algeria': '2026-12-02',

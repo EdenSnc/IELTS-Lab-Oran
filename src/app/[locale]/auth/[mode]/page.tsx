@@ -59,7 +59,7 @@ export default async function AuthPage({
           locale={locale}
           mode={mode as AuthMode}
           providers={providers}
-          continueTo={forMock ? next : mode === 'sign-in' ? adminReturnPath(next, locale) : undefined}
+          continueTo={forMock || next === '/' + locale + '/learn/library' ? next : mode === 'sign-in' ? adminReturnPath(next, locale) : undefined}
           initialMessage={error ? authErrorMessage(locale, error) : undefined}
         />
         <p className="mx-auto mt-6 max-w-md text-center text-xs leading-5 text-muted">

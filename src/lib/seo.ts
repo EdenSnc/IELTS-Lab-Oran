@@ -1,3 +1,4 @@
+import { freeResources } from './free-ielts-resources';
 import type { Metadata } from 'next';
 
 /**
@@ -212,9 +213,9 @@ const ARTICLE_DESCRIPTIONS = {
     ar: 'تقديم اختبار IELTS في الجزائر حصرياً على الكمبيوتر منذ 30 أبريل 2026: النتائج خلال يومين، أدوات الشاشة، إعادة مهارة واحدة، والتدريب العملي.',
   },
   'free-ielts-resources-algeria': {
-    en: 'Verified free computer IELTS resources for Algerian candidates: IELTS Ready, IELTS.org samples, IDP familiarisation, plus our free Reading sample.',
-    fr: 'Ressources IELTS gratuites vérifiées en Algérie : IELTS Ready, sujets IELTS.org, test IDP sur PC et notre échantillon Reading gratuit chronométré.',
-    ar: 'أفضل مصادر تحضير IELTS المجانية والموثقة في الجزائر: منصة IELTS Ready ونماذج IELTS.org وتجربة IDP مع عينتنا التفاعلية المجانية للقراءة.',
+    en: freeResources.en.description,
+    fr: freeResources.fr.description,
+    ar: freeResources.ar.description,
   },
   'how-to-register-algeria': {
     en: 'Official 2026 IELTS Algeria guide: 40,000 DA fee, online card/transfer/HSBC cash payment within 72h, Oran & Algiers centres, and passport rules.',
@@ -266,9 +267,9 @@ const ARTICLE_SEO_TITLES: Record<ArticleSlug, Record<Locale, string>> = {
     ar: 'اختبار IELTS على الكمبيوتر بالجزائر: قواعد 2026',
   },
   'free-ielts-resources-algeria': {
-    en: 'Free IELTS Practice & Computer Mocks in Algeria',
-    fr: 'Tests blancs et ressources IELTS gratuits Algérie',
-    ar: 'نماذج وموارد تدريب IELTS المجانية في الجزائر',
+    en: freeResources.en.title,
+    fr: freeResources.fr.title,
+    ar: freeResources.ar.title,
   },
   'how-to-register-algeria': {
     en: 'IELTS Algeria 2026: 40,000 DA Fee, Payment & Oran',
@@ -427,9 +428,9 @@ export const GUIDE_POOL: ReadonlyArray<{
   {
     slug: 'free-ielts-resources-algeria',
     title: {
-      en: 'Free IELTS Resources & Mock Tests in Algeria',
-      fr: 'Ressources et tests blancs IELTS gratuits en Algérie',
-      ar: 'مصادر ونماذج IELTS المجانية في الجزائر',
+      en: freeResources.en.heading,
+      fr: freeResources.fr.heading,
+      ar: freeResources.ar.heading,
     },
   },
   {

@@ -138,7 +138,7 @@ export default function AuthForm({
   const needsPassword = mode !== 'forgot-password';
   const needsConfirmation = mode === 'sign-up' || mode === 'update-password';
   const forMock = continueTo === `/${locale}/mock-test`;
-  const previewQuery = forMock ? `?next=${encodeURIComponent(continueTo)}` : '';
+  const previewQuery = (forMock || continueTo === '/' + locale + '/learn/library') ? `?next=${encodeURIComponent(continueTo)}` : '';
   const mockCopy = landing[landingLocale(locale)];
   const inputClassName = 'h-12 w-full rounded-xl border border-rule bg-paper/60 px-4 text-[15px] text-charcoal outline-none transition placeholder:text-muted/60 focus:border-crimson focus:bg-white focus:ring-4 focus:ring-crimson/[0.08]';
 
