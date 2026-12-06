@@ -1,3 +1,4 @@
+import { FREE_RESOURCES_SLUG, freeResources } from '@/lib/free-ielts-resources';
 import { Link } from '@/i18n/routing';
 import { Locale } from '@/lib/seo';
 
@@ -38,17 +39,17 @@ const FEATURED_GUIDES: GuideCardItem[] = [
     },
   },
   {
-    slug: 'free-ielts-resources-algeria',
-    tag: { en: 'Official Prep', fr: 'Préparation gratuite', ar: 'تحضير مجاني' },
+    slug: FREE_RESOURCES_SLUG,
+    tag: { en: 'Free practice', fr: 'Préparation gratuite', ar: 'تحضير مجاني' },
     title: {
-      en: 'Free IELTS Prep & IELTS Ready Resources in Algeria',
-      fr: 'Ressources IELTS gratuites et IELTS Ready en Algérie',
-      ar: 'مصادر IELTS المجانية ومنصة IELTS Ready في الجزائر',
+      en: freeResources.en.heading,
+      fr: freeResources.fr.heading,
+      ar: freeResources.ar.heading,
     },
     summary: {
-      en: 'Official mock tests, IDP vs British Council prep, and IELTS Ready Premium vs free tier compared.',
-      fr: 'Tests blancs officiels, comparaison IDP et British Council, et accès IELTS Ready gratuit vs Premium.',
-      ar: 'اختبارات تجريبية رسمية ومقارنة IELTS Ready المجاني وPremium في الجزائر.',
+      en: freeResources.en.intro,
+      fr: freeResources.fr.intro,
+      ar: freeResources.ar.intro,
     },
   },
   {

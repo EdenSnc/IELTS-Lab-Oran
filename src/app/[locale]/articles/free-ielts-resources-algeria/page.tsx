@@ -1,316 +1,110 @@
-import Navbar from '@/components/Navbar';
-import { Link } from '@/i18n/routing';
 import { getLocale } from 'next-intl/server';
-import { getFreeResourcesContent, ArticleLocale } from '@/lib/articleContent';
-import ArticleMobileCta from '@/components/ArticleMobileCta';
-import ArticleTrust, { ArticleBreadcrumb } from '@/components/ArticleTrust';
-import { articleDescription, articleSeoTitle, buildArticleMetadata } from '@/lib/seo';
+import Navbar from '@/components/Navbar';
+import { ArticleBreadcrumb } from '@/components/ArticleTrust';
+import { Link } from '@/i18n/routing';
+import {
+  CAMBRIDGE_BOOK,
+  CAMBRIDGE_REFERENCE,
+  CLASSES_HASH,
+  FREE_RESOURCES_SLUG,
+  FREE_RESOURCES_UPDATED,
+  MOCK_ACCOUNT_PATH,
+  freeResources,
+} from '@/lib/free-ielts-resources';
+import { buildArticleMetadata, localizedUrl, SITE_NAME, SITE_URL, type Locale } from '@/lib/seo';
 
-export async function generateMetadata({ params }: { params: Promise<{ locale: ArticleLocale }> }) {
+import { bookLibraryAvailable } from '@/lib/library/catalog';
+import { BOOK_LIBRARY_PATH, PUBLIC_BOOK_URL } from '@/lib/library/paths';
+
+const published = '2026-07-29';
+const inlineLink = 'inline-flex min-h-11 items-center font-semibold text-crimson underline underline-offset-4';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
+  const { title, description } = freeResources[locale];
   return buildArticleMetadata({
     locale,
-    slug: 'free-ielts-resources-algeria',
-    title: articleSeoTitle(locale, 'free-ielts-resources-algeria'),
-    description: articleDescription(locale, 'free-ielts-resources-algeria'),
-    publishedTime: '2026-07-29',
-    modifiedTime: '2026-12-05',
+    slug: FREE_RESOURCES_SLUG,
+    title,
+    description,
+    publishedTime: published,
+    modifiedTime: FREE_RESOURCES_UPDATED,
   });
 }
 
-const READY_COPY: Record<
-  ArticleLocale,
-  {
-    summaryTitle: string;
-    summaryText: string;
-    heading: string;
-    body: string;
-    freeLabel: string;
-    freeDesc: string;
-    premiumLabel: string;
-    premiumDesc: string;
-    sampleTitle: string;
-    sampleDesc: string;
-    sampleBtn: string;
-    faqTitle: string;
-    faqs: Array<{ q: string; a: string }>;
-  }
-> = {
-  en: {
-    summaryTitle: 'Quick Answer — Best Free IELTS Resources in Algeria',
-    summaryText:
-      'For Algeria’s computer-delivered IELTS, combine three verified free sources—British Council IELTS Ready Member, IELTS.org official sample tasks, and IDP’s online computer familiarisation tests—plus our free 5-question computer Reading sample (/sample). Avoid relying solely on printed PDF handouts, which fail to train split-screen reading and typing speed.',
-    heading: 'IELTS Ready Member vs. IELTS Ready Premium',
-    body: 'British Council candidates in Algeria often search for IELTS Ready Premium. You do not need to pay extra for Premium access before booking:',
-    freeLabel: 'IELTS Ready Member (Free account)',
-    freeDesc: 'Available after registering on the British Council Take IELTS portal without paying yet. Includes sample computer questions and tips.',
-    premiumLabel: 'IELTS Ready Premium (Unlocked after booking)',
-    premiumDesc: 'Unlocks automatically once you book and pay your test fee (40,000 DA) with British Council Algeria—no separate subscription exists.',
-    sampleTitle: 'Try a Free Computer IELTS Reading Sample Now',
-    sampleDesc: 'Practise split-screen reading, highlights, notes, and countdown timing before investing 40,000 DA.',
-    sampleBtn: 'Start free Reading sample',
-    faqTitle: 'Frequently Asked Questions — Free IELTS Prep in Algeria',
-    faqs: [
-      {
-        q: 'Is IELTS Ready Premium free in Algeria?',
-        a: 'IELTS Ready Member is free for anyone who creates a British Council Take IELTS account, while IELTS Ready Premium unlocks automatically at no extra charge once you book and pay for your official 40,000 DA test.',
-      },
-      {
-        q: 'Are Cambridge IELTS books still useful for computer IELTS?',
-        a: 'Yes for authentic question logic and vocabulary, provided you practise typing your Writing essays and supplement books with real split-screen computer simulations so exam-day navigation feels natural.',
-      },
-      {
-        q: 'Where can I test the computer IELTS Reading screen without creating an account?',
-        a: 'You can launch IELTS Lab Oran’s free 5-question, 10-minute Academic Reading sample directly at /sample?locale=en in your browser with highlighting and timer tools.',
-      },
-      {
-        q: 'Why can’t free answer keys grade my IELTS Writing or Speaking?',
-        a: 'Objective Reading and Listening keys check right-or-wrong answers, whereas Writing and Speaking depend on four analytical examiner rubrics (Task Response, Coherence, Lexical Resource, and Grammar/Pronunciation) that require calibrated human or diagnostic review.',
-      },
-    ],
-  },
-  fr: {
-    summaryTitle: 'Réponse rapide — Meilleures ressources IELTS gratuites en Algérie',
-    summaryText:
-      'Pour préparer l’IELTS sur ordinateur en Algérie gratuitement, combinez trois sources officielles — British Council IELTS Ready Member, les sujets IELTS.org et les tests de familiarisation sur PC d’IDP — ainsi que notre échantillon Reading gratuit de 5 questions (/sample). Évitez de travailler uniquement sur des PDF imprimés.',
-    heading: 'IELTS Ready Member vs IELTS Ready Premium',
-    body: 'De nombreux candidats en Algérie recherchent IELTS Ready Premium. Voici comment fonctionne réellement cet accès :',
-    freeLabel: 'IELTS Ready Member (Gratuit sans réservation)',
-    freeDesc: 'Accessible gratuitement avec un compte sur le portail Take IELTS du British Council : exercices de découverte et fiches conseils.',
-    premiumLabel: 'IELTS Ready Premium (Débloqué après inscription)',
-    premiumDesc: 'S’active automatiquement après le paiement de votre examen (40 000 DA) auprès du British Council Algérie : il n’existe pas d’abonnement séparé.',
-    sampleTitle: 'Tester gratuitement notre simulation Reading sur PC',
-    sampleDesc: 'Entraînez-vous avec l’écran partagé, le surlignage, la prise de notes et le chronomètre officiel avant votre inscription.',
-    sampleBtn: 'Lancer l’échantillon gratuit',
-    faqTitle: 'Questions fréquentes — Ressources IELTS gratuites',
-    faqs: [
-      {
-        q: 'Comment obtenir IELTS Ready Premium gratuitement en Algérie ?',
-        a: 'Le niveau IELTS Ready Member est gratuit sur simple inscription, tandis qu’IELTS Ready Premium se débloque automatiquement dès la confirmation du paiement de votre examen officiel (40 000 DA) auprès du British Council Algérie.',
-      },
-      {
-        q: 'Les livres Cambridge IELTS restent-ils utiles pour le test sur ordinateur ?',
-        a: 'Oui pour la logique des questions, mais il est indispensable de rédiger vos essais au clavier et de pratiquer la lecture en écran partagé pour ne pas perdre de temps le jour J.',
-      },
-      {
-        q: 'Où tester gratuitement l’interface IELTS sur ordinateur sans compte ?',
-        a: 'Vous pouvez ouvrir immédiatement notre extrait Academic Reading gratuit de 5 questions sur /sample?locale=fr avec chronomètre et outil de surlignage.',
-      },
-      {
-        q: 'Pourquoi les corrigés gratuits ne suffisent-ils pas en Writing et Speaking ?',
-        a: 'Contrairement au Listening et au Reading, l’écriture et l’oral sont évalués selon quatre critères analytiques officiels qui nécessitent un retour calibré pour identifier vos erreurs récurrentes.',
-      },
-    ],
-  },
-  ar: {
-    summaryTitle: 'إجابة سريعة — أفضل مصادر تحضير IELTS المجانية في الجزائر',
-    summaryText:
-      'للتحضير المجاني لاختبار IELTS على الكمبيوتر في الجزائر، اعتمد على ثلاث منصات رسمية: حساب IELTS Ready Member لدى المجلس البريطاني، ونماذج IELTS.org، وتجارب واجهة الكمبيوتر من IDP، إضافة إلى عينة القراءة التفاعلية المجانية لدينا (/sample). لا تكتفِ بملفات PDF الورقية لأنها لا تدرّبك على الشاشة المقسمة وسرعة الكتابة.',
-    heading: 'الفرق بين IELTS Ready المجاني و IELTS Ready Premium',
-    body: 'يبحث الكثير من المرشحين في الجزائر عن منصة IELTS Ready Premium؛ إليك كيفية الوصول إليها رسمياً:',
-    freeLabel: 'IELTS Ready Member (حساب مجاني)',
-    freeDesc: 'متاح مجاناً عند إنشاء حساب على بوابة المجلس الثقافي البريطاني دون الحاجة لدفع رسوم الامتحان بعد، ويوفر نماذج تمهيدية.',
-    premiumLabel: 'IELTS Ready Premium (يُفتح بعد حجز الاختبار)',
-    premiumDesc: 'يُفتح مجاناً وبشكل تلقائي فور دفع رسوم الامتحان (40,000 دج) مع المجلس الثقافي البريطاني بالجزائر، ولا يباع باشتراك منفصل.',
-    sampleTitle: 'جرّب محاكاة القراءة المجانية على الكمبيوتر الآن',
-    sampleDesc: 'تدرّب على الشاشة المقسمة والتظليل والمؤقت قبل حجز الامتحان الرسمي.',
-    sampleBtn: 'ابدأ عينة القراءة المجانية',
-    faqTitle: 'الأسئلة الشائعة حول مصادر IELTS المجانية في الجزائر',
-    faqs: [
-      {
-        q: 'كيف أحصل على حساب IELTS Ready Premium في الجزائر؟',
-        a: 'تتوفر نسخة IELTS Ready Member مجاناً بمجرد التسجيل في موقع المجلس الثقافي البريطاني، بينما تُفتح نسخة IELTS Ready Premium تلقائياً فور حجز ودفع رسوم الاختبار الرسمي (40,000 دج).',
-      },
-      {
-        q: 'هل لا تزال كتب كامبريدج مفيدة مع التحول إلى الكمبيوتر؟',
-        a: 'نعم من حيث جودة الأسئلة الأكاديمية، بشرط كتابة المقالات على لوحة المفاتيح ودمجها مع محاكاة رقمية للشاشة المقسمة وأدوات التظليل.',
-      },
-      {
-        q: 'أين يمكنني تجربة شاشة اختبار الكمبيوتر مجاناً دون تسجيل حساب؟',
-        a: 'يمكنك فتح عينة القراءة الأكاديمية المجانية المكونة من 5 أسئلة مباشرة عبر /sample?locale=ar مع مؤقت العد التنازلي وأداة التظليل.',
-      },
-      {
-        q: 'لماذا لا تكفي مفاتيح الإجابة المجانية لتطوير الكتابة والمحادثة؟',
-        a: 'لأن تقييم Writing وSpeaking يعتمد على أربعة معايير رسمية دقيقة تتطلب تشخيصاً متخصصاً لكشف الأخطاء المتكررة في الترابط والقواعد وتلبية المطلوب.',
-      },
-    ],
-  },
-};
-
-export default async function ArticlePage() {
-  const locale = (await getLocale()) as ArticleLocale;
-  const c = getFreeResourcesContent(locale);
-  const rc = READY_COPY[locale];
-  const isRtl = locale === 'ar';
+export default async function FreeIeltsResourcesPage() {
+  const locale = await getLocale() as Locale;
+  const t = freeResources[locale];
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: t.heading,
+    description: t.description,
+    mainEntityOfPage: localizedUrl(locale, 'articles/' + FREE_RESOURCES_SLUG),
+    inLanguage: locale,
+    datePublished: published,
+    dateModified: FREE_RESOURCES_UPDATED,
+    author: { '@type': 'Organization', '@id': SITE_URL + '/#organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@id': SITE_URL + '/#organization' },
+    citation: CAMBRIDGE_REFERENCE,
+  };
 
   return (
     <>
       <Navbar />
-      <main id="main-content" className={`pt-32 pb-24 px-6 max-w-3xl mx-auto ${isRtl ? 'font-cairo' : ''}`} dir={isRtl ? 'rtl' : 'ltr'}>
+      <main id="main-content" className="wrap mx-auto w-full max-w-3xl px-5 pb-20 pt-28 sm:px-8 sm:pt-36">
         <article>
-          <ArticleBreadcrumb locale={locale} title={c.title} />
-          <h1 className="site-display text-4xl md:text-5xl text-charcoal mb-8">{c.title}</h1>
+          <ArticleBreadcrumb locale={locale} title={t.heading} />
+          <header data-enter>
+            <h1 className="site-display text-balance text-4xl leading-[1.1] text-charcoal sm:text-5xl">{t.heading}</h1>
+            <p className="mt-4 max-w-[64ch] leading-relaxed text-muted sm:text-lg">{t.intro}</p>
+          </header>
 
-          <div className="bg-white border-s-4 border-crimson p-6 rounded-e-2xl shadow-sm mb-8">
-            <h2 className="text-charcoal font-bold text-lg mb-2">{rc.summaryTitle}</h2>
-            <p className="text-muted text-sm sm:text-base leading-relaxed m-0">{rc.summaryText}</p>
-            <a download href="/books/cambridge-ielts-17-academic.pdf" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-charcoal px-5 py-2 font-semibold text-white hover:bg-crimson">
-              {locale === 'ar' ? 'تحميل كامبريدج IELTS 17 الأكاديمي' : locale === 'fr' ? 'Télécharger Cambridge IELTS 17 Academic' : 'Download Cambridge IELTS 17 Academic'} · PDF
-            </a>
-          </div>
+          <section className="mt-7 rounded-2xl border border-rule bg-paper p-5 sm:p-6">
+            <h2 className="text-xl font-extrabold text-charcoal"><bdi>{CAMBRIDGE_BOOK}</bdi></h2>
+            <p className="mt-2 text-sm text-muted">{t.exercise}</p>
+            <ul role="list" className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-charcoal">
+              <li><bdi>{t.pages}</bdi></li>
+              <li><mark className="rounded-sm bg-[#fde047] px-1 text-inherit"><bdi>{t.format}</bdi></mark></li>
+            </ul>
+            {bookLibraryAvailable() && (
+              <a href={PUBLIC_BOOK_URL} download className="site-btn-primary mt-4 inline-flex min-h-11 items-center justify-center">
+                {t.download}
+              </a>
+            )}
+            <p className="mt-2 text-sm leading-relaxed text-muted">{t.audio}</p>
+          </section>
 
-          <div className="prose prose-lg prose-gray max-w-none text-muted leading-relaxed">
-            <p className="lead text-xl text-muted mb-8 font-medium">
-              {c.lead}{' '}
-              <Link href="/" className="text-crimson font-bold hover:underline">
-                {locale === 'ar' ? 'التحضير للايلتس في وهران' : locale === 'fr' ? 'préparation IELTS à Oran' : 'IELTS preparation in Oran'}
-              </Link>
-              .
-            </p>
-
-            <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">{c.h2_1}</h2>
-            <p>{c.p1}</p>
-
-            <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">{c.h2_2}</h2>
-            <div className="grid md:grid-cols-2 gap-6 my-8 not-prose">
-              {c.bullets.map((b, i) => {
-                const match = b.match(/<strong>(.*?)<\/strong>([\s\S]*)/);
-                const title = match ? match[1] : `Resource ${i + 1}`;
-                const text = match ? match[2].replace(/^:\s*/, '') : b;
-                return (
-                  <div key={i} className="bg-white border border-rule p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
-                    <div className="relative z-10">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="w-10 h-10 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                          </svg>
-                        </div>
-                        <h3 className="font-bold text-charcoal text-lg leading-tight" dangerouslySetInnerHTML={{ __html: title }} />
-                      </div>
-                      <p className="text-muted text-sm leading-relaxed" dangerouslySetInnerHTML={{ __html: text }} />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">{c.h2_3}</h2>
-            <p>{c.p2}</p>
-
-            <section className="not-prose my-12 rounded-2xl border border-rule bg-paper p-6 md:p-8">
-              <h2 className="text-2xl font-extrabold text-charcoal mb-3">{rc.heading}</h2>
-              <p className="text-sm text-muted leading-relaxed mb-5">{rc.body}</p>
-              <div className="grid gap-4 md:grid-cols-2 mb-6">
-                <div className="rounded-2xl bg-white p-5 border border-rule">
-                  <h3 className="font-bold text-charcoal text-base mb-1">{rc.freeLabel}</h3>
-                  <p className="text-sm text-muted leading-relaxed m-0">{rc.freeDesc}</p>
-                </div>
-                <div className="rounded-2xl bg-white p-5 border border-rule">
-                  <h3 className="font-bold text-crimson text-base mb-1">{rc.premiumLabel}</h3>
-                  <p className="text-sm text-muted leading-relaxed m-0">{rc.premiumDesc}</p>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-crimson/20 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-bold text-charcoal text-base">{rc.sampleTitle}</h3>
-                  <p className="text-sm text-muted mt-1 m-0">{rc.sampleDesc}</p>
-                </div>
-                <a
-                  href={`/sample?locale=${locale}`}
-                  rel="nofollow"
-                  className="inline-flex shrink-0 items-center justify-center site-btn-primary"
-                >
-                  {rc.sampleBtn}
-                </a>
-              </div>
+          {bookLibraryAvailable() && (
+            <section className="mt-8 border-t border-rule pt-7">
+              <h2 className="text-2xl font-extrabold text-charcoal">{t.libraryTitle}</h2>
+              <p className="mt-2 max-w-[64ch] leading-relaxed text-muted">{t.libraryText}</p>
+              <Link href={BOOK_LIBRARY_PATH} prefetch={false} className={inlineLink + ' mt-2'}>{t.libraryLink}</Link>
             </section>
+          )}
 
-            <h2 className="text-3xl font-extrabold mt-16 mb-6 text-charcoal tracking-tight">{rc.faqTitle}</h2>
-            <div className="not-prose my-6 space-y-4">
-              {rc.faqs.map((item) => (
-                <section key={item.q} className="rounded-2xl border border-rule bg-white p-5 shadow-sm">
-                  <h3 className="text-base font-bold text-charcoal mb-2">{item.q}</h3>
-                  <p className="text-sm text-muted leading-relaxed m-0">{item.a}</p>
-                </section>
-              ))}
-            </div>
+          <section className="mt-8">
+            <h2 className="text-xl font-extrabold text-charcoal">{t.methodTitle}</h2>
+            <p className="mt-2 max-w-[64ch] leading-relaxed text-muted">{t.method}</p>
+          </section>
 
-            <div className="bg-paper p-8 md:p-10 rounded-2xl mt-16 border border-rule flex flex-col md:flex-row items-center gap-8 justify-between relative overflow-hidden group">
-              <div className="relative z-10 md:w-2/3">
-                <h3 className="text-2xl font-extrabold mb-3 text-charcoal">{c.ctaTitle}</h3>
-                <p className="text-muted leading-relaxed m-0">{c.ctaDesc}</p>
-              </div>
-              <div className="relative z-10 md:w-1/3 w-full flex flex-col gap-3 items-end">
-                <Link href="/#intake" className="w-full md:w-auto text-center inline-flex justify-center items-center gap-2 site-btn-primary px-7 py-3.5">
-                  {c.ctaBtn} <span aria-hidden="true">{isRtl ? '←' : '→'}</span>
-                </Link>
-              </div>
-            </div>
-          </div>
+          <section className="mt-8 border-t border-rule pt-7">
+            <h2 className="text-2xl font-extrabold text-charcoal">{t.mockTitle}</h2>
+            <p className="mt-2 max-w-[64ch] leading-relaxed text-muted">{t.mockText}</p>
+            <Link href={MOCK_ACCOUNT_PATH} prefetch={false} className={inlineLink + ' mt-2'}>
+              {t.mockLink}
+            </Link>
+          </section>
 
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                '@context': 'https://schema.org',
-                '@type': 'FAQPage',
-                inLanguage: locale,
-                mainEntity: rc.faqs.map((item) => ({
-                  '@type': 'Question',
-                  name: item.q,
-                  acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: item.a,
-                  },
-                })),
-              }).replace(/</g, '\\u003c'),
-            }}
-          />
+          <section className="mt-8 border-t border-rule pt-7">
+            <h2 className="text-xl font-extrabold text-charcoal">{t.classesTitle}</h2>
+            <p className="mt-2 max-w-[64ch] leading-relaxed text-muted">{t.classesText}</p>
+            <Link href={'/' + CLASSES_HASH} className={inlineLink}>{t.classesLink}</Link>
+          </section>
 
-          <div className="mt-16">
-            <ArticleTrust
-              locale={locale}
-              slug="free-ielts-resources-algeria"
-              title={c.title}
-              description={articleDescription(locale, 'free-ielts-resources-algeria')}
-              publishedAt="2026-07-29"
-              reviewedAt="2026-11-18"
-              sources={[
-                {
-                  label:
-                    locale === 'fr'
-                      ? 'British Council : préparation IELTS gratuite et IELTS Ready'
-                      : locale === 'ar'
-                        ? 'المجلس الثقافي البريطاني: تحضير IELTS المجاني ومنصة IELTS Ready'
-                        : 'British Council: free IELTS preparation & IELTS Ready',
-                  href: 'https://takeielts.britishcouncil.org/prepare',
-                },
-                {
-                  label:
-                    locale === 'fr'
-                      ? 'IELTS.org : sujets et exemples officiels gratuits'
-                      : locale === 'ar'
-                        ? 'IELTS.org: نماذج أسئلة الاختبار الرسمية المجانية'
-                        : 'IELTS.org: sample test questions',
-                  href: 'https://ielts.org/take-a-test/preparation-resources/sample-test-questions',
-                },
-                {
-                  label:
-                    locale === 'fr'
-                      ? 'IDP IELTS : tests d’entraînement gratuits sur ordinateur'
-                      : locale === 'ar'
-                        ? 'IDP IELTS: اختبارات تدريبية مجانية بصيغة الكمبيوتر'
-                        : 'IDP IELTS: free IELTS on computer practice tests',
-                  href: 'https://ielts.idp.com/prepare/ielts-on-computer-practice-tests',
-                },
-              ]}
-            />
-          </div>
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
         </article>
       </main>
-
-      <ArticleMobileCta />
     </>
   );
 }

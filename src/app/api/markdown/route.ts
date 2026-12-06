@@ -1,3 +1,6 @@
+import { CAMBRIDGE_BOOK, CLASSES_HASH, FREE_RESOURCES_SLUG, FREE_RESOURCES_UPDATED, MOCK_ACCOUNT_PATH, freeResources } from '@/lib/free-ielts-resources';
+import { BOOK_LIBRARY_PATH, PUBLIC_BOOK_URL } from '@/lib/library/paths';
+import { bookLibraryAvailable } from '@/lib/library/catalog';
 import { NextResponse } from 'next/server';
 import { FACTS_REVIEWED_AT, VERIFIED_FACTS } from '@/lib/facts';
 import {
@@ -27,7 +30,7 @@ function buildMarkdown(locale: Locale, subPath: string): string {
     `site: ${SITE_NAME}`,
     `url: ${canonical}`,
     `locale: ${locale}`,
-    `reviewed: ${FACTS_REVIEWED_AT}`,
+    `reviewed: ${subPath === 'articles/' + FREE_RESOURCES_SLUG ? FREE_RESOURCES_UPDATED : FACTS_REVIEWED_AT}`,
     `facts_json: ${CANONICAL_ORIGIN}/facts.json`,
     `llms_full: ${CANONICAL_ORIGIN}/llms-full.txt`,
     `---`,
@@ -93,6 +96,33 @@ function buildMarkdown(locale: Locale, subPath: string): string {
       `# IELTS Algeria Guides | ${SITE_NAME}`,
       ``,
       ...GUIDE_POOL.map((g) => `- [${g.title[locale]}](${localizedUrl(locale, `articles/${g.slug}`)})`),
+    ].join('\n');
+  }
+
+  if (subPath === `articles/${FREE_RESOURCES_SLUG}`) {
+    const t = freeResources[locale];
+    return [
+      ...header,
+      '#' + ' ' + t.heading,
+      '',
+      t.intro,
+      '',
+      '## ' + CAMBRIDGE_BOOK,
+      t.exercise + ' · ' + t.pages + ' · ' + t.format,
+      ...(bookLibraryAvailable() ? ['[' + t.download + '](' + CANONICAL_ORIGIN + PUBLIC_BOOK_URL + ')'] : []),
+      t.audio,
+      ...(bookLibraryAvailable() ? ['', '## ' + t.libraryTitle, t.libraryText, '[' + t.libraryLink + '](' + localizedUrl(locale, BOOK_LIBRARY_PATH.slice(1)) + ')'] : []),
+      '',
+      '## ' + t.methodTitle,
+      t.method,
+      '',
+      '## ' + t.mockTitle,
+      t.mockText,
+      '[' + t.mockLink + '](' + localizedUrl(locale, MOCK_ACCOUNT_PATH.slice(1)) + ')',
+      '',
+      '## ' + t.classesTitle,
+      t.classesText,
+      '[' + t.classesLink + '](' + localizedUrl(locale) + CLASSES_HASH + ')',
     ].join('\n');
   }
 
